@@ -1,0 +1,1 @@
+{"cases":[{"hidden_legs":false,"legs":["BUFFER_TO_BUFFER"],"name":"copy"},{"legs":["HOST_MATERIALIZE","HOST_MAP_WRITE"],"name":"host-upload","zero_copy":false},{"legs":["HOST_OWNED_BYTES_COPY"],"name":"host-download","zero_copy":false}],"schema":"relativity.resource-model.copy-vectors/v1","timing":{"duration_ns":null,"reason":"RECORDING_NO_CLOCK"}}

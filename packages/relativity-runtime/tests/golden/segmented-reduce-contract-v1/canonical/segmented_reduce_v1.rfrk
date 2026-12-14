@@ -1,0 +1,6 @@
+field contributions: f64[]
+field segment_offsets: u32[]
+field segment_sums: f64[]
+
+kernel fmm_segmented_sum_v1(value_count: u32, segment_count: u32):
+    segmented_reduce input=contributions offsets=segment_offsets output=segment_sums value_count=value_count segment_count=segment_count type=f64 operator=add identity=0.0 layout=csr_offsets scope=dispatch order=source empty=identity

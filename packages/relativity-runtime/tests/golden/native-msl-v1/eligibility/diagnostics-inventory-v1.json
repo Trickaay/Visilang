@@ -1,0 +1,97 @@
+{
+  "schema": "relativity.native-msl-diagnostics-inventory/v1",
+  "capability_profiles": [
+    "poc0",
+    "legacy_fold"
+  ],
+  "codes": [
+    "NMSL001",
+    "NMSL002",
+    "NMSL100",
+    "NMSL101",
+    "NMSL102",
+    "NMSL103",
+    "NMSL104",
+    "NMSL105",
+    "NMSL106",
+    "NMSL107",
+    "NMSL108",
+    "NMSL109",
+    "NMSL110",
+    "NMSL200",
+    "NMSL201",
+    "NMSL202",
+    "NMSL900"
+  ],
+  "diagnostics": [
+    {
+      "code": "NMSL001",
+      "meaning": "invalid TypedIR module"
+    },
+    {
+      "code": "NMSL002",
+      "meaning": "invalid entry selection"
+    },
+    {
+      "code": "NMSL100",
+      "meaning": "unsupported capability profile"
+    },
+    {
+      "code": "NMSL101",
+      "meaning": "unsupported type"
+    },
+    {
+      "code": "NMSL102",
+      "meaning": "unsupported node"
+    },
+    {
+      "code": "NMSL103",
+      "meaning": "unsupported entry shape"
+    },
+    {
+      "code": "NMSL104",
+      "meaning": "unsupported operation semantics"
+    },
+    {
+      "code": "NMSL105",
+      "meaning": "unsupported resource shape"
+    },
+    {
+      "code": "NMSL106",
+      "meaning": "stale effects/resource order"
+    },
+    {
+      "code": "NMSL107",
+      "meaning": "invalid helper closure"
+    },
+    {
+      "code": "NMSL108",
+      "meaning": "source emission failure"
+    },
+    {
+      "code": "NMSL109",
+      "meaning": "ABI failure"
+    },
+    {
+      "code": "NMSL110",
+      "meaning": "source/trace reconstruction failure"
+    },
+    {
+      "code": "NMSL200",
+      "meaning": "inspection failure"
+    },
+    {
+      "code": "NMSL201",
+      "meaning": "integrity failure"
+    },
+    {
+      "code": "NMSL202",
+      "meaning": "translated adapter failure"
+    },
+    {
+      "code": "NMSL900",
+      "meaning": "unexpected router failure"
+    }
+  ],
+  "closed": true
+}

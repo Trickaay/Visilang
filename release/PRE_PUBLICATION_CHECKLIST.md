@@ -1,0 +1,111 @@
+<!-- PRIVATE STAGING — owner action list. Nothing here is a publish action taken by the assistant. -->
+
+# Pre-publication checklist — VisiLang first release
+
+Consolidated owner-only steps. Everything below is **yours to decide and execute**; the staging tree
+is prepared and verified only as far as this host allows. Legend: **✓ done in staging** ·
+**☐ owner action** · **◑ partly done, needs release-env confirmation**.
+
+Status of the tree as handed over: `PRIVATE_STAGING_NOT_PUBLISHED`. Nothing has been published,
+tagged, or given a DOI.
+
+---
+
+## A. Decisions to make first
+
+- ☐ **Confirm the public repository shape** — one umbrella repo (current staging) vs. separate repos.
+  Staging is built for the umbrella.
+- ☐ **Contributor agreement / sign-off** (DCO or CLA?) — stated as "owner decision" in
+  [`../CONTRIBUTING.md`](../CONTRIBUTING.md); fill it in before opening to external contributors.
+- ☐ **What ships in the first cut** — the release is useful before the VisiLang→TVT adapter is
+  finished; decide whether research payload selection (section C) blocks release 1 or follows it.
+
+## B. Per-component readiness
+
+**Mathematical reference (`packages/math-reference/`)**
+- ✓ Sealed `0.1.0-rc1` ZIP preserved unchanged (`da30166c…`); Apache-2.0 + NOTICE present.
+- ☐ Tag the prerelease (suggested `v0.1.0-rc1`); attach the sealed ZIP as the release asset.
+- ◑ Full test suite (`tests/`, needs `pytest`) — run in the release env; `quickstart.py` already PASSES here.
+
+**Relativity runtime (`packages/relativity-runtime/`)**
+- ✓ Scrubbed public subset staged as derived rev `0.1.0a18-public2` (tree `4fcf1c1b…`, supersedes
+  `public1` `67e33c5f…`); Apache-2.0 + NOTICE; personal path removed from legacy-oracle evidence;
+  fresh leakage scan 2026-12-10 found no personal paths or internal names; no trained weights.
+  Provenance, re-bound hashes and known failures in `PROVENANCE_AND_SCRUB.md`.
+- ☐ **Owner decision — known test failures in the public subset** (`PROVENANCE_AND_SCRUB.md` §3–4):
+  pre-existing protected-hash drift inherited from source `4209c693…` (layout-ir, poc0, native-msl)
+  and three core-gate tests that need excluded internal gate records. Ship as documented known
+  failures, ship redacted gate records, or remove those gates in a further revision.
+- ◑ **Fresh component verification in the release environment** — the GPU/SDL3/`glslangValidator`
+  native suite is **not runnable** on the Windows staging host. Record a fresh PASS on the
+  `4fcf1c1b…` tree; do **not** copy a historical label forward. To run the live legacy-oracle
+  tests, set `RELATIVITY_LEGACY_FRAME_GRAPH` to the oracle file; otherwise they skip.
+- ☐ Record the derived identity in the release notes/manifest when tagging (it is **not** the source
+  `4209c693…`).
+
+**Research (`research/dra/`, `research/case-studies/`)**
+- ✓ Definitions, corrected lineage, worked examples, claim-to-source index, source register, and the
+  certified-period + open-Hodge notes authored with claim boundaries intact.
+- ◑ Certificate figure: committed render is carried over; re-render with Matplotlib in the release env
+  (`research/case-studies/certified-periods/REPRODUCE.md`) and diff against the committed figure.
+
+**Walkthroughs (`examples/`)**
+- ✓ `run_walkthroughs.py` wired (here: 2 PASS, 1 SKIP).
+- ◑ Re-run in the release env; route 3 needs Matplotlib to move SKIP → PASS.
+
+**Public site (`docs/`)**
+- ✓ `docs/index.html` built, self-contained, rendered-browser check PASS (toggle + figure live).
+- ☐ Drop/adjust the "research-page preview · not published" label at publication.
+- ☐ Keep an original Cross Dynamics visual design (reference site informed only the IA).
+
+- ☐ **Release-run evidence for the live oracle:** set `RELATIVITY_LEGACY_FRAME_GRAPH` and record the
+  skip count; without it the legacy-oracle tests (and the whole ExecutionGraph rebuild test) skip.
+- ☐ Optional doc pass: about ten historical docs still mention excluded `experiments/…` paths as
+  plain-text run instructions (not links).
+
+## C. Research payload & links (the private→public boundary)
+
+- ☐ **This is not yet a research-source release.** Select the actual original artifacts for the public
+  scope from the source register; do not reconstruct missing proofs from summaries.
+- ☐ **Replace every private S1–S14 link** ([`../research/dra/SOURCES.md`](../research/dra/SOURCES.md))
+  with a public source/release location. The private library links are **not redistributed**.
+- ☐ Replace the site's placeholders — repository revision, release-citation and contribution
+  destinations, DOI/venue/peer-review status — with real public links once the repo exists.
+- ☐ Preserve historical filenames, source hashes and theorem statements; keep corrections as labelled
+  history (COGA/STGA/TVA), not silent rewrites.
+
+- ☐ **Staging banners:** 20 files open with a `PRIVATE STAGING — not published` HTML comment; strip or
+  adjust them in the final pre-tag commit.
+- ☐ **Decide whether `release/` ships** (this checklist and `RELEASE_MANIFEST.md` describe the private
+  staging history, including the corrected personal-path incident).
+- ☐ **Confirm the "Sims" edition label** (`research/dra/SOURCES.md:24`, `docs/index.html:233`) is fine
+  to publish; the 2026-12-10 leakage scan treats it as an open owner decision.
+
+## D. Verification to record in the release environment
+
+- ☐ Math reference full suite; Relativity native/GPU suite; walkthrough runner; figure re-render.
+- ☐ Record results in `release/RELEASE_MANIFEST.md` **as fresh evidence**, dated, on the exact
+  published tree. A historical PASS is never fresh release evidence.
+- ☐ Re-run the private-vocabulary leakage scan on the final tree as a last gate before publish.
+
+## E. Repository creation & publish (owner actions)
+
+- ☐ Create the repository; add top-level README, `CAPABILITY_STATUS.md`, `CONTRIBUTING.md`, `LICENSE`.
+- ☐ Apache-2.0 for owner-authored code; preserve third-party notices in imported components.
+- ☐ Publish the chosen scoped edition(s); tag; write release bodies (draft in
+  [`RELEASE_NOTES_v0_1_0.md`](RELEASE_NOTES_v0_1_0.md)).
+- ☐ Enable GitHub Pages from `docs/` if serving the site there.
+
+## F. Citation, DOI & credit
+
+- ☐ Add `CITATION.cff`, a paper-style reference, and an acknowledgements/provenance note (roles:
+  conceptual development, assisted derivation, code, verification).
+- ☐ Archive a tagged research edition with a version-specific DOI (Zenodo integration) if desired.
+- ☐ Keep expectations honest: a DOI identifies an artifact, it does not validate its claims; the
+  research does **not** claim the Hodge conjecture or nearness to a solution.
+
+---
+
+**Assistant boundary:** repository creation, tagging, DOI minting, publishing, and any send to an
+external service are **not** performed here — they are yours. The staging tree, its identities, and
+the verification recorded in `RELEASE_MANIFEST.md` are what this session prepared.

@@ -1,0 +1,49 @@
+{
+  "entry": "e1",
+  "ubo_bytes": 32,
+  "resources": [
+    [
+      "r0",
+      "read",
+      16,
+      "readonly",
+      "readonly",
+      0
+    ],
+    [
+      "r1",
+      "write",
+      4,
+      "readwrite",
+      "readwrite",
+      0
+    ],
+    [
+      "r3",
+      "write",
+      4,
+      "readwrite",
+      "readwrite",
+      1
+    ]
+  ],
+  "dispatch": [
+    "s33",
+    [
+      64,
+      1,
+      1
+    ],
+    "no-dispatch",
+    "signed-index-before-access"
+  ],
+  "schema": "relativity.native-msl-translated-semantic-manifest/v1",
+  "comparison_basis": "TypedIR ResourceId/category/stride/UBO-size/dispatch; translated source bytes and indices excluded",
+  "ambiguities": [
+    "SPIRV-Cross source buffer indices are not semantic identities",
+    "translated storage buffers are physically bound through one mutable SDL category",
+    "translated artifact does not independently expose physical UBO byte size"
+  ],
+  "translated_source_compiled": false,
+  "translated_source_executed": false
+}

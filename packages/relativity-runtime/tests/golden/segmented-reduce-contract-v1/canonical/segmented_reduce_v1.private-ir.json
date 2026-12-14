@@ -1,0 +1,206 @@
+{
+  "schema": "relativity.segmented-reduce-candidate-ir/v1",
+  "profile": [
+    "poc0",
+    "segmented_reduce_csr_f64_add_source_v1"
+  ],
+  "source_id": "segmented-reduce/canonical-v1.rfrk",
+  "origin": {
+    "kind": "source",
+    "source_id": "segmented-reduce/canonical-v1.rfrk",
+    "line": 1,
+    "column": null
+  },
+  "scopes": [
+    {
+      "id": "q0",
+      "parent": null,
+      "origin": {
+        "kind": "source",
+        "source_id": "segmented-reduce/canonical-v1.rfrk",
+        "line": 1,
+        "column": null
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "r0",
+      "name": "contributions",
+      "element_type": "f64",
+      "rank": 1,
+      "origin": {
+        "kind": "source",
+        "source_id": "segmented-reduce/canonical-v1.rfrk",
+        "line": 1,
+        "column": null
+      }
+    },
+    {
+      "id": "r1",
+      "name": "segment_offsets",
+      "element_type": "u32",
+      "rank": 1,
+      "origin": {
+        "kind": "source",
+        "source_id": "segmented-reduce/canonical-v1.rfrk",
+        "line": 2,
+        "column": null
+      }
+    },
+    {
+      "id": "r2",
+      "name": "segment_sums",
+      "element_type": "f64",
+      "rank": 1,
+      "origin": {
+        "kind": "source",
+        "source_id": "segmented-reduce/canonical-v1.rfrk",
+        "line": 3,
+        "column": null
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "e0",
+      "name": "fmm_segmented_sum_v1",
+      "stage": "compute",
+      "scope_id": "q0",
+      "parameters": [
+        {
+          "id": "s0",
+          "name": "value_count",
+          "type": "u32",
+          "scope_id": "q0",
+          "origin": {
+            "kind": "source",
+            "source_id": "segmented-reduce/canonical-v1.rfrk",
+            "line": 5,
+            "column": null
+          }
+        },
+        {
+          "id": "s1",
+          "name": "segment_count",
+          "type": "u32",
+          "scope_id": "q0",
+          "origin": {
+            "kind": "source",
+            "source_id": "segmented-reduce/canonical-v1.rfrk",
+            "line": 5,
+            "column": null
+          }
+        }
+      ],
+      "body": [
+        {
+          "kind": "segmented_reduce",
+          "id": "n0",
+          "origin": {
+            "kind": "source",
+            "source_id": "segmented-reduce/canonical-v1.rfrk",
+            "line": 6,
+            "column": null
+          },
+          "scope_id": "q0",
+          "input_resource": "r0",
+          "offsets_resource": "r1",
+          "output_resource": "r2",
+          "value_count": {
+            "id": "n1",
+            "type": "u32",
+            "symbol_id": "s0",
+            "origin": {
+              "kind": "source",
+              "source_id": "segmented-reduce/canonical-v1.rfrk",
+              "line": 6,
+              "column": null
+            }
+          },
+          "segment_count": {
+            "id": "n2",
+            "type": "u32",
+            "symbol_id": "s1",
+            "origin": {
+              "kind": "source",
+              "source_id": "segmented-reduce/canonical-v1.rfrk",
+              "line": 6,
+              "column": null
+            }
+          },
+          "value_type": "f64",
+          "operator": "add",
+          "identity": "0.0",
+          "layout": "csr_offsets",
+          "scope": "dispatch",
+          "order": "source",
+          "empty": "identity",
+          "effects": [
+            {
+              "resource_id": "r0",
+              "mode": "read"
+            },
+            {
+              "resource_id": "r1",
+              "mode": "read"
+            },
+            {
+              "resource_id": "r2",
+              "mode": "write"
+            }
+          ],
+          "resource_order": [
+            "r0",
+            "r1",
+            "r2"
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "resource_id": "r0",
+          "mode": "read"
+        },
+        {
+          "resource_id": "r1",
+          "mode": "read"
+        },
+        {
+          "resource_id": "r2",
+          "mode": "write"
+        }
+      ],
+      "resource_order": [
+        "r0",
+        "r1",
+        "r2"
+      ],
+      "protocol": {
+        "dispatch_symbol": null,
+        "policy": "fixed_one_workgroup",
+        "workgroups": [
+          1,
+          1,
+          1
+        ],
+        "local_size": [
+          64,
+          1,
+          1
+        ],
+        "active_invocation": [
+          0,
+          0,
+          0
+        ]
+      },
+      "origin": {
+        "kind": "source",
+        "source_id": "segmented-reduce/canonical-v1.rfrk",
+        "line": 5,
+        "column": null
+      }
+    }
+  ]
+}

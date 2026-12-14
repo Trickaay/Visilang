@@ -1,0 +1,3053 @@
+{
+  "schema": "relativity.layout-physical-plans/v1",
+  "abi": {
+    "f32": [
+      4,
+      4,
+      4
+    ],
+    "i32": [
+      4,
+      4,
+      4
+    ],
+    "u32": [
+      4,
+      4,
+      4
+    ],
+    "vec2": [
+      8,
+      8,
+      8
+    ],
+    "vec3": [
+      12,
+      16,
+      16
+    ],
+    "vec4": [
+      16,
+      16,
+      16
+    ]
+  },
+  "cases": [
+    {
+      "layout": "DENSE",
+      "n": 0,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:resource:r0:dense",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:resource:r1:dense",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 16,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:resource:r0:dense",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "DENSE",
+            "owner_id": "r0",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 16,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:resource:r1:dense",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "DENSE",
+            "owner_id": "r1",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2",
+        "resolution_sha256": "baf8ff3b327529b73663422f0df681a8d020e3670b611f5f762c893ca8159361",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "361041859297b381a3dd36d222d5c8ca83f4c0aa14e36556bf4e4b81f99b0c96"
+    },
+    {
+      "layout": "DENSE",
+      "n": 1,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:resource:r0:dense",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:resource:r1:dense",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 16,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:resource:r0:dense",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "DENSE",
+            "owner_id": "r0",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 16,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:resource:r1:dense",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "DENSE",
+            "owner_id": "r1",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2",
+        "resolution_sha256": "ed73c8837b4ad79014812f9b75fb89fd0c1ea4c79ec56b017cf32a6796f731df",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "5e406c2e988585432faf896b809034f7e7958c018505c7698efe8b37c25db556"
+    },
+    {
+      "layout": "DENSE",
+      "n": 3,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:resource:r0:dense",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:resource:r1:dense",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 48,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:resource:r0:dense",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "DENSE",
+            "owner_id": "r0",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 48,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:resource:r1:dense",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "DENSE",
+            "owner_id": "r1",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2",
+        "resolution_sha256": "a875d871c828744194fac3b3a5fee559d6d5aea42fe2f0e6bb7de9c885cbe865",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "a3e871dc7038faf8bc0382e0afe3953f9fe60640bcc92967b6ef271bc90543a0"
+    },
+    {
+      "layout": "DENSE",
+      "n": 65,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:resource:r0:dense",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:resource:r1:dense",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 1040,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:resource:r0:dense",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "DENSE",
+            "owner_id": "r0",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 1040,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:resource:r1:dense",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "DENSE",
+            "owner_id": "r1",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2",
+        "resolution_sha256": "42811d11beadf4dd33b32014cd5434d74c119b6b8f132d6b20dc5158c8bb030b",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "f6c6317cfba9da78affe5f0f930b5406af140e1272a3fac9b73a72ff307847ac"
+    },
+    {
+      "layout": "SOA",
+      "n": 0,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r0:soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r1:soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 16,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:member:r0:soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 16,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:member:r1:soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371",
+        "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "5938e9d19fd3dd70bc4cac7e6a91b28f09c20816811ddb8c3713cf3146598c21"
+    },
+    {
+      "layout": "SOA",
+      "n": 1,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r0:soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r1:soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 16,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:member:r0:soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 16,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:member:r1:soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371",
+        "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "58315d84d00cb3b03a50bbca2be43b24925a25a83b95e1ea19e68c8815e697a2"
+    },
+    {
+      "layout": "SOA",
+      "n": 3,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r0:soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r1:soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 48,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:member:r0:soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 48,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:member:r1:soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "132b76fe1a0ded71231cefe3d7a3bbf660c9e5e13f63ebeac6b2614d8e938557"
+    },
+    {
+      "layout": "SOA",
+      "n": 65,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r0:soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r1:soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 1040,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:member:r0:soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 1040,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:member:r1:soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371",
+        "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "ec08c222a72166e4c362ce00b6fc9869820f334dce681be04c68b9d45d8cc502"
+    },
+    {
+      "layout": "AOS",
+      "n": 0,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 16,
+            "buffer_id": "physical:bundle:particles:aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 32,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:aos",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "AOS",
+            "owner_id": "particles",
+            "record_layout": {
+              "alignment": 16,
+              "kind": "RecordLayoutV1",
+              "members": [
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 0,
+                  "payload_size": 12,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r0"
+                  },
+                  "slot_size": 16
+                },
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 16,
+                  "payload_size": 16,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r1"
+                  },
+                  "slot_size": 16
+                }
+              ],
+              "padding": [
+                {
+                  "kind": "PaddingSpanV1",
+                  "offset": 12,
+                  "size": 4
+                }
+              ],
+              "stride": 32
+            }
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960",
+        "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "5745a23809039d7b71f253e193ce4580346dc3f1943dbf375d5456af90f15630"
+    },
+    {
+      "layout": "AOS",
+      "n": 1,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 16,
+            "buffer_id": "physical:bundle:particles:aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 32,
+            "element_stride": 32,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:aos",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "AOS",
+            "owner_id": "particles",
+            "record_layout": {
+              "alignment": 16,
+              "kind": "RecordLayoutV1",
+              "members": [
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 0,
+                  "payload_size": 12,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r0"
+                  },
+                  "slot_size": 16
+                },
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 16,
+                  "payload_size": 16,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r1"
+                  },
+                  "slot_size": 16
+                }
+              ],
+              "padding": [
+                {
+                  "kind": "PaddingSpanV1",
+                  "offset": 12,
+                  "size": 4
+                }
+              ],
+              "stride": 32
+            }
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960",
+        "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "44fe55056b7470939cddf96506cba7890ed78ba75d2032ddf49ab74d53178de1"
+    },
+    {
+      "layout": "AOS",
+      "n": 3,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 16,
+            "buffer_id": "physical:bundle:particles:aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 96,
+            "element_stride": 32,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:aos",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "AOS",
+            "owner_id": "particles",
+            "record_layout": {
+              "alignment": 16,
+              "kind": "RecordLayoutV1",
+              "members": [
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 0,
+                  "payload_size": 12,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r0"
+                  },
+                  "slot_size": 16
+                },
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 16,
+                  "payload_size": 16,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r1"
+                  },
+                  "slot_size": 16
+                }
+              ],
+              "padding": [
+                {
+                  "kind": "PaddingSpanV1",
+                  "offset": 12,
+                  "size": 4
+                }
+              ],
+              "stride": 32
+            }
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "8a1b05c2345b82b2c321e9f8e0e4ed8d0e67878b513582d7d01fef2d48d2952a"
+    },
+    {
+      "layout": "AOS",
+      "n": 65,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 12,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 16,
+            "buffer_id": "physical:bundle:particles:aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 16,
+            "permutation": null,
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 2080,
+            "element_stride": 32,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:aos",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "AOS",
+            "owner_id": "particles",
+            "record_layout": {
+              "alignment": 16,
+              "kind": "RecordLayoutV1",
+              "members": [
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 0,
+                  "payload_size": 12,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r0"
+                  },
+                  "slot_size": 16
+                },
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 16,
+                  "payload_size": 16,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r1"
+                  },
+                  "slot_size": 16
+                }
+              ],
+              "padding": [
+                {
+                  "kind": "PaddingSpanV1",
+                  "offset": 12,
+                  "size": 4
+                }
+              ],
+              "stride": 32
+            }
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960",
+        "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "351e0b78ea50b32880a2334c1ceade066c258d7145e2941da49e2c02f0f627c2"
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 0,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 12,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 0,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "768f1e9e30d2f2e2dc79ca8a4887e47914361edccec887e48a6d0af6870f72d7",
+              "physical_to_logical": [],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 16,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 0,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "768f1e9e30d2f2e2dc79ca8a4887e47914361edccec887e48a6d0af6870f72d7",
+              "physical_to_logical": [],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 4,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 4,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 16,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:member:r0:morton_soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 16,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:member:r1:morton_soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "d65382e5462a1e3d3fe59bd66d075739a3e94176f1c07a3a7e0ecda9947f7abc",
+        "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "daf10ac80e6bb7763231fbfcc090b15ee0632f273ef19db8c641d010ba3304d3"
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 1,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 12,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 1,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                0
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "128874024b4a0a579f6ba8151366f4c7e11771472c3b10f921c975ef657dd21b",
+              "physical_to_logical": [
+                0
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 16,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 1,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                0
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "128874024b4a0a579f6ba8151366f4c7e11771472c3b10f921c975ef657dd21b",
+              "physical_to_logical": [
+                0
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 4,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 4,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 16,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:member:r0:morton_soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 16,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:member:r1:morton_soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "1a64c2aeb0b41b7dc74fe3576b511abf29595e0f26e777fdcd0b9d2df8af43bd",
+        "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "ba29cb7e243e7fcf07ce97d45d7574210f08e9230da1b07e879a96ebb0f1c502"
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 3,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 12,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 3,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                1,
+                0,
+                2
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d",
+              "physical_to_logical": [
+                1,
+                0,
+                2
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "d7967b7f751c85abb6746ae88dabe103a0003aa3db5e6dfa02fe7da7d2941ba1"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 16,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 3,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                1,
+                0,
+                2
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d",
+              "physical_to_logical": [
+                1,
+                0,
+                2
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "d7967b7f751c85abb6746ae88dabe103a0003aa3db5e6dfa02fe7da7d2941ba1"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 12,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 12,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 48,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:member:r0:morton_soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 48,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:member:r1:morton_soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "3cf3ec8f4e28f9d8e42e071db36ad28568ac052729a3c158c3c805b241b08edd",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "5673e9c4fa41d33f1e6097a23e5f7a33b984e898381085fe89216b2780b5fc64"
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 65,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 12,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 65,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                0,
+                40,
+                15,
+                55,
+                30,
+                6,
+                46,
+                21,
+                61,
+                36,
+                11,
+                51,
+                26,
+                2,
+                42,
+                17,
+                57,
+                32,
+                8,
+                48,
+                23,
+                63,
+                38,
+                13,
+                53,
+                28,
+                4,
+                44,
+                19,
+                59,
+                34,
+                10,
+                50,
+                25,
+                1,
+                41,
+                16,
+                56,
+                31,
+                7,
+                47,
+                22,
+                62,
+                37,
+                12,
+                52,
+                27,
+                3,
+                43,
+                18,
+                58,
+                33,
+                9,
+                49,
+                24,
+                64,
+                39,
+                14,
+                54,
+                29,
+                5,
+                45,
+                20,
+                60,
+                35
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "d98db08323756ce6b7899803b988582eb68394139efa3452239056e79265dbd7",
+              "physical_to_logical": [
+                0,
+                34,
+                13,
+                47,
+                26,
+                60,
+                5,
+                39,
+                18,
+                52,
+                31,
+                10,
+                44,
+                23,
+                57,
+                2,
+                36,
+                15,
+                49,
+                28,
+                62,
+                7,
+                41,
+                20,
+                54,
+                33,
+                12,
+                46,
+                25,
+                59,
+                4,
+                38,
+                17,
+                51,
+                30,
+                64,
+                9,
+                43,
+                22,
+                56,
+                1,
+                35,
+                14,
+                48,
+                27,
+                61,
+                6,
+                40,
+                19,
+                53,
+                32,
+                11,
+                45,
+                24,
+                58,
+                3,
+                37,
+                16,
+                50,
+                29,
+                63,
+                8,
+                42,
+                21,
+                55
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "ceaa2e9cd08f1225392cbbfd0687bd03e7bd2434f1eaf8d0e1e9fc02a8760a82"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "element_stride": 16,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 16,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 65,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                0,
+                40,
+                15,
+                55,
+                30,
+                6,
+                46,
+                21,
+                61,
+                36,
+                11,
+                51,
+                26,
+                2,
+                42,
+                17,
+                57,
+                32,
+                8,
+                48,
+                23,
+                63,
+                38,
+                13,
+                53,
+                28,
+                4,
+                44,
+                19,
+                59,
+                34,
+                10,
+                50,
+                25,
+                1,
+                41,
+                16,
+                56,
+                31,
+                7,
+                47,
+                22,
+                62,
+                37,
+                12,
+                52,
+                27,
+                3,
+                43,
+                18,
+                58,
+                33,
+                9,
+                49,
+                24,
+                64,
+                39,
+                14,
+                54,
+                29,
+                5,
+                45,
+                20,
+                60,
+                35
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "d98db08323756ce6b7899803b988582eb68394139efa3452239056e79265dbd7",
+              "physical_to_logical": [
+                0,
+                34,
+                13,
+                47,
+                26,
+                60,
+                5,
+                39,
+                18,
+                52,
+                31,
+                10,
+                44,
+                23,
+                57,
+                2,
+                36,
+                15,
+                49,
+                28,
+                62,
+                7,
+                41,
+                20,
+                54,
+                33,
+                12,
+                46,
+                25,
+                59,
+                4,
+                38,
+                17,
+                51,
+                30,
+                64,
+                9,
+                43,
+                22,
+                56,
+                1,
+                35,
+                14,
+                48,
+                27,
+                61,
+                6,
+                40,
+                19,
+                53,
+                32,
+                11,
+                45,
+                24,
+                58,
+                3,
+                37,
+                16,
+                50,
+                29,
+                63,
+                8,
+                42,
+                21,
+                55
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "ceaa2e9cd08f1225392cbbfd0687bd03e7bd2434f1eaf8d0e1e9fc02a8760a82"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 260,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 260,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 1040,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:member:r0:morton_soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 1040,
+            "element_stride": 16,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:member:r1:morton_soa",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_SOA",
+            "owner_id": "particles",
+            "record_layout": null
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "fbe0fff446d0a0ad0bf5ba03cd0294b336bf704f8034ee9899e96a14a1ebc92f",
+        "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "6d7f8f18297b2798b022282ea66093af2291431fc1de155e825dd4c18e3777c4"
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 0,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 12,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 0,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "768f1e9e30d2f2e2dc79ca8a4887e47914361edccec887e48a6d0af6870f72d7",
+              "physical_to_logical": [],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 16,
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 0,
+            "payload_size": 16,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 0,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "768f1e9e30d2f2e2dc79ca8a4887e47914361edccec887e48a6d0af6870f72d7",
+              "physical_to_logical": [],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 4,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 4,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 0,
+            "element_stride": 32,
+            "empty": true,
+            "extent": 0,
+            "id": "physical:bundle:particles:morton_aos",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_AOS",
+            "owner_id": "particles",
+            "record_layout": {
+              "alignment": 16,
+              "kind": "RecordLayoutV1",
+              "members": [
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 0,
+                  "payload_size": 12,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r0"
+                  },
+                  "slot_size": 16
+                },
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 16,
+                  "payload_size": 16,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r1"
+                  },
+                  "slot_size": 16
+                }
+              ],
+              "padding": [
+                {
+                  "kind": "PaddingSpanV1",
+                  "offset": 12,
+                  "size": 4
+                }
+              ],
+              "stride": 32
+            }
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "d31512a1271ef9ab47c1ed8923ec182c580244dae71f87ae414ae63b7b80dd6f",
+        "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "5c1775f44f1f18d776949357da9d437c78f88c68fcabec617318001227f085d6"
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 1,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 12,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 1,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                0
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "128874024b4a0a579f6ba8151366f4c7e11771472c3b10f921c975ef657dd21b",
+              "physical_to_logical": [
+                0
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 16,
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 1,
+            "payload_size": 16,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 1,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                0
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "128874024b4a0a579f6ba8151366f4c7e11771472c3b10f921c975ef657dd21b",
+              "physical_to_logical": [
+                0
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 4,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 4,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 32,
+            "element_stride": 32,
+            "empty": false,
+            "extent": 1,
+            "id": "physical:bundle:particles:morton_aos",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_AOS",
+            "owner_id": "particles",
+            "record_layout": {
+              "alignment": 16,
+              "kind": "RecordLayoutV1",
+              "members": [
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 0,
+                  "payload_size": 12,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r0"
+                  },
+                  "slot_size": 16
+                },
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 16,
+                  "payload_size": 16,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r1"
+                  },
+                  "slot_size": 16
+                }
+              ],
+              "padding": [
+                {
+                  "kind": "PaddingSpanV1",
+                  "offset": 12,
+                  "size": 4
+                }
+              ],
+              "stride": 32
+            }
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "56bd65494f2745423e5e35d8dc9d205186859ae9f92db143ccd7e49095bd37ca",
+        "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "fe1b19acaf99a3702a4736d3aa3549d6a8512ab2406fef94ac32aa81099eb7e6"
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 3,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 12,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 3,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                1,
+                0,
+                2
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d",
+              "physical_to_logical": [
+                1,
+                0,
+                2
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "d7967b7f751c85abb6746ae88dabe103a0003aa3db5e6dfa02fe7da7d2941ba1"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 16,
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 3,
+            "payload_size": 16,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 3,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                1,
+                0,
+                2
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d",
+              "physical_to_logical": [
+                1,
+                0,
+                2
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "d7967b7f751c85abb6746ae88dabe103a0003aa3db5e6dfa02fe7da7d2941ba1"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 12,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 12,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 96,
+            "element_stride": 32,
+            "empty": false,
+            "extent": 3,
+            "id": "physical:bundle:particles:morton_aos",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_AOS",
+            "owner_id": "particles",
+            "record_layout": {
+              "alignment": 16,
+              "kind": "RecordLayoutV1",
+              "members": [
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 0,
+                  "payload_size": 12,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r0"
+                  },
+                  "slot_size": 16
+                },
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 16,
+                  "payload_size": 16,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r1"
+                  },
+                  "slot_size": 16
+                }
+              ],
+              "padding": [
+                {
+                  "kind": "PaddingSpanV1",
+                  "offset": 12,
+                  "size": 4
+                }
+              ],
+              "stride": 32
+            }
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "6c6f1f09c2843460f34313a390b17e08097f18a09552a21d38c9731be1fac540",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "c532198cebc24a4e312cf28779b4930fc1cf4ccdf76a497b6dab936175b28b7a"
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 65,
+      "plan": {
+        "accesses": [
+          {
+            "alignment": 16,
+            "base_offset": 0,
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 12,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 65,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                0,
+                40,
+                15,
+                55,
+                30,
+                6,
+                46,
+                21,
+                61,
+                36,
+                11,
+                51,
+                26,
+                2,
+                42,
+                17,
+                57,
+                32,
+                8,
+                48,
+                23,
+                63,
+                38,
+                13,
+                53,
+                28,
+                4,
+                44,
+                19,
+                59,
+                34,
+                10,
+                50,
+                25,
+                1,
+                41,
+                16,
+                56,
+                31,
+                7,
+                47,
+                22,
+                62,
+                37,
+                12,
+                52,
+                27,
+                3,
+                43,
+                18,
+                58,
+                33,
+                9,
+                49,
+                24,
+                64,
+                39,
+                14,
+                54,
+                29,
+                5,
+                45,
+                20,
+                60,
+                35
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "d98db08323756ce6b7899803b988582eb68394139efa3452239056e79265dbd7",
+              "physical_to_logical": [
+                0,
+                34,
+                13,
+                47,
+                26,
+                60,
+                5,
+                39,
+                18,
+                52,
+                31,
+                10,
+                44,
+                23,
+                57,
+                2,
+                36,
+                15,
+                49,
+                28,
+                62,
+                7,
+                41,
+                20,
+                54,
+                33,
+                12,
+                46,
+                25,
+                59,
+                4,
+                38,
+                17,
+                51,
+                30,
+                64,
+                9,
+                43,
+                22,
+                56,
+                1,
+                35,
+                14,
+                48,
+                27,
+                61,
+                6,
+                40,
+                19,
+                53,
+                32,
+                11,
+                45,
+                24,
+                58,
+                3,
+                37,
+                16,
+                50,
+                29,
+                63,
+                8,
+                42,
+                21,
+                55
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "ceaa2e9cd08f1225392cbbfd0687bd03e7bd2434f1eaf8d0e1e9fc02a8760a82"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            },
+            "slot_size": 16
+          },
+          {
+            "alignment": 16,
+            "base_offset": 16,
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "element_stride": 32,
+            "kind": "PhysicalAccessPlanV1",
+            "logical_extent": 65,
+            "payload_size": 16,
+            "permutation": {
+              "bundle_id": "particles",
+              "extent": 65,
+              "kind": "PermutationPlanV1",
+              "logical_to_physical": [
+                0,
+                40,
+                15,
+                55,
+                30,
+                6,
+                46,
+                21,
+                61,
+                36,
+                11,
+                51,
+                26,
+                2,
+                42,
+                17,
+                57,
+                32,
+                8,
+                48,
+                23,
+                63,
+                38,
+                13,
+                53,
+                28,
+                4,
+                44,
+                19,
+                59,
+                34,
+                10,
+                50,
+                25,
+                1,
+                41,
+                16,
+                56,
+                31,
+                7,
+                47,
+                22,
+                62,
+                37,
+                12,
+                52,
+                27,
+                3,
+                43,
+                18,
+                58,
+                33,
+                9,
+                49,
+                24,
+                64,
+                39,
+                14,
+                54,
+                29,
+                5,
+                45,
+                20,
+                60,
+                35
+              ],
+              "logical_to_physical_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "permutation_sha256": "d98db08323756ce6b7899803b988582eb68394139efa3452239056e79265dbd7",
+              "physical_to_logical": [
+                0,
+                34,
+                13,
+                47,
+                26,
+                60,
+                5,
+                39,
+                18,
+                52,
+                31,
+                10,
+                44,
+                23,
+                57,
+                2,
+                36,
+                15,
+                49,
+                28,
+                62,
+                7,
+                41,
+                20,
+                54,
+                33,
+                12,
+                46,
+                25,
+                59,
+                4,
+                38,
+                17,
+                51,
+                30,
+                64,
+                9,
+                43,
+                22,
+                56,
+                1,
+                35,
+                14,
+                48,
+                27,
+                61,
+                6,
+                40,
+                19,
+                53,
+                32,
+                11,
+                45,
+                24,
+                58,
+                3,
+                37,
+                16,
+                50,
+                29,
+                63,
+                8,
+                42,
+                21,
+                55
+              ],
+              "physical_to_logical_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "schema": "relativity.layout-permutation/v1",
+              "u32_morton_keys_sha256": "ceaa2e9cd08f1225392cbbfd0687bd03e7bd2434f1eaf8d0e1e9fc02a8760a82"
+            },
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            },
+            "slot_size": 16
+          }
+        ],
+        "buffers": [
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 260,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 4,
+            "allocation_identity": null,
+            "capacity_bytes": 260,
+            "element_stride": 4,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "PERMUTATION_U32",
+            "owner_id": "particles",
+            "record_layout": null
+          },
+          {
+            "alignment": 16,
+            "allocation_identity": null,
+            "capacity_bytes": 2080,
+            "element_stride": 32,
+            "empty": false,
+            "extent": 65,
+            "id": "physical:bundle:particles:morton_aos",
+            "kind": "PhysicalBufferPlanV1",
+            "layout": "MORTON_AOS",
+            "owner_id": "particles",
+            "record_layout": {
+              "alignment": 16,
+              "kind": "RecordLayoutV1",
+              "members": [
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 0,
+                  "payload_size": 12,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r0"
+                  },
+                  "slot_size": 16
+                },
+                {
+                  "alignment": 16,
+                  "kind": "MemberLayoutV1",
+                  "offset": 16,
+                  "payload_size": 16,
+                  "resource_id": {
+                    "kind": "ResourceId",
+                    "value": "r1"
+                  },
+                  "slot_size": 16
+                }
+              ],
+              "padding": [
+                {
+                  "kind": "PaddingSpanV1",
+                  "offset": 12,
+                  "size": 4
+                }
+              ],
+              "stride": 32
+            }
+          }
+        ],
+        "canonical_content_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          }
+        ],
+        "endian": "little",
+        "kind": "PhysicalLayoutPlanV1",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "logical_resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "requests_sha256": "86ff33e65ba6ebe533e511f9723280b03b739635121a3a0e9bef54a8e72fc10e",
+        "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+        "schema": "relativity.physical-layout/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      },
+      "plan_sha256": "3fd639ea7e6180e7829f753292fad28d8cf559995b4bdbd467950abe2fc65674"
+    }
+  ]
+}

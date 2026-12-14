@@ -1,0 +1,30 @@
+{
+  "schema": "relativity.native-msl-windows-tool-identities/v1",
+  "host": "windows-source-evidence",
+  "tools": [
+    {
+      "name": "glslangValidator",
+      "available": false,
+      "path": null,
+      "version": null,
+      "executable_sha256": null,
+      "observation": "unavailable-on-windows-evidence-host"
+    },
+    {
+      "name": "SPIRV-Cross",
+      "available": false,
+      "path": null,
+      "version": null,
+      "executable_sha256": null,
+      "observation": "unavailable-on-windows-evidence-host"
+    },
+    {
+      "name": "xcrun",
+      "available": false,
+      "path": null,
+      "version": null,
+      "executable_sha256": null,
+      "observation": "unavailable-on-windows-evidence-host"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+#include <metal_stdlib>
+using namespace metal;
+
+struct UBO {
+    int p_7330;
+    uchar _pad0[12];
+    packed_float3 p_7331;
+    uchar _pad1[4];
+};
+
+struct B_r0 {
+    float3 data[1];
+};
+
+struct B_r1 {
+    float4 data[1];
+};
+
+kernel void main0(constant UBO& ubo [[buffer(0)]], const device B_r0& buf_r0 [[buffer(1)]], device B_r1& buf_r1 [[buffer(2)]], uint3 gid [[thread_position_in_grid]]) {
+    int s_7332 = int(gid.x);
+    if (s_7332 < 0 || s_7332 >= ubo.p_7330) {
+        return;
+    }
+    uint t_6e36 = s_7332;
+    float3 t_6e35 = buf_r0.data[t_6e36];
+    float3 t_6e37 = float3(ubo.p_7331);
+    float3 t_6e34 = t_6e35 + t_6e37;
+    float t_6e38 = 1.0;
+    float4 t_6e33 = float4(t_6e34, t_6e38);
+    uint t_6e39 = s_7332;
+    buf_r1.data[t_6e39] = t_6e33;
+}

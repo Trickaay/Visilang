@@ -1,0 +1,17 @@
+{
+  "schema": "relativity.layout-future-native-gates/v1",
+  "gates": [
+    "PASS_NATIVE_LAYOUT_SOURCE_AND_ABI",
+    "PASS_METAL_LAYOUT_COMPILE_LINK",
+    "PASS_METAL_LAYOUT_RUNTIME_PARITY",
+    "PASS_LAYOUT_PERFORMANCE_MATCHED_WORKLOAD"
+  ],
+  "status_values": [
+    "NOT_RUN",
+    "PASS",
+    "FAIL"
+  ],
+  "trust_chain": "exact canonical predecessor packet bytes and output hashes; independently supplied reviewer/runtime facts",
+  "packet_derived_trust": false,
+  "authentication": false
+}

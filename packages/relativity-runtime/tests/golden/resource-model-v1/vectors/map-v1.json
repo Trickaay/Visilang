@@ -1,0 +1,1 @@
+{"cases":[{"adapter_observed":false,"after":"IDLE","before":"IDLE","copy_legs":0,"during":"MAPPED","name":"write-map-publish","publication_delta":1},{"adapter_observed":false,"after":"POISONED","before":"MAPPED","name":"failed-unmap-poison","publication_delta":0}],"schema":"relativity.resource-model.map-vectors/v1","timing":{"duration_ns":null,"reason":"RECORDING_NO_CLOCK"}}

@@ -1,0 +1,31 @@
+{
+  "schema": "relativity.experimental-source-provenance/v1",
+  "files": {
+    "tva_visilang.py": {
+      "source_project": "lean4-tva-visilang-v1",
+      "source_path": "src/tva_visilang.py",
+      "original_sha256": "97350fc5523dac9e6ea4f7ddc79504dce97381016a062420bc5a42e2d46919d0",
+      "packaged_sha256": "97350fc5523dac9e6ea4f7ddc79504dce97381016a062420bc5a42e2d46919d0",
+      "change": "none"
+    },
+    "feature_vector_features.py": {
+      "source_project": "feature_vector-token-v1",
+      "source_path": "src/feature_vector_features.py",
+      "original_sha256": "5976de0dd4384168673c2b8cc7f260b89dd9addb6cd2be03f1cf29e487f90b65",
+      "packaged_sha256": "c7f4ca0ccb3af28c5617beee2b837b3512ffe508121fe90d815e7d0ce1242abd",
+      "change": "package-relative import only"
+    },
+    "feature_vector_token.py": {
+      "source_project": "feature_vector-token-v1",
+      "source_path": "src/feature_vector_token.py",
+      "original_sha256": "03f2f57ceb367f9444db2e1a4eb56df932795f7c6b334003a0bd506e12d4349d",
+      "packaged_sha256": "5a53ab43954a3d07103ec55a07c7e117309e342f599de06d46f7c7c05700cf3a",
+      "change": "package-relative import only"
+    }
+  },
+  "proof": {
+    "source_path": "lean4-tva-visilang-v1/lean/TVA.lean",
+    "sha256": "10023fc6f5e6fe9133ebdbc36aa5c76de3b937eb1b36d36c68ac2b7df24463b6",
+    "scope": "exact integer list model and typed token model; not Python JSON or encryption"
+  }
+}

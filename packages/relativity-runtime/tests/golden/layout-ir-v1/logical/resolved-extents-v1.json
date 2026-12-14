@@ -1,0 +1,365 @@
+{
+  "schema": "relativity.layout-resolved-extents/v1",
+  "cases": [
+    {
+      "layout": "DENSE",
+      "n": 0,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        0
+      ],
+      "resolution_sha256": "baf8ff3b327529b73663422f0df681a8d020e3670b611f5f762c893ca8159361",
+      "empty": true,
+      "zero_extent_semantics": [
+        {
+          "domain_id": "particles",
+          "logical_field_resource_ids": [
+            {
+              "value": "r0"
+            },
+            {
+              "value": "r1"
+            }
+          ],
+          "logical_payload_bytes": 0,
+          "allocation_noop_required": true,
+          "pack_noop_required": true,
+          "compute_noop_required": true,
+          "reorder_noop_required": true,
+          "unpack_noop_required": true,
+          "runtime_identity_claimed": false,
+          "dispatch_claimed": false
+        }
+      ]
+    },
+    {
+      "layout": "DENSE",
+      "n": 1,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        1
+      ],
+      "resolution_sha256": "ed73c8837b4ad79014812f9b75fb89fd0c1ea4c79ec56b017cf32a6796f731df",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "DENSE",
+      "n": 3,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        3
+      ],
+      "resolution_sha256": "a875d871c828744194fac3b3a5fee559d6d5aea42fe2f0e6bb7de9c885cbe865",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "DENSE",
+      "n": 65,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        65
+      ],
+      "resolution_sha256": "42811d11beadf4dd33b32014cd5434d74c119b6b8f132d6b20dc5158c8bb030b",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "SOA",
+      "n": 0,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        0
+      ],
+      "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+      "empty": true,
+      "zero_extent_semantics": [
+        {
+          "domain_id": "particles",
+          "logical_field_resource_ids": [
+            {
+              "value": "r0"
+            },
+            {
+              "value": "r1"
+            }
+          ],
+          "logical_payload_bytes": 0,
+          "allocation_noop_required": true,
+          "pack_noop_required": true,
+          "compute_noop_required": true,
+          "reorder_noop_required": true,
+          "unpack_noop_required": true,
+          "runtime_identity_claimed": false,
+          "dispatch_claimed": false
+        }
+      ]
+    },
+    {
+      "layout": "SOA",
+      "n": 1,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        1
+      ],
+      "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "SOA",
+      "n": 3,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        3
+      ],
+      "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "SOA",
+      "n": 65,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        65
+      ],
+      "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "AOS",
+      "n": 0,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        0
+      ],
+      "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+      "empty": true,
+      "zero_extent_semantics": [
+        {
+          "domain_id": "particles",
+          "logical_field_resource_ids": [
+            {
+              "value": "r0"
+            },
+            {
+              "value": "r1"
+            }
+          ],
+          "logical_payload_bytes": 0,
+          "allocation_noop_required": true,
+          "pack_noop_required": true,
+          "compute_noop_required": true,
+          "reorder_noop_required": true,
+          "unpack_noop_required": true,
+          "runtime_identity_claimed": false,
+          "dispatch_claimed": false
+        }
+      ]
+    },
+    {
+      "layout": "AOS",
+      "n": 1,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        1
+      ],
+      "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "AOS",
+      "n": 3,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        3
+      ],
+      "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "AOS",
+      "n": 65,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        65
+      ],
+      "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 0,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        0
+      ],
+      "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+      "empty": true,
+      "zero_extent_semantics": [
+        {
+          "domain_id": "particles",
+          "logical_field_resource_ids": [
+            {
+              "value": "r0"
+            },
+            {
+              "value": "r1"
+            }
+          ],
+          "logical_payload_bytes": 0,
+          "allocation_noop_required": true,
+          "pack_noop_required": true,
+          "compute_noop_required": true,
+          "reorder_noop_required": true,
+          "unpack_noop_required": true,
+          "runtime_identity_claimed": false,
+          "dispatch_claimed": false
+        }
+      ]
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 1,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        1
+      ],
+      "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 3,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        3
+      ],
+      "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 65,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        65
+      ],
+      "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 0,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        0
+      ],
+      "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+      "empty": true,
+      "zero_extent_semantics": [
+        {
+          "domain_id": "particles",
+          "logical_field_resource_ids": [
+            {
+              "value": "r0"
+            },
+            {
+              "value": "r1"
+            }
+          ],
+          "logical_payload_bytes": 0,
+          "allocation_noop_required": true,
+          "pack_noop_required": true,
+          "compute_noop_required": true,
+          "reorder_noop_required": true,
+          "unpack_noop_required": true,
+          "runtime_identity_claimed": false,
+          "dispatch_claimed": false
+        }
+      ]
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 1,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        1
+      ],
+      "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 3,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        3
+      ],
+      "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+      "empty": false,
+      "zero_extent_semantics": []
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 65,
+      "domain_ids": [
+        "particles"
+      ],
+      "extents": [
+        65
+      ],
+      "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+      "empty": false,
+      "zero_extent_semantics": []
+    }
+  ]
+}

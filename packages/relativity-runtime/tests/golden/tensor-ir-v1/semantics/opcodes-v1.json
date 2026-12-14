@@ -1,0 +1,1 @@
+{"empty_domains":{"REDUCE_MAX":"TIR013","REDUCE_MEAN":"TIR013","REDUCE_SUM":"+0.0f"},"every_opcode_evidenced":true,"explicit_broadcast_only":true,"opcodes":["NEG","ADD","SUB","MUL","DIV","EXP","TANH","SQRT","GELU_TANH","BROADCAST_TO","MATMUL","REDUCE_SUM","REDUCE_MEAN","REDUCE_MAX","SOFTMAX_LAST","LAYER_NORM"],"schema":"relativity.tensor-opcode-evidence/v1"}

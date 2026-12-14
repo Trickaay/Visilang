@@ -1,0 +1,29 @@
+field hist: u32[]
+field morton: u32[]
+
+kernel radix_histogram_cooperative_v1(
+    lanes: u32, n: u32, shift: u32
+):
+    scratch bins: u32[256]
+    @dispatch
+    for lane in range(lanes):
+        @serial
+        for stripe in range(4):
+            bin = lane + stripe * 64u
+            bins[bin] = 0u
+
+        workgroup_barrier()
+
+        @serial
+        for stripe in range(4):
+            item = lane + stripe * 64u
+            if item < n:
+                key = (morton[item] >> shift) & 0xFFu
+                atomic_add(bins[key], 1u)
+
+        workgroup_barrier()
+
+        @serial
+        for stripe in range(4):
+            bin = lane + stripe * 64u
+            hist[bin] = bins[bin]

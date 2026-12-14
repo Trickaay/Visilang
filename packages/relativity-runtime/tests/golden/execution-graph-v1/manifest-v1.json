@@ -1,0 +1,189 @@
+{
+  "schema": "relativity.execution-graph-reviewed-evidence-manifest/v1",
+  "status": "PASS_S5_EXECUTION_GRAPH_V1_RESOLVER_CONTRACT-candidate",
+  "review_state": "READY_FOR_REVERIFICATION",
+  "claims": {
+    "executor": false,
+    "same_stage_concurrency": false,
+    "native": false,
+    "runtime": false,
+    "placement": false,
+    "timing": false,
+    "performance": false,
+    "allocation": false,
+    "residency": false,
+    "zero_copy": false,
+    "transfer": false,
+    "application_migration": false,
+    "public_cutover": false,
+    "authentication": false,
+    "provenance": false,
+    "full_s4": false
+  },
+  "trust": {
+    "reviewed_canonical_evidence": true,
+    "closed_ordered_artifact_set": true,
+    "native_resolver_rebuilt_twice": true,
+    "bounded_differential_checked_twice": true,
+    "legacy_source_identity_recovered": true,
+    "test_time_regeneration": false,
+    "mutable_evidence_accepted": false,
+    "unkeyed_sha256_authentication": false,
+    "provenance_established": false,
+    "external_review_required": true
+  },
+  "recovered_legacy_source": {
+    "path": "private-legacy-source/desktop_app/frame_graph.py",
+    "sha256": "652110d2d2aa91297e97c0194bad8002276c1539bff5b3acba7d51b60031fb4d"
+  },
+  "artifacts": [
+    {
+      "path": "canonical/capability-catalog-v1.json",
+      "sha256": "10a1548b0668cd1076a249b52b8682d23bfac05777edcb7139cf5ca04826d329",
+      "size": 2366,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/edges-v1.json",
+      "sha256": "bb1284683550874faf63d492a4f6a61d7766dbbd80650f54cb416095197b2089",
+      "size": 774,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/graph-v1.json",
+      "sha256": "09c216760d918ced8c703ee9dc7edff25c72cc95d682aa27fa682d33e289f3b9",
+      "size": 1857,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/stages-v1.json",
+      "sha256": "e7773d76ae6c39dc83584d011fecc2f16c201b851869b22a5a7a3ec8fc2594cb",
+      "size": 182,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/telemetry-v1.json",
+      "sha256": "d6a282497e7b47af26a8022c10b073e27fd7a62cffc5ddd6232845f64240c6d5",
+      "size": 737,
+      "media_type": "application/json"
+    },
+    {
+      "path": "legacy/basic-v1.json",
+      "sha256": "eda277cbee257bc52b228fe3f409e53a6f9e7d08dbed68e7e3c72fd0bebe5f65",
+      "size": 635,
+      "media_type": "application/json"
+    },
+    {
+      "path": "legacy/differential-v1.json",
+      "sha256": "ed1ab1826a067c1aa2233bbf2d3d2065e6dd46044d19bfb6814e841e45bfeb70",
+      "size": 758,
+      "media_type": "application/json"
+    },
+    {
+      "path": "real-bvh/n3-graph-v1.json",
+      "sha256": "4bb8fc855825f599d4d45489dd5f45265bad858e46794894d31558d44832268f",
+      "size": 17287,
+      "media_type": "application/json"
+    },
+    {
+      "path": "real-bvh/n3-resolution-v1.json",
+      "sha256": "48bb08460138794f2fbf9a7fdc0f6753b3ab8521f74e08caa370bdc508ca71f0",
+      "size": 56227,
+      "media_type": "application/json"
+    },
+    {
+      "path": "real-bvh/n3-telemetry-v1.json",
+      "sha256": "29258fc681d87732b38f82171624ac2bac4f5adc5c7074d21c5d7f54c3dea081",
+      "size": 4800,
+      "media_type": "application/json"
+    },
+    {
+      "path": "vectors/cycle-v1.json",
+      "sha256": "9146eff43bc8b576ecd803ed0c2ed3d118f39d301a6f2ac03a1e6820183385f0",
+      "size": 721,
+      "media_type": "application/json"
+    },
+    {
+      "path": "vectors/diagnostic-inventory-v1.json",
+      "sha256": "1cbe86629e6ab9275570dc10d1d0579950638cd23f6292aaee073b562831a67a",
+      "size": 383,
+      "media_type": "application/json"
+    },
+    {
+      "path": "vectors/hazard-matrix-v1.json",
+      "sha256": "b6b5142f82f65415f0d91019f4c6c644d0f52dfafc862869014a22d072ec6f22",
+      "size": 1077,
+      "media_type": "application/json"
+    },
+    {
+      "path": "vectors/multi-reason-v1.json",
+      "sha256": "d08e661a226d3b97b022f30ca97989b9b83dfeede4715c9547d59c130cb4a839",
+      "size": 889,
+      "media_type": "application/json"
+    },
+    {
+      "path": "vectors/planner-v1.json",
+      "sha256": "a93bcc3ce7853e1a26ee21fe05e07dcb91567d74f0426a696ec78b4eda3d3a96",
+      "size": 2657,
+      "media_type": "application/json"
+    }
+  ],
+  "protected_sources": [
+    {
+      "path": "src/relativity_kernel_dsl/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_model.py",
+      "sha256": "4c297f923f89f49e77e5cc72d59408a1cd96c973355aab685867178ffa0eab85"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_validation.py",
+      "sha256": "63575f0d290da800cef5c71c0684becbe63a366aedbb87eb3f67075fcd17d0b0"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_dump.py",
+      "sha256": "49c8816c8601f61ac7d07eb1a883d755e95f5921e23950b7fabc9c5b1b8268b8"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_codegen_glsl.py",
+      "sha256": "229d0d1ba2b8705e6ba0b946181173df419ab4ef906157e64b33101d32b9f31d"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_poc0_adapter.py",
+      "sha256": "70848d378333083cbab5055af0355b5547c6ce28651e6ef9b5459d5113931cce"
+    },
+    {
+      "path": "tests/test_poc0_golden.py",
+      "sha256": "ab4f83ecf020f5acb6f28023a1baab35cd20795bd274c74321bcb2b30a0b97df"
+    },
+    {
+      "path": "tests/test_reduce_core_gate_v1.py",
+      "sha256": "e14520aa9585c2b471b44732daeb827620839e65cac987e32fbbb25c52df2a42"
+    },
+    {
+      "path": "tests/test_scan_core_gate_v1.py",
+      "sha256": "5c719fb827add56645387c5558083d264f738b7110c5293fabef592a197b6aa5"
+    },
+    {
+      "path": "tests/test_compact_core_gate_v1.py",
+      "sha256": "d3327d2a3efdc5c1597939a995f7c5e4102e88ddc1ab20fa758b2b7d8586310f"
+    },
+    {
+      "path": "tests/golden/segmented-reduce-contract-v1/manifest-v1.json",
+      "sha256": "b0b829108f38fb82f21434dc2d3144f4e98690a07599af3dbf363529ce9e533f"
+    },
+    {
+      "path": "tests/golden/scratch-contract-v1/manifest-v1.json",
+      "sha256": "dc76bdc9568ca97871fd66c1d777f4315279fa2fe9ec9b91bc397828913df516"
+    },
+    {
+      "path": "tests/golden/execution-scope-contract-v1/manifest-v1.json",
+      "sha256": "279280370039ff86d0d7de264985198208724d201350858e37b529c04e57a568"
+    },
+    {
+      "path": "tests/golden/synchronization-contract-v1/manifest-v1.json",
+      "sha256": "8da0b4bef5535ecf63a12ccc0d01be2b7fd7b58da96e1225991e68b5b9f2ca1c"
+    }
+  ]
+}

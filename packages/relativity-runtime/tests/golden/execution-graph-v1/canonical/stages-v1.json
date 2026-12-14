@@ -1,0 +1,17 @@
+{
+  "schema": "relativity.execution-graph-stages/v1",
+  "stages": [
+    [
+      "load"
+    ],
+    [
+      "reduce"
+    ],
+    [
+      "scan"
+    ],
+    [
+      "inspect"
+    ]
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "relativity.layout-fmm-upward-evidence/v1",
+  "orders": [
+    {
+      "order": 1,
+      "coefficient_count": 4,
+      "stage_hashes": [
+        {
+          "stage": "P2M",
+          "level": 2,
+          "input_sha256": "987038e2b5a1cf60398d6fc5801aabbf7c798d08766f9c5c32aaabef9f868f95",
+          "output_sha256": "ac09e8bace27cc531b35f189e6ff986fc94587559f6730ccd506b795a2b72c29",
+          "oracle_sha256": "ac09e8bace27cc531b35f189e6ff986fc94587559f6730ccd506b795a2b72c29"
+        },
+        {
+          "stage": "M2M",
+          "level": 1,
+          "input_sha256": "67115ec216784c6476f63e6b308b9ec78b938ba89900a762d426319ba5151bf5",
+          "output_sha256": "9c0b1e7bbffc1b2660c54425de28b32408b5973a11ddddbd7ac8682f74971ad7",
+          "oracle_sha256": "9c0b1e7bbffc1b2660c54425de28b32408b5973a11ddddbd7ac8682f74971ad7"
+        },
+        {
+          "stage": "M2M",
+          "level": 0,
+          "input_sha256": "ab1a0f8796c9e8e8b9a3b24dc775eab0c92b172f6e270a7e0d2295e51273556b",
+          "output_sha256": "db1ce67d344d3679b1fdb80bc35d7a29a3b4aa6ae3a2b40d1796f84a74ae6f4f",
+          "oracle_sha256": "db1ce67d344d3679b1fdb80bc35d7a29a3b4aa6ae3a2b40d1796f84a74ae6f4f"
+        }
+      ],
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "conserved": true,
+      "result_sha256": "0e4b4063568bf2f0ce6c3281cc867ba670730395daece9b2e6af2c56617231e9",
+      "oracle_compared": true,
+      "segmented_reduce_contract_compared": true,
+      "current_fmm_compared": true
+    },
+    {
+      "order": 2,
+      "coefficient_count": 10,
+      "stage_hashes": [
+        {
+          "stage": "P2M",
+          "level": 2,
+          "input_sha256": "6fd80275c612169c018b168c0db9fbbd2729642b6e8ffb11ad82566fb5b3fbdf",
+          "output_sha256": "75341edbcbb31b59454247626c4034c63e4c330ffba2c30226421d769edbaa4b",
+          "oracle_sha256": "75341edbcbb31b59454247626c4034c63e4c330ffba2c30226421d769edbaa4b"
+        },
+        {
+          "stage": "M2M",
+          "level": 1,
+          "input_sha256": "195e817ddb255793d66b7aa797a8e631c1ea16af78d5af0cd001ef13419098d4",
+          "output_sha256": "b2d76443d497c79266c28170b3078e0fea694a800c1260faeaf7e30d999f71a0",
+          "oracle_sha256": "b2d76443d497c79266c28170b3078e0fea694a800c1260faeaf7e30d999f71a0"
+        },
+        {
+          "stage": "M2M",
+          "level": 0,
+          "input_sha256": "198c9895e2843a7d69772ccdb1fb9f43a75038cc332766bb38db2d417af61744",
+          "output_sha256": "fa40ba551de34012834a09e9d80c7a2fcba4d269d1fec931debfeff268ecb329",
+          "oracle_sha256": "fa40ba551de34012834a09e9d80c7a2fcba4d269d1fec931debfeff268ecb329"
+        }
+      ],
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "conserved": true,
+      "result_sha256": "381f6e4e5e2a3fcc8558382c585509386a3420e47db81cbce02e368cb3d4702f",
+      "oracle_compared": true,
+      "segmented_reduce_contract_compared": true,
+      "current_fmm_compared": true
+    },
+    {
+      "order": 3,
+      "coefficient_count": 20,
+      "stage_hashes": [
+        {
+          "stage": "P2M",
+          "level": 2,
+          "input_sha256": "aabee490e1d162ed21d5a0bc4a3ed16f63048f3c09f81635d9c932e12becbc9b",
+          "output_sha256": "96b6666be703b4c84796cc38fbb60996812651c2fb3c3d65e1007912b2304b8d",
+          "oracle_sha256": "96b6666be703b4c84796cc38fbb60996812651c2fb3c3d65e1007912b2304b8d"
+        },
+        {
+          "stage": "M2M",
+          "level": 1,
+          "input_sha256": "aa313fb75be19e93be3fbc2353c7a050979fe34c754bfcef6ebcf76b7ae73fc4",
+          "output_sha256": "902ef9ab862ed01ca84949105a69a01b11c71c3279fd1fa5e8fdd4f3ad4a257d",
+          "oracle_sha256": "902ef9ab862ed01ca84949105a69a01b11c71c3279fd1fa5e8fdd4f3ad4a257d"
+        },
+        {
+          "stage": "M2M",
+          "level": 0,
+          "input_sha256": "19a45517235dd9b35e492d482bce0006bc155d713e09bce160afd01c290a45ed",
+          "output_sha256": "e3e7a3665fbc8cd1a99cc2612a9ae329cee112e254002e319b454d39346636c1",
+          "oracle_sha256": "e3e7a3665fbc8cd1a99cc2612a9ae329cee112e254002e319b454d39346636c1"
+        }
+      ],
+      "max_abs_error": 0.0,
+      "max_rel_error": 0.0,
+      "conserved": true,
+      "result_sha256": "b05de23b16ddd6efdd86d148e47dcee72a810d36b19d5fa8a59e716ede6409f2",
+      "oracle_compared": true,
+      "segmented_reduce_contract_compared": true,
+      "current_fmm_compared": true
+    }
+  ],
+  "full_solve": false,
+  "evaluation": false,
+  "native_execution": false,
+  "performance": false
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "relativity.execution-graph-legacy-basic-evidence/v1",
+  "legacy_source": {
+    "path": "private-legacy-source/desktop_app/frame_graph.py",
+    "sha256": "652110d2d2aa91297e97c0194bad8002276c1539bff5b3acba7d51b60031fb4d"
+  },
+  "legacy_stages": [
+    [
+      "produce"
+    ],
+    [
+      "mix"
+    ],
+    [
+      "present"
+    ]
+  ],
+  "native_stages": [
+    [
+      "produce"
+    ],
+    [
+      "mix"
+    ],
+    [
+      "present"
+    ]
+  ],
+  "legacy_resident_candidates": [
+    "a",
+    "b"
+  ],
+  "native_structural_candidate_ids": [
+    "a",
+    "b"
+  ],
+  "resident_candidates_are_structural_telemetry_only": true
+}

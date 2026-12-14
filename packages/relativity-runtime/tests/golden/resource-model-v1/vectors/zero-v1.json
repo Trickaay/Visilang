@@ -1,0 +1,1 @@
+{"cases":[{"adapter_observed":false,"bytes":0,"fact":"ZERO_NOOP","runtime_operations":0,"shape":[0]},{"adapter_observed":false,"bytes":0,"fact":"ZERO_NOOP","runtime_operations":0,"shape":[2,0,3]}],"schema":"relativity.resource-model.zero-vectors/v1"}

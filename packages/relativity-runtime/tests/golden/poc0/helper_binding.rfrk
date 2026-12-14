@@ -1,0 +1,13 @@
+field output_data: f32[]
+field direct_data: f32[]
+field helper_data: f32[]
+
+func leaf(index: i32) -> f32:
+    return helper_data[index]
+
+func middle(index: i32) -> f32:
+    return leaf(index) * 2.0
+
+kernel helper_kernel(n: i32):
+    for i in range(n):
+        output_data[i] = direct_data[i] + middle(i32(i))

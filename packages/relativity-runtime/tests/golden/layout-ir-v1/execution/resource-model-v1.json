@@ -1,0 +1,3963 @@
+{
+  "schema": "relativity.layout-resource-projections/v1",
+  "cases": [
+    {
+      "layout": "DENSE",
+      "n": 0,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:resource:r1:dense",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:resource:r0:dense",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:resource:r0:dense",
+            "debug_name": "physical:resource:r0:dense",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2#physical:resource:r0:dense"
+            }
+          },
+          {
+            "resource_id": "physical:resource:r1:dense",
+            "debug_name": "physical:resource:r1:dense",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2#physical:resource:r1:dense"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:resource:r0:dense",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:resource:r1:dense",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 1,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:resource:r1:dense",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:resource:r0:dense",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:resource:r0:dense",
+            "debug_name": "physical:resource:r0:dense",
+            "dtype": "U8",
+            "shape": [
+              16
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2#physical:resource:r0:dense"
+            }
+          },
+          {
+            "resource_id": "physical:resource:r1:dense",
+            "debug_name": "physical:resource:r1:dense",
+            "dtype": "U8",
+            "shape": [
+              16
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2#physical:resource:r1:dense"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:resource:r0:dense",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 16,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:resource:r0:dense"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:resource:r0:dense",
+                "offset_bytes": 0,
+                "length_bytes": 16,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:resource:r1:dense",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 16,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:resource:r1:dense"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:resource:r1:dense",
+                "offset_bytes": 0,
+                "length_bytes": 16,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 3,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:resource:r1:dense",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:resource:r0:dense",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:resource:r0:dense",
+            "debug_name": "physical:resource:r0:dense",
+            "dtype": "U8",
+            "shape": [
+              48
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2#physical:resource:r0:dense"
+            }
+          },
+          {
+            "resource_id": "physical:resource:r1:dense",
+            "debug_name": "physical:resource:r1:dense",
+            "dtype": "U8",
+            "shape": [
+              48
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2#physical:resource:r1:dense"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:resource:r0:dense",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 48,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:resource:r0:dense"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:resource:r0:dense",
+                "offset_bytes": 0,
+                "length_bytes": 48,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:resource:r1:dense",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 48,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:resource:r1:dense"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:resource:r1:dense",
+                "offset_bytes": 0,
+                "length_bytes": 48,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 65,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:resource:r1:dense",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:resource:r0:dense",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:resource:r0:dense",
+            "debug_name": "physical:resource:r0:dense",
+            "dtype": "U8",
+            "shape": [
+              1040
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2#physical:resource:r0:dense"
+            }
+          },
+          {
+            "resource_id": "physical:resource:r1:dense",
+            "debug_name": "physical:resource:r1:dense",
+            "dtype": "U8",
+            "shape": [
+              1040
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2#physical:resource:r1:dense"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:resource:r0:dense",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 1040,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:resource:r0:dense"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:resource:r0:dense",
+                "offset_bytes": 0,
+                "length_bytes": 1040,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:resource:r1:dense",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 1040,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:resource:r1:dense"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:resource:r1:dense",
+                "offset_bytes": 0,
+                "length_bytes": 1040,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 0,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:member:r1:soa",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r0:soa",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:member:r0:soa",
+            "debug_name": "physical:bundle:particles:member:r0:soa",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371#physical:bundle:particles:member:r0:soa"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r1:soa",
+            "debug_name": "physical:bundle:particles:member:r1:soa",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371#physical:bundle:particles:member:r1:soa"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r0:soa",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r1:soa",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 1,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:member:r1:soa",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r0:soa",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:member:r0:soa",
+            "debug_name": "physical:bundle:particles:member:r0:soa",
+            "dtype": "U8",
+            "shape": [
+              16
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371#physical:bundle:particles:member:r0:soa"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r1:soa",
+            "debug_name": "physical:bundle:particles:member:r1:soa",
+            "dtype": "U8",
+            "shape": [
+              16
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371#physical:bundle:particles:member:r1:soa"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r0:soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 16,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r0:soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r0:soa",
+                "offset_bytes": 0,
+                "length_bytes": 16,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r1:soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 16,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r1:soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r1:soa",
+                "offset_bytes": 0,
+                "length_bytes": 16,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 3,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:member:r1:soa",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r0:soa",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:member:r0:soa",
+            "debug_name": "physical:bundle:particles:member:r0:soa",
+            "dtype": "U8",
+            "shape": [
+              48
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371#physical:bundle:particles:member:r0:soa"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r1:soa",
+            "debug_name": "physical:bundle:particles:member:r1:soa",
+            "dtype": "U8",
+            "shape": [
+              48
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371#physical:bundle:particles:member:r1:soa"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r0:soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 48,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r0:soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r0:soa",
+                "offset_bytes": 0,
+                "length_bytes": 48,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r1:soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 48,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r1:soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r1:soa",
+                "offset_bytes": 0,
+                "length_bytes": 48,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 65,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:member:r1:soa",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r0:soa",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:member:r0:soa",
+            "debug_name": "physical:bundle:particles:member:r0:soa",
+            "dtype": "U8",
+            "shape": [
+              1040
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371#physical:bundle:particles:member:r0:soa"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r1:soa",
+            "debug_name": "physical:bundle:particles:member:r1:soa",
+            "dtype": "U8",
+            "shape": [
+              1040
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371#physical:bundle:particles:member:r1:soa"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r0:soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 1040,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r0:soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r0:soa",
+                "offset_bytes": 0,
+                "length_bytes": 1040,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r1:soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 1040,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r1:soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r1:soa",
+                "offset_bytes": 0,
+                "length_bytes": 1040,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 0,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:aos",
+            "mode": "readwrite",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:aos",
+            "debug_name": "physical:bundle:particles:aos",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ_WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960#physical:bundle:particles:aos"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:aos",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 1,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:aos",
+            "mode": "readwrite",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:aos",
+            "debug_name": "physical:bundle:particles:aos",
+            "dtype": "U8",
+            "shape": [
+              32
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ_WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960#physical:bundle:particles:aos"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:aos",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 32,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:aos"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:aos",
+                "offset_bytes": 0,
+                "length_bytes": 32,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 3,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:aos",
+            "mode": "readwrite",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:aos",
+            "debug_name": "physical:bundle:particles:aos",
+            "dtype": "U8",
+            "shape": [
+              96
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ_WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960#physical:bundle:particles:aos"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:aos",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 96,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:aos"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:aos",
+                "offset_bytes": 0,
+                "length_bytes": 96,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 65,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:aos",
+            "mode": "readwrite",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:aos",
+            "debug_name": "physical:bundle:particles:aos",
+            "dtype": "U8",
+            "shape": [
+              2080
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ_WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960#physical:bundle:particles:aos"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:aos",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 2080,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:aos"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:aos",
+                "offset_bytes": 0,
+                "length_bytes": 2080,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 0,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "debug_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "d65382e5462a1e3d3fe59bd66d075739a3e94176f1c07a3a7e0ecda9947f7abc#physical:bundle:particles:permutation:logical_to_physical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "debug_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "d65382e5462a1e3d3fe59bd66d075739a3e94176f1c07a3a7e0ecda9947f7abc#physical:bundle:particles:permutation:physical_to_logical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r0:morton_soa",
+            "debug_name": "physical:bundle:particles:member:r0:morton_soa",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "d65382e5462a1e3d3fe59bd66d075739a3e94176f1c07a3a7e0ecda9947f7abc#physical:bundle:particles:member:r0:morton_soa"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r1:morton_soa",
+            "debug_name": "physical:bundle:particles:member:r1:morton_soa",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "d65382e5462a1e3d3fe59bd66d075739a3e94176f1c07a3a7e0ecda9947f7abc#physical:bundle:particles:member:r1:morton_soa"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r0:morton_soa",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r1:morton_soa",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 1,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "debug_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "dtype": "U8",
+            "shape": [
+              4
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "1a64c2aeb0b41b7dc74fe3576b511abf29595e0f26e777fdcd0b9d2df8af43bd#physical:bundle:particles:permutation:logical_to_physical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "debug_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dtype": "U8",
+            "shape": [
+              4
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "1a64c2aeb0b41b7dc74fe3576b511abf29595e0f26e777fdcd0b9d2df8af43bd#physical:bundle:particles:permutation:physical_to_logical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r0:morton_soa",
+            "debug_name": "physical:bundle:particles:member:r0:morton_soa",
+            "dtype": "U8",
+            "shape": [
+              16
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "1a64c2aeb0b41b7dc74fe3576b511abf29595e0f26e777fdcd0b9d2df8af43bd#physical:bundle:particles:member:r0:morton_soa"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r1:morton_soa",
+            "debug_name": "physical:bundle:particles:member:r1:morton_soa",
+            "dtype": "U8",
+            "shape": [
+              16
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "1a64c2aeb0b41b7dc74fe3576b511abf29595e0f26e777fdcd0b9d2df8af43bd#physical:bundle:particles:member:r1:morton_soa"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 4,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 4,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 4,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 4,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r0:morton_soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 16,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r0:morton_soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r0:morton_soa",
+                "offset_bytes": 0,
+                "length_bytes": 16,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r1:morton_soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 16,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r1:morton_soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r1:morton_soa",
+                "offset_bytes": 0,
+                "length_bytes": 16,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 3,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "debug_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "dtype": "U8",
+            "shape": [
+              12
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "3cf3ec8f4e28f9d8e42e071db36ad28568ac052729a3c158c3c805b241b08edd#physical:bundle:particles:permutation:logical_to_physical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "debug_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dtype": "U8",
+            "shape": [
+              12
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "3cf3ec8f4e28f9d8e42e071db36ad28568ac052729a3c158c3c805b241b08edd#physical:bundle:particles:permutation:physical_to_logical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r0:morton_soa",
+            "debug_name": "physical:bundle:particles:member:r0:morton_soa",
+            "dtype": "U8",
+            "shape": [
+              48
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "3cf3ec8f4e28f9d8e42e071db36ad28568ac052729a3c158c3c805b241b08edd#physical:bundle:particles:member:r0:morton_soa"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r1:morton_soa",
+            "debug_name": "physical:bundle:particles:member:r1:morton_soa",
+            "dtype": "U8",
+            "shape": [
+              48
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "3cf3ec8f4e28f9d8e42e071db36ad28568ac052729a3c158c3c805b241b08edd#physical:bundle:particles:member:r1:morton_soa"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 12,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 12,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 12,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 12,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r0:morton_soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 48,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r0:morton_soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r0:morton_soa",
+                "offset_bytes": 0,
+                "length_bytes": 48,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r1:morton_soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 48,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r1:morton_soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r1:morton_soa",
+                "offset_bytes": 0,
+                "length_bytes": 48,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 65,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "mode": "write",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "debug_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "dtype": "U8",
+            "shape": [
+              260
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "fbe0fff446d0a0ad0bf5ba03cd0294b336bf704f8034ee9899e96a14a1ebc92f#physical:bundle:particles:permutation:logical_to_physical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "debug_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dtype": "U8",
+            "shape": [
+              260
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "fbe0fff446d0a0ad0bf5ba03cd0294b336bf704f8034ee9899e96a14a1ebc92f#physical:bundle:particles:permutation:physical_to_logical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r0:morton_soa",
+            "debug_name": "physical:bundle:particles:member:r0:morton_soa",
+            "dtype": "U8",
+            "shape": [
+              1040
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "fbe0fff446d0a0ad0bf5ba03cd0294b336bf704f8034ee9899e96a14a1ebc92f#physical:bundle:particles:member:r0:morton_soa"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:member:r1:morton_soa",
+            "debug_name": "physical:bundle:particles:member:r1:morton_soa",
+            "dtype": "U8",
+            "shape": [
+              1040
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "fbe0fff446d0a0ad0bf5ba03cd0294b336bf704f8034ee9899e96a14a1ebc92f#physical:bundle:particles:member:r1:morton_soa"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 260,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 260,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 260,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 260,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r0:morton_soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 1040,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r0:morton_soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r0:morton_soa",
+                "offset_bytes": 0,
+                "length_bytes": 1040,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:member:r1:morton_soa",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 1040,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:member:r1:morton_soa"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:member:r1:morton_soa",
+                "offset_bytes": 0,
+                "length_bytes": 1040,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 0,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "mode": "readwrite",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "debug_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "d31512a1271ef9ab47c1ed8923ec182c580244dae71f87ae414ae63b7b80dd6f#physical:bundle:particles:permutation:logical_to_physical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "debug_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "d31512a1271ef9ab47c1ed8923ec182c580244dae71f87ae414ae63b7b80dd6f#physical:bundle:particles:permutation:physical_to_logical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:morton_aos",
+            "debug_name": "physical:bundle:particles:morton_aos",
+            "dtype": "U8",
+            "shape": [
+              0
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ_WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "d31512a1271ef9ab47c1ed8923ec182c580244dae71f87ae414ae63b7b80dd6f#physical:bundle:particles:morton_aos"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": null,
+            "generation": null,
+            "adapter_id": null,
+            "adapter_kind": null,
+            "requested_capacity_bytes": 0,
+            "storage_mode": null,
+            "visibility": null,
+            "release_ownership": null,
+            "requested_alignment": 1,
+            "adapter_required_alignment": 1,
+            "handle_reference": null,
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:morton_aos",
+                "offset_bytes": 0,
+                "length_bytes": 0,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 1,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "mode": "readwrite",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "debug_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "dtype": "U8",
+            "shape": [
+              4
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "56bd65494f2745423e5e35d8dc9d205186859ae9f92db143ccd7e49095bd37ca#physical:bundle:particles:permutation:logical_to_physical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "debug_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dtype": "U8",
+            "shape": [
+              4
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "56bd65494f2745423e5e35d8dc9d205186859ae9f92db143ccd7e49095bd37ca#physical:bundle:particles:permutation:physical_to_logical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:morton_aos",
+            "debug_name": "physical:bundle:particles:morton_aos",
+            "dtype": "U8",
+            "shape": [
+              32
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ_WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "56bd65494f2745423e5e35d8dc9d205186859ae9f92db143ccd7e49095bd37ca#physical:bundle:particles:morton_aos"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 4,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 4,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 4,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 4,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:morton_aos",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 32,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:morton_aos"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:morton_aos",
+                "offset_bytes": 0,
+                "length_bytes": 32,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 3,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "mode": "readwrite",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "debug_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "dtype": "U8",
+            "shape": [
+              12
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "6c6f1f09c2843460f34313a390b17e08097f18a09552a21d38c9731be1fac540#physical:bundle:particles:permutation:logical_to_physical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "debug_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dtype": "U8",
+            "shape": [
+              12
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "6c6f1f09c2843460f34313a390b17e08097f18a09552a21d38c9731be1fac540#physical:bundle:particles:permutation:physical_to_logical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:morton_aos",
+            "debug_name": "physical:bundle:particles:morton_aos",
+            "dtype": "U8",
+            "shape": [
+              96
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ_WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "6c6f1f09c2843460f34313a390b17e08097f18a09552a21d38c9731be1fac540#physical:bundle:particles:morton_aos"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 12,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 12,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 12,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 12,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:morton_aos",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 96,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:morton_aos"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:morton_aos",
+                "offset_bytes": 0,
+                "length_bytes": 96,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 65,
+      "projection": {
+        "schema": "relativity.layout-resource-projection/v1",
+        "entry_id": {
+          "value": "e0"
+        },
+        "closure_function_ids": [],
+        "logical_effects": [
+          {
+            "resource": {
+              "value": "r1"
+            },
+            "mode": "write"
+          },
+          {
+            "resource": {
+              "value": "r0"
+            },
+            "mode": "read"
+          }
+        ],
+        "logical_resource_order": [
+          {
+            "value": "r1"
+          },
+          {
+            "value": "r0"
+          }
+        ],
+        "physical_effects": [
+          {
+            "buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "mode": "read",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "LOGICAL_TO_PHYSICAL_METADATA"
+              }
+            ]
+          },
+          {
+            "buffer_id": "physical:bundle:particles:morton_aos",
+            "mode": "readwrite",
+            "reasons": [
+              {
+                "logical_resource_id": {
+                  "value": "r1"
+                },
+                "logical_mode": "write",
+                "role": "PAYLOAD"
+              },
+              {
+                "logical_resource_id": {
+                  "value": "r0"
+                },
+                "logical_mode": "read",
+                "role": "PAYLOAD"
+              }
+            ]
+          }
+        ],
+        "logical_descriptors": [
+          {
+            "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "debug_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "dtype": "U8",
+            "shape": [
+              260
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "86ff33e65ba6ebe533e511f9723280b03b739635121a3a0e9bef54a8e72fc10e#physical:bundle:particles:permutation:logical_to_physical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "debug_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dtype": "U8",
+            "shape": [
+              260
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "86ff33e65ba6ebe533e511f9723280b03b739635121a3a0e9bef54a8e72fc10e#physical:bundle:particles:permutation:physical_to_logical:u32"
+            }
+          },
+          {
+            "resource_id": "physical:bundle:particles:morton_aos",
+            "debug_name": "physical:bundle:particles:morton_aos",
+            "dtype": "U8",
+            "shape": [
+              2080
+            ],
+            "layout": "DENSE_ROW_MAJOR_CONTIGUOUS_V1",
+            "access_capability": "READ_WRITE",
+            "permitted_domains": [
+              "HOST",
+              "GPU",
+              "COPY"
+            ],
+            "lifetime": "GRAPH",
+            "origin": {
+              "kind": "LAYOUT_PHYSICAL_BUFFER",
+              "source_id": "native-msl/vector-fixture.rfrk",
+              "line": 1,
+              "column": null
+            },
+            "provenance": {
+              "kind": "physical-layout-plan/v1",
+              "reference": "86ff33e65ba6ebe533e511f9723280b03b739635121a3a0e9bef54a8e72fc10e#physical:bundle:particles:morton_aos"
+            }
+          }
+        ],
+        "physical_bindings": [
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 260,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:logical_to_physical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 260,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 260,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 4,
+            "adapter_required_alignment": 4,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:permutation:physical_to_logical:u32"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+                "offset_bytes": 0,
+                "length_bytes": 260,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          },
+          {
+            "allocation_id": "layout-allocation:physical:bundle:particles:morton_aos",
+            "generation": 1,
+            "adapter_id": "layout-resource-projection-v1",
+            "adapter_kind": "RECORDING_BYTES",
+            "requested_capacity_bytes": 2080,
+            "storage_mode": "HOST",
+            "visibility": "CPU_GPU",
+            "release_ownership": "ARENA_OWNED",
+            "requested_alignment": 16,
+            "adapter_required_alignment": 16,
+            "handle_reference": {
+              "adapter_id": "layout-resource-projection-v1",
+              "namespace": "recording-buffer",
+              "token": "layout-allocation:physical:bundle:particles:morton_aos"
+            },
+            "adapter_evidence": [],
+            "bindings": [
+              {
+                "resource_id": "physical:bundle:particles:morton_aos",
+                "offset_bytes": 0,
+                "length_bytes": 2080,
+                "alias_group_id": null,
+                "alias_root_resource_id": null,
+                "view_parent_resource_id": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "runtime_allocation": false,
+  "recording_bindings_only": true
+}

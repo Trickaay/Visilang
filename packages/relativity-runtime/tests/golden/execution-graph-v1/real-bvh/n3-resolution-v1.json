@@ -1,0 +1,2808 @@
+{
+  "schema": "relativity.execution-graph-bvh-resolution/v1",
+  "n": 3,
+  "n2": 5,
+  "edges": [
+    {
+      "source_id": "upload_positions",
+      "destination_id": "scene_bounds",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "positions"
+        }
+      ]
+    },
+    {
+      "source_id": "scene_bounds",
+      "destination_id": "read_scene_bounds",
+      "reasons": [
+        {
+          "kind": "EXPLICIT",
+          "resource_id": null
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bounds_min"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bounds_max"
+        }
+      ]
+    },
+    {
+      "source_id": "upload_positions",
+      "destination_id": "morton_encode",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "positions"
+        }
+      ]
+    },
+    {
+      "source_id": "read_scene_bounds",
+      "destination_id": "morton_encode",
+      "reasons": [
+        {
+          "kind": "EXPLICIT",
+          "resource_id": null
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "digit0_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit0_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit0_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit0_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "digit0_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit0_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit0_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit1_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit1_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit1_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit1_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton_tmp"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit1_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit1_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit1_scan",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit1_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit1_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit1_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit1_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit1_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit1_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit1_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "digit1_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit1_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit1_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit1_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit1_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton_tmp"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index_tmp"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit1_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_prefix_validation",
+      "destination_id": "digit1_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "digit2_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit2_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit2_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit2_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit2_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit2_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_prefix_validation",
+      "destination_id": "digit2_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "digit2_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_prefix_validation",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_histogram",
+      "destination_id": "digit2_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit2_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit2_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit2_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit2_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit2_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "digit2_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_histogram",
+      "destination_id": "digit2_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scan",
+      "destination_id": "digit2_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton_tmp"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index_tmp"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "morton_tmp"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prim_index_tmp"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "morton_tmp"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prim_index_tmp"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "morton_tmp"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_prefix_validation",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "morton_tmp"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prim_index_tmp"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scan",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_prefix_validation",
+      "destination_id": "digit2_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton_tmp"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_prefix_validation",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_histogram",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scan",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_prefix_validation",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scatter",
+      "destination_id": "digit3_histogram",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton_tmp"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_prefix_validation",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_histogram",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scan",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_prefix_validation",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scatter",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_histogram",
+      "destination_id": "digit3_scan",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_histogram",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_histogram",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scan",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scatter",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_histogram",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "hist"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_scan",
+      "destination_id": "digit3_prefix_validation",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_histogram",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scan",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_prefix_validation",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit0_scatter",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton_tmp"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index_tmp"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scan",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_prefix_validation",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_histogram",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scan",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_prefix_validation",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit2_scatter",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton_tmp"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index_tmp"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "morton"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prim_index"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_scan",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_prefix_validation",
+      "destination_id": "digit3_scatter",
+      "reasons": [
+        {
+          "kind": "WAR",
+          "resource_id": "prefix"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "karras_build",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "karras_build",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_scatter",
+      "destination_id": "karras_build",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "morton"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "init_leaves",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_right"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "upload_positions",
+      "destination_id": "bounds_build_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "positions"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "bounds_build_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "bounds_build_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_scatter",
+      "destination_id": "bounds_build_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "bounds_build_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "bounds_build_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "upload_positions",
+      "destination_id": "bounds_build_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "positions"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "bounds_build_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "bounds_build_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_scatter",
+      "destination_id": "bounds_build_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "bounds_build_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "bounds_build_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter0",
+      "destination_id": "bounds_build_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "upload_positions",
+      "destination_id": "bounds_build_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "positions"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "bounds_build_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "bounds_build_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_scatter",
+      "destination_id": "bounds_build_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "bounds_build_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "bounds_build_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter0",
+      "destination_id": "bounds_build_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter1",
+      "destination_id": "bounds_build_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "upload_positions",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "positions"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_scatter",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter0",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter1",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter2",
+      "destination_id": "bounds_build_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "upload_positions",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "positions"
+        }
+      ]
+    },
+    {
+      "source_id": "morton_encode",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit1_scatter",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "digit3_scatter",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "prim_index"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter0",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter1",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter2",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter3",
+      "destination_id": "bounds_build_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_bmax"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmin"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_bmax"
+        }
+      ]
+    },
+    {
+      "source_id": "bounds_build_iter4",
+      "destination_id": "seed_escape",
+      "reasons": [
+        {
+          "kind": "EXPLICIT",
+          "resource_id": null
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "escape_index_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "escape_index_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "seed_escape",
+      "destination_id": "escape_index_iter0",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "escape_index_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "escape_index_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "seed_escape",
+      "destination_id": "escape_index_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter0",
+      "destination_id": "escape_index_iter1",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "escape_index_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "escape_index_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "seed_escape",
+      "destination_id": "escape_index_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter0",
+      "destination_id": "escape_index_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter1",
+      "destination_id": "escape_index_iter2",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "escape_index_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "escape_index_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "seed_escape",
+      "destination_id": "escape_index_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter0",
+      "destination_id": "escape_index_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter1",
+      "destination_id": "escape_index_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter2",
+      "destination_id": "escape_index_iter3",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "karras_build",
+      "destination_id": "escape_index_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "init_leaves",
+      "destination_id": "escape_index_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_left"
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_right"
+        }
+      ]
+    },
+    {
+      "source_id": "seed_escape",
+      "destination_id": "escape_index_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter0",
+      "destination_id": "escape_index_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter1",
+      "destination_id": "escape_index_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter2",
+      "destination_id": "escape_index_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    },
+    {
+      "source_id": "escape_index_iter3",
+      "destination_id": "escape_index_iter4",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAR",
+          "resource_id": "bvh_escape"
+        },
+        {
+          "kind": "WAW",
+          "resource_id": "bvh_escape"
+        }
+      ]
+    }
+  ],
+  "stages": [
+    [
+      "upload_positions"
+    ],
+    [
+      "scene_bounds"
+    ],
+    [
+      "read_scene_bounds"
+    ],
+    [
+      "morton_encode"
+    ],
+    [
+      "digit0_histogram"
+    ],
+    [
+      "digit0_scan"
+    ],
+    [
+      "digit0_prefix_validation"
+    ],
+    [
+      "digit0_scatter"
+    ],
+    [
+      "digit1_histogram"
+    ],
+    [
+      "digit1_scan"
+    ],
+    [
+      "digit1_prefix_validation"
+    ],
+    [
+      "digit1_scatter"
+    ],
+    [
+      "digit2_histogram"
+    ],
+    [
+      "digit2_scan"
+    ],
+    [
+      "digit2_prefix_validation"
+    ],
+    [
+      "digit2_scatter"
+    ],
+    [
+      "digit3_histogram"
+    ],
+    [
+      "digit3_scan"
+    ],
+    [
+      "digit3_prefix_validation"
+    ],
+    [
+      "digit3_scatter"
+    ],
+    [
+      "karras_build"
+    ],
+    [
+      "init_leaves"
+    ],
+    [
+      "bounds_build_iter0"
+    ],
+    [
+      "bounds_build_iter1"
+    ],
+    [
+      "bounds_build_iter2"
+    ],
+    [
+      "bounds_build_iter3"
+    ],
+    [
+      "bounds_build_iter4"
+    ],
+    [
+      "seed_escape"
+    ],
+    [
+      "escape_index_iter0"
+    ],
+    [
+      "escape_index_iter1"
+    ],
+    [
+      "escape_index_iter2"
+    ],
+    [
+      "escape_index_iter3"
+    ],
+    [
+      "escape_index_iter4"
+    ]
+  ]
+}

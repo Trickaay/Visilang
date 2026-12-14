@@ -1,0 +1,98 @@
+{
+  "schema": "relativity.compact-v1.headless-manifest/v1",
+  "source_id": "canonical/fmm-leaf-active-cells.rfrk",
+  "compiler_route": "compact-v1-direct",
+  "capability": [
+    "poc0",
+    "compact_region_u32_nonzero_v1"
+  ],
+  "artifacts": [
+    {
+      "path": "canonical/fmm_leaf_active_cells.rfrk",
+      "bytes": 340,
+      "sha256": "2c4fef4904e154c9d3573e1ed6ed88afad594cda66623e0ac13b2d5a892e06e7"
+    },
+    {
+      "path": "canonical/fmm_leaf_active_cells.typed-ir.json",
+      "bytes": 4398,
+      "sha256": "f7d486a1b4215103429e12d5c2e556d3e67065b45d4283343923f381f54748c3"
+    },
+    {
+      "path": "canonical/fmm_leaf_active_cells.glsl",
+      "bytes": 759,
+      "sha256": "895fa34e89448091f668f9266bd8bed81d2f7e8f34e695d2e2eebaf96be446a2"
+    },
+    {
+      "path": "canonical/fmm_leaf_active_cells.metadata.json",
+      "bytes": 1459,
+      "sha256": "64a8082e57ad6af960e9667039b4ce3f988d719d558c9879942a5ca613271e6d"
+    },
+    {
+      "path": "local/fmm_leaf_active_cells.msl",
+      "bytes": 1038,
+      "sha256": "ec3a318bfc5535f39fe1e979514210123a0f50deeac7b5adca1cd0623492a3a2"
+    },
+    {
+      "path": "semantic/semantic-vectors-v1.json",
+      "bytes": 10629,
+      "sha256": "9591f44497c4dad5b134817f33d2f249a48f99ba7b15227c1946d3225658cd71"
+    },
+    {
+      "path": "semantic/semantic-vectors-v1.bin",
+      "bytes": 2495,
+      "sha256": "3f4f350af8bf221787176f1a63ef7c42706899cef12f16077e0bd09523513ce0"
+    }
+  ],
+  "compiler_products": {
+    "spirv": {
+      "bytes": 2336,
+      "sha256": "b2771ea6818af1a46a1588d05f21553b4753f5e363d328e4780909b930b3eb75",
+      "observation_scope": "local/nonportable",
+      "portable_semantic_requirement": false
+    },
+    "msl": {
+      "bytes": 1038,
+      "sha256": "ec3a318bfc5535f39fe1e979514210123a0f50deeac7b5adca1cd0623492a3a2",
+      "observation_scope": "local/nonportable",
+      "portable_semantic_requirement": false
+    }
+  },
+  "local_observations": {
+    "observation_scope": "local/nonportable",
+    "tools": [
+      {
+        "name": "glslangValidator",
+        "version_observation": "Glslang Version: 11:16.4.0",
+        "executable_sha256": "82cbcb538fe8e9c5773fc13a35a41df3d22124754c4e3d2edad5d7e4a2602e12",
+        "observation_scope": "local/nonportable",
+        "portable_semantic_requirement": false
+      },
+      {
+        "name": "spirv-cross",
+        "version_observation": "no-simple-version-flag",
+        "executable_sha256": "d78687cd0bfadec0734dc7b1688c4d3e971d6537f5fc1545ee3a4c44b1c9851e",
+        "observation_scope": "local/nonportable",
+        "portable_semantic_requirement": false
+      }
+    ],
+    "raw_shader_hashes_are_portable_semantics": false,
+    "translated_slots_are_portable_semantics": false
+  },
+  "semantic_contract": {
+    "predicate": "nonzero_u32",
+    "order": "source",
+    "ids_copied_without_arithmetic": true,
+    "result_count_stores": 1,
+    "result_count_reads": 1,
+    "input_bytes_preserved": true,
+    "output_suffix_preserved": true
+  },
+  "trust_boundary": {
+    "headless_glsl_spirv_msl_verified": true,
+    "native_metal_runtime_verified": false,
+    "gpu_runtime_verified": false,
+    "portable_artifacts_authenticated": false,
+    "provenance_authenticated": false,
+    "performance_claim": false
+  }
+}

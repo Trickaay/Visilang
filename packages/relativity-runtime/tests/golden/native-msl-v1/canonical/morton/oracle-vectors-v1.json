@@ -1,0 +1,30 @@
+{
+  "schema": "relativity.native-msl-clean-room-oracle-vectors/v1",
+  "vectors": [
+    {
+      "n": 0,
+      "length": 0,
+      "morton_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "primitive_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "binary_offset": 0,
+      "binary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "n": 1,
+      "length": 8,
+      "morton_sha256": "6f649cb563398a522e2918a76e504e5dca1b051501080644b9bea3ec3b642016",
+      "primitive_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "binary_offset": 0,
+      "binary_sha256": "7052a204a058ddc1b22eff746e6eb56534bdada2c5e7acb177b43e5eed1dc627"
+    },
+    {
+      "n": 65,
+      "length": 520,
+      "morton_sha256": "9a60f8335439daa901af49a724cee7cdab45204edca471e3b51a10087c1da4cd",
+      "primitive_sha256": "fee16ec542015efdeec7654ea06333eb655815da008a8a349efad6d02e86ed35",
+      "binary_offset": 8,
+      "binary_sha256": "aa5810fcbf3e3a6b32aa7139a60959ff03e27257da62dbc7a521f35486538f04"
+    }
+  ],
+  "binary_sha256": "0f489ebb4bc3a931f3677f1c5702d3237bd54939ea2ab4cb8d1f5ffd7c1bcd58"
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "relativity.execution-graph-multi-reason-vectors/v1",
+  "resolution": {
+    "edges": [
+      {
+        "source_id": "a",
+        "destination_id": "b",
+        "reasons": [
+          {
+            "kind": "EXPLICIT",
+            "resource_id": null
+          },
+          {
+            "kind": "RAW",
+            "resource_id": "r0"
+          },
+          {
+            "kind": "RAW",
+            "resource_id": "r1"
+          },
+          {
+            "kind": "WAR",
+            "resource_id": "r0"
+          },
+          {
+            "kind": "WAR",
+            "resource_id": "r1"
+          },
+          {
+            "kind": "WAW",
+            "resource_id": "r0"
+          },
+          {
+            "kind": "WAW",
+            "resource_id": "r1"
+          }
+        ]
+      }
+    ],
+    "stages": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ]
+  }
+}

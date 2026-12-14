@@ -1,0 +1,220 @@
+{
+  "schema": "relativity.execution-scope-reviewed-evidence-manifest/v1",
+  "status": "CORRECTED_HEADLESS_CONTRACT-candidate",
+  "review_state": "READY_FOR_REVERIFICATION",
+  "artifacts": [
+    {
+      "path": "canonical/morton_v1.comp.glsl",
+      "sha256": "9feca6b75a7259adb2fc44b283cee1c127c89cdf8c721b60b5d32ad5de35359a",
+      "size": 1037,
+      "media_type": "text/x-glsl"
+    },
+    {
+      "path": "canonical/morton_v1.metadata.json",
+      "sha256": "58ba78192c78ca130492d3bedb7f14939169a0c74792f07531a16356b169d385",
+      "size": 1500,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/morton_v1.private-ir.json",
+      "sha256": "ff696fbdd3d42d571fa515501838668c92c84fb51a492466b008dbbcb437f7c1",
+      "size": 3311,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/morton_v1.rfrk",
+      "sha256": "75e0cc3c9ad6e8f65d3b51c53bdcd16e478c52220f3e8442f9624a4ae77aead2",
+      "size": 659,
+      "media_type": "text/plain"
+    },
+    {
+      "path": "canonical/morton_v1.spirv-dis.txt",
+      "sha256": "35c03494e12532863fec97105069f0b79a5fa10aeb1cc2c61da58570054c104d",
+      "size": 9336,
+      "media_type": "text/plain"
+    },
+    {
+      "path": "canonical/morton_v1.spv",
+      "sha256": "225dcc1564b850873708bee89f47a80e69803e00ff6b6974665b6611e457921e",
+      "size": 3376,
+      "media_type": "application/vnd.khronos.spir-v"
+    },
+    {
+      "path": "canonical/morton_v1.translated-only.msl",
+      "sha256": "50c06ba2e0cf8ec711425044fff1fcb2bef83c5421983b1515e23b34ac2649f5",
+      "size": 1501,
+      "media_type": "text/x-metal"
+    },
+    {
+      "path": "canonical/radix_v1.comp.glsl",
+      "sha256": "011c70c7236aeb91ac9dd667614dbb7321556226a2bda75c3253bb5cb57910cc",
+      "size": 3750,
+      "media_type": "text/x-glsl"
+    },
+    {
+      "path": "canonical/radix_v1.metadata.json",
+      "sha256": "f2eb974f117e9907c51b2eebd570a92b936b429c581998836516b46e0b9a171c",
+      "size": 1980,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/radix_v1.private-ir.json",
+      "sha256": "ea103caf1a8f4699981755d756b187e0be702aa8b6547a60cc763883a36a1e0c",
+      "size": 9190,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/radix_v1.rfrk",
+      "sha256": "db9dead2ab7e6d5b3cb226a83b599e4b23c3c4cc6632a47ba4ebc80662ba5788",
+      "size": 893,
+      "media_type": "text/plain"
+    },
+    {
+      "path": "canonical/radix_v1.spirv-dis.txt",
+      "sha256": "0debbab493389700e946b0a7344f9e14ca76617234cd46071903feb20470bbd9",
+      "size": 29274,
+      "media_type": "text/plain"
+    },
+    {
+      "path": "canonical/radix_v1.spv",
+      "sha256": "55a3f2ca7849883b200fc687bd7255d55ee47ae508ec0e3a0eeed72ddfcb8dbf",
+      "size": 10552,
+      "media_type": "application/vnd.khronos.spir-v"
+    },
+    {
+      "path": "canonical/radix_v1.translated-only.msl",
+      "sha256": "edae4cefe9fe68c6aaac6d900735dd4065d3f6ee1f36631e0e6d2deb3fead11c",
+      "size": 4181,
+      "media_type": "text/x-metal"
+    },
+    {
+      "path": "planner/dispatch-vectors-v1.json",
+      "sha256": "792bfa21782a1c109ab263b572a7f874b443b712ca0839a14d1f28166f40a761",
+      "size": 3188,
+      "media_type": "application/json"
+    },
+    {
+      "path": "semantic/bounded-real-bvh-v1.json",
+      "sha256": "b31d3a13c02b3c96c6b2b56427df7905e47493a4cd890224da355e16b1754063",
+      "size": 12690,
+      "media_type": "application/json"
+    },
+    {
+      "path": "semantic/execution-vectors-v1.bin",
+      "sha256": "b4665c694c009b0f6b779f91f5e7c61e098e6a005871a2a9a1029404f95b3543",
+      "size": 2576,
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "semantic/execution-vectors-v1.json",
+      "sha256": "b448a1ddf511097811857a407f3f3ea54dc725d4230286b30c66811b285714f9",
+      "size": 11765,
+      "media_type": "application/json"
+    },
+    {
+      "path": "semantic/scratch-bridge-v1.json",
+      "sha256": "20e66ddcdf519098176c1417b3462f5861955c04f1711bca2703247510bf864c",
+      "size": 1198,
+      "media_type": "application/json"
+    }
+  ],
+  "protected_sources": [
+    {
+      "path": "src/relativity_kernel_dsl/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_model.py",
+      "sha256": "4c297f923f89f49e77e5cc72d59408a1cd96c973355aab685867178ffa0eab85"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_validation.py",
+      "sha256": "63575f0d290da800cef5c71c0684becbe63a366aedbb87eb3f67075fcd17d0b0"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_dump.py",
+      "sha256": "49c8816c8601f61ac7d07eb1a883d755e95f5921e23950b7fabc9c5b1b8268b8"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_codegen_glsl.py",
+      "sha256": "229d0d1ba2b8705e6ba0b946181173df419ab4ef906157e64b33101d32b9f31d"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_poc0_adapter.py",
+      "sha256": "70848d378333083cbab5055af0355b5547c6ce28651e6ef9b5459d5113931cce"
+    },
+    {
+      "path": "tests/test_poc0_golden.py",
+      "sha256": "ab4f83ecf020f5acb6f28023a1baab35cd20795bd274c74321bcb2b30a0b97df"
+    },
+    {
+      "path": "tests/test_reduce_core_gate_v1.py",
+      "sha256": "e14520aa9585c2b471b44732daeb827620839e65cac987e32fbbb25c52df2a42"
+    },
+    {
+      "path": "tests/test_scan_core_gate_v1.py",
+      "sha256": "5c719fb827add56645387c5558083d264f738b7110c5293fabef592a197b6aa5"
+    },
+    {
+      "path": "tests/test_compact_core_gate_v1.py",
+      "sha256": "d3327d2a3efdc5c1597939a995f7c5e4102e88ddc1ab20fa758b2b7d8586310f"
+    },
+    {
+      "path": "tests/test_segmented_reduce_goldens_v1.py",
+      "sha256": "1e6b33567b5f09eb652e829317959eef0afb4c951bce2175157d366886322648"
+    },
+    {
+      "path": "tests/test_scratch_contract_goldens_v1.py",
+      "sha256": "279958df15be5eee90dd7920f5127ee400f8702534506208faf7269a5e6f9983"
+    }
+  ],
+  "tools": [
+    {
+      "name": "glslangValidator",
+      "version": "Glslang Version: 11:16.4.0",
+      "sha256": "82cbcb538fe8e9c5773fc13a35a41df3d22124754c4e3d2edad5d7e4a2602e12"
+    },
+    {
+      "name": "spirv-dis",
+      "version": "SPIRV-Tools v2026.3 v2026.3.rc1-0-gb707790a",
+      "sha256": "decbe91bd0693eae5d1e7c4d41014ab27455412c0013a35d1b280ba368dc6c01"
+    },
+    {
+      "name": "spirv-cross",
+      "version": "Git commit: vulkan-sdk-1.4.350.0-32-g6c09849f Timestamp: 2026-07-27T16:38:29",
+      "sha256": "d78687cd0bfadec0734dc7b1688c4d3e971d6537f5fc1545ee3a4c44b1c9851e"
+    }
+  ],
+  "trust": {
+    "reviewed_canonical_evidence": true,
+    "closed_ordered_artifact_set": true,
+    "tool_bound_translation_artifacts": true,
+    "independent_semantic_vectors": true,
+    "bounded_real_bvh_shadow": true,
+    "scratch_bridge_representation_only": true,
+    "test_time_regeneration": false,
+    "mutable_evidence_accepted": false,
+    "unkeyed_sha256_authentication": false,
+    "provenance_established": false,
+    "external_review_required": true
+  },
+  "claims": {
+    "synchronization": false,
+    "barrier": false,
+    "atomic": false,
+    "workgroup_syntax": false,
+    "native": false,
+    "runtime": false,
+    "performance": false,
+    "production_cutover": false,
+    "public": false,
+    "authentication": false,
+    "provenance": false,
+    "full_s4": false
+  },
+  "msl": {
+    "translation_only": true,
+    "compiled": false,
+    "executed": false
+  }
+}

@@ -1,0 +1,5 @@
+field src: f32[]
+field dst: f32[]
+kernel copy(n: i32):
+    for i in range(n):
+        dst[i] = src[i]

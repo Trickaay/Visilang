@@ -1,0 +1,1025 @@
+{
+  "schema": "relativity.layout-sidecars/v1",
+  "cases": [
+    {
+      "layout": "DENSE",
+      "n": 0,
+      "sidecar": {
+        "bundles": [],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [
+          {
+            "domain_id": "particles",
+            "kind": "StandaloneFieldV1",
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            }
+          },
+          {
+            "domain_id": "particles",
+            "kind": "StandaloneFieldV1",
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            }
+          }
+        ],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 1,
+      "sidecar": {
+        "bundles": [],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [
+          {
+            "domain_id": "particles",
+            "kind": "StandaloneFieldV1",
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            }
+          },
+          {
+            "domain_id": "particles",
+            "kind": "StandaloneFieldV1",
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            }
+          }
+        ],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 3,
+      "sidecar": {
+        "bundles": [],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [
+          {
+            "domain_id": "particles",
+            "kind": "StandaloneFieldV1",
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            }
+          },
+          {
+            "domain_id": "particles",
+            "kind": "StandaloneFieldV1",
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            }
+          }
+        ],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 65,
+      "sidecar": {
+        "bundles": [],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [
+          {
+            "domain_id": "particles",
+            "kind": "StandaloneFieldV1",
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r0"
+            }
+          },
+          {
+            "domain_id": "particles",
+            "kind": "StandaloneFieldV1",
+            "resource_id": {
+              "kind": "ResourceId",
+              "value": "r1"
+            }
+          }
+        ],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 0,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 1,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 3,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 65,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 0,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 1,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 3,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 65,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 0,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 1,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 3,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 65,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 0,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 1,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 3,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 65,
+      "sidecar": {
+        "bundles": [
+          {
+            "domain_id": "particles",
+            "id": "particles",
+            "kind": "FieldBundleV1",
+            "members": [
+              [
+                "src",
+                {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              ],
+              [
+                "dst",
+                {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              ]
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "extent_source": {
+              "entry_id": {
+                "kind": "EntryId",
+                "value": "e0"
+              },
+              "kind": "EntryParameterExtentV1",
+              "parameter_id": {
+                "kind": "SymbolId",
+                "value": "s0"
+              }
+            },
+            "id": "particles",
+            "kind": "IndexDomainV1",
+            "upper_bound": 65
+          }
+        ],
+        "hierarchy_schemas": [],
+        "kind": "LayoutIRModuleV1",
+        "schema": "relativity.layout-ir/v1",
+        "standalone_fields": [],
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "schema": "relativity.execution-scope-dispatch-planner-vectors/v1",
+  "ceil_div": "checked-count-div-64",
+  "padded_lane_guard": "global_id.x >= logical_count",
+  "morton": [
+    {
+      "count": 0,
+      "groups": [
+        0,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": false,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 1,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 63,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 64,
+      "groups": [
+        1,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 65,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 127,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 128,
+      "groups": [
+        2,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 255,
+      "groups": [
+        4,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 256,
+      "groups": [
+        4,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 4294967294,
+      "groups": [
+        67108864,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    },
+    {
+      "count": 4294967295,
+      "groups": [
+        67108864,
+        1,
+        1
+      ],
+      "local_size": [
+        64,
+        1,
+        1
+      ],
+      "adapter_call_required": true,
+      "zero_policy": "no-call"
+    }
+  ],
+  "radix": {
+    "logical_count": 1,
+    "groups": [
+      1,
+      1,
+      1
+    ],
+    "local_size": [
+      64,
+      1,
+      1
+    ],
+    "data_count_bounds": [
+      0,
+      256
+    ]
+  },
+  "claims": {
+    "synchronization": false,
+    "barrier": false,
+    "atomic": false,
+    "workgroup_syntax": false,
+    "native": false,
+    "runtime": false,
+    "performance": false,
+    "production_cutover": false,
+    "public": false,
+    "authentication": false,
+    "provenance": false,
+    "full_s4": false
+  }
+}

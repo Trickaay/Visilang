@@ -1,0 +1,6322 @@
+{
+  "schema": "relativity.native-msl-inspection/v1",
+  "source_sha256": "53119264b21b1cdac94e31bac1788d1daf0390d0c3b237a293da799856e51747",
+  "tokens": [
+    {
+      "kind": "PUNCT",
+      "text": "#",
+      "start": 0,
+      "end": 1
+    },
+    {
+      "kind": "IDENT",
+      "text": "include",
+      "start": 1,
+      "end": 8
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 8,
+      "end": 9
+    },
+    {
+      "kind": "PUNCT",
+      "text": "<",
+      "start": 9,
+      "end": 10
+    },
+    {
+      "kind": "IDENT",
+      "text": "metal_stdlib",
+      "start": 10,
+      "end": 22
+    },
+    {
+      "kind": "PUNCT",
+      "text": ">",
+      "start": 22,
+      "end": 23
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 23,
+      "end": 24
+    },
+    {
+      "kind": "IDENT",
+      "text": "using",
+      "start": 24,
+      "end": 29
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 29,
+      "end": 30
+    },
+    {
+      "kind": "IDENT",
+      "text": "namespace",
+      "start": 30,
+      "end": 39
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 39,
+      "end": 40
+    },
+    {
+      "kind": "IDENT",
+      "text": "metal",
+      "start": 40,
+      "end": 45
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 45,
+      "end": 46
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 46,
+      "end": 48
+    },
+    {
+      "kind": "IDENT",
+      "text": "struct",
+      "start": 48,
+      "end": 54
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 54,
+      "end": 55
+    },
+    {
+      "kind": "IDENT",
+      "text": "UBO",
+      "start": 55,
+      "end": 58
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 58,
+      "end": 59
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 59,
+      "end": 60
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 60,
+      "end": 65
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 65,
+      "end": 68
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 68,
+      "end": 69
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_733333",
+      "start": 69,
+      "end": 77
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 77,
+      "end": 78
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 78,
+      "end": 83
+    },
+    {
+      "kind": "IDENT",
+      "text": "uchar",
+      "start": 83,
+      "end": 88
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 88,
+      "end": 89
+    },
+    {
+      "kind": "IDENT",
+      "text": "_pad0",
+      "start": 89,
+      "end": 94
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 94,
+      "end": 95
+    },
+    {
+      "kind": "NUMBER",
+      "text": "12",
+      "start": 95,
+      "end": 97
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 97,
+      "end": 98
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 98,
+      "end": 99
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 99,
+      "end": 104
+    },
+    {
+      "kind": "IDENT",
+      "text": "packed_float3",
+      "start": 104,
+      "end": 117
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 117,
+      "end": 118
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_733334",
+      "start": 118,
+      "end": 126
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 126,
+      "end": 127
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 127,
+      "end": 132
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 132,
+      "end": 137
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 137,
+      "end": 138
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_733335",
+      "start": 138,
+      "end": 146
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 146,
+      "end": 147
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 147,
+      "end": 148
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 148,
+      "end": 149
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 149,
+      "end": 150
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 150,
+      "end": 152
+    },
+    {
+      "kind": "IDENT",
+      "text": "struct",
+      "start": 152,
+      "end": 158
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 158,
+      "end": 159
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r0",
+      "start": 159,
+      "end": 163
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 163,
+      "end": 164
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 164,
+      "end": 165
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 165,
+      "end": 170
+    },
+    {
+      "kind": "IDENT",
+      "text": "float4",
+      "start": 170,
+      "end": 176
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 176,
+      "end": 177
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 177,
+      "end": 181
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 181,
+      "end": 182
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1",
+      "start": 182,
+      "end": 183
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 183,
+      "end": 184
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 184,
+      "end": 185
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 185,
+      "end": 186
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 186,
+      "end": 187
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 187,
+      "end": 188
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 188,
+      "end": 190
+    },
+    {
+      "kind": "IDENT",
+      "text": "struct",
+      "start": 190,
+      "end": 196
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 196,
+      "end": 197
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r1",
+      "start": 197,
+      "end": 201
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 201,
+      "end": 202
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 202,
+      "end": 203
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 203,
+      "end": 208
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 208,
+      "end": 212
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 212,
+      "end": 213
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 213,
+      "end": 217
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 217,
+      "end": 218
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1",
+      "start": 218,
+      "end": 219
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 219,
+      "end": 220
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 220,
+      "end": 221
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 221,
+      "end": 222
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 222,
+      "end": 223
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 223,
+      "end": 224
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 224,
+      "end": 226
+    },
+    {
+      "kind": "IDENT",
+      "text": "struct",
+      "start": 226,
+      "end": 232
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 232,
+      "end": 233
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r3",
+      "start": 233,
+      "end": 237
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 237,
+      "end": 238
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 238,
+      "end": 239
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 239,
+      "end": 244
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 244,
+      "end": 247
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 247,
+      "end": 248
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 248,
+      "end": 252
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 252,
+      "end": 253
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1",
+      "start": 253,
+      "end": 254
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 254,
+      "end": 255
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 255,
+      "end": 256
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 256,
+      "end": 257
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 257,
+      "end": 258
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 258,
+      "end": 259
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 259,
+      "end": 261
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 261,
+      "end": 265
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 265,
+      "end": 266
+    },
+    {
+      "kind": "IDENT",
+      "text": "fn_f0",
+      "start": 266,
+      "end": 271
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 271,
+      "end": 272
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 272,
+      "end": 276
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 276,
+      "end": 277
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 277,
+      "end": 281
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 281,
+      "end": 282
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 282,
+      "end": 283
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 283,
+      "end": 284
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 284,
+      "end": 289
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 289,
+      "end": 293
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 293,
+      "end": 294
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e33",
+      "start": 294,
+      "end": 300
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 300,
+      "end": 301
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 301,
+      "end": 302
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 302,
+      "end": 303
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 303,
+      "end": 307
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 307,
+      "end": 308
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 308,
+      "end": 313
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 313,
+      "end": 317
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 317,
+      "end": 318
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e34",
+      "start": 318,
+      "end": 324
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 324,
+      "end": 325
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 325,
+      "end": 326
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 326,
+      "end": 327
+    },
+    {
+      "kind": "NUMBER",
+      "text": "65537u",
+      "start": 327,
+      "end": 333
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 333,
+      "end": 334
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 334,
+      "end": 339
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 339,
+      "end": 343
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 343,
+      "end": 344
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e32",
+      "start": 344,
+      "end": 350
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 350,
+      "end": 351
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 351,
+      "end": 352
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 352,
+      "end": 353
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e33",
+      "start": 353,
+      "end": 359
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 359,
+      "end": 360
+    },
+    {
+      "kind": "PUNCT",
+      "text": "*",
+      "start": 360,
+      "end": 361
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 361,
+      "end": 362
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e34",
+      "start": 362,
+      "end": 368
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 368,
+      "end": 369
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 369,
+      "end": 374
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 374,
+      "end": 378
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 378,
+      "end": 379
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e35",
+      "start": 379,
+      "end": 385
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 385,
+      "end": 386
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 386,
+      "end": 387
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 387,
+      "end": 388
+    },
+    {
+      "kind": "NUMBER",
+      "text": "4278190335u",
+      "start": 388,
+      "end": 399
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 399,
+      "end": 400
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 400,
+      "end": 405
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 405,
+      "end": 409
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 409,
+      "end": 410
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e31",
+      "start": 410,
+      "end": 416
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 416,
+      "end": 417
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 417,
+      "end": 418
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 418,
+      "end": 419
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e32",
+      "start": 419,
+      "end": 425
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 425,
+      "end": 426
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 426,
+      "end": 427
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 427,
+      "end": 428
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e35",
+      "start": 428,
+      "end": 434
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 434,
+      "end": 435
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 435,
+      "end": 440
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 440,
+      "end": 444
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 444,
+      "end": 445
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 445,
+      "end": 446
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 446,
+      "end": 447
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e31",
+      "start": 447,
+      "end": 453
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 453,
+      "end": 454
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 454,
+      "end": 459
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 459,
+      "end": 463
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 463,
+      "end": 464
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e39",
+      "start": 464,
+      "end": 470
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 470,
+      "end": 471
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 471,
+      "end": 472
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 472,
+      "end": 473
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 473,
+      "end": 477
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 477,
+      "end": 478
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 478,
+      "end": 483
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 483,
+      "end": 487
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 487,
+      "end": 488
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3130",
+      "start": 488,
+      "end": 496
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 496,
+      "end": 497
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 497,
+      "end": 498
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 498,
+      "end": 499
+    },
+    {
+      "kind": "NUMBER",
+      "text": "257u",
+      "start": 499,
+      "end": 503
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 503,
+      "end": 504
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 504,
+      "end": 509
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 509,
+      "end": 513
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 513,
+      "end": 514
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e38",
+      "start": 514,
+      "end": 520
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 520,
+      "end": 521
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 521,
+      "end": 522
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 522,
+      "end": 523
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e39",
+      "start": 523,
+      "end": 529
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 529,
+      "end": 530
+    },
+    {
+      "kind": "PUNCT",
+      "text": "*",
+      "start": 530,
+      "end": 531
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 531,
+      "end": 532
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3130",
+      "start": 532,
+      "end": 540
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 540,
+      "end": 541
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 541,
+      "end": 546
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 546,
+      "end": 550
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 550,
+      "end": 551
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3131",
+      "start": 551,
+      "end": 559
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 559,
+      "end": 560
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 560,
+      "end": 561
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 561,
+      "end": 562
+    },
+    {
+      "kind": "NUMBER",
+      "text": "251719695u",
+      "start": 562,
+      "end": 572
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 572,
+      "end": 573
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 573,
+      "end": 578
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 578,
+      "end": 582
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 582,
+      "end": 583
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e37",
+      "start": 583,
+      "end": 589
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 589,
+      "end": 590
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 590,
+      "end": 591
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 591,
+      "end": 592
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e38",
+      "start": 592,
+      "end": 598
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 598,
+      "end": 599
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 599,
+      "end": 600
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 600,
+      "end": 601
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3131",
+      "start": 601,
+      "end": 609
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 609,
+      "end": 610
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 610,
+      "end": 615
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 615,
+      "end": 619
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 619,
+      "end": 620
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 620,
+      "end": 621
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 621,
+      "end": 622
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e37",
+      "start": 622,
+      "end": 628
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 628,
+      "end": 629
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 629,
+      "end": 634
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 634,
+      "end": 638
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 638,
+      "end": 639
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3135",
+      "start": 639,
+      "end": 647
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 647,
+      "end": 648
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 648,
+      "end": 649
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 649,
+      "end": 650
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 650,
+      "end": 654
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 654,
+      "end": 655
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 655,
+      "end": 660
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 660,
+      "end": 664
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 664,
+      "end": 665
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3136",
+      "start": 665,
+      "end": 673
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 673,
+      "end": 674
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 674,
+      "end": 675
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 675,
+      "end": 676
+    },
+    {
+      "kind": "NUMBER",
+      "text": "17u",
+      "start": 676,
+      "end": 679
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 679,
+      "end": 680
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 680,
+      "end": 685
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 685,
+      "end": 689
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 689,
+      "end": 690
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3134",
+      "start": 690,
+      "end": 698
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 698,
+      "end": 699
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 699,
+      "end": 700
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 700,
+      "end": 701
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3135",
+      "start": 701,
+      "end": 709
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 709,
+      "end": 710
+    },
+    {
+      "kind": "PUNCT",
+      "text": "*",
+      "start": 710,
+      "end": 711
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 711,
+      "end": 712
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3136",
+      "start": 712,
+      "end": 720
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 720,
+      "end": 721
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 721,
+      "end": 726
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 726,
+      "end": 730
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 730,
+      "end": 731
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3137",
+      "start": 731,
+      "end": 739
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 739,
+      "end": 740
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 740,
+      "end": 741
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 741,
+      "end": 742
+    },
+    {
+      "kind": "NUMBER",
+      "text": "3272356035u",
+      "start": 742,
+      "end": 753
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 753,
+      "end": 754
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 754,
+      "end": 759
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 759,
+      "end": 763
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 763,
+      "end": 764
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3133",
+      "start": 764,
+      "end": 772
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 772,
+      "end": 773
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 773,
+      "end": 774
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 774,
+      "end": 775
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3134",
+      "start": 775,
+      "end": 783
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 783,
+      "end": 784
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 784,
+      "end": 785
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 785,
+      "end": 786
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3137",
+      "start": 786,
+      "end": 794
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 794,
+      "end": 795
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 795,
+      "end": 800
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 800,
+      "end": 804
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 804,
+      "end": 805
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 805,
+      "end": 806
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 806,
+      "end": 807
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3133",
+      "start": 807,
+      "end": 815
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 815,
+      "end": 816
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 816,
+      "end": 821
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 821,
+      "end": 825
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 825,
+      "end": 826
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3231",
+      "start": 826,
+      "end": 834
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 834,
+      "end": 835
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 835,
+      "end": 836
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 836,
+      "end": 837
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 837,
+      "end": 841
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 841,
+      "end": 842
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 842,
+      "end": 847
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 847,
+      "end": 851
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 851,
+      "end": 852
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3232",
+      "start": 852,
+      "end": 860
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 860,
+      "end": 861
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 861,
+      "end": 862
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 862,
+      "end": 863
+    },
+    {
+      "kind": "NUMBER",
+      "text": "5u",
+      "start": 863,
+      "end": 865
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 865,
+      "end": 866
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 866,
+      "end": 871
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 871,
+      "end": 875
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 875,
+      "end": 876
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3230",
+      "start": 876,
+      "end": 884
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 884,
+      "end": 885
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 885,
+      "end": 886
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 886,
+      "end": 887
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3231",
+      "start": 887,
+      "end": 895
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 895,
+      "end": 896
+    },
+    {
+      "kind": "PUNCT",
+      "text": "*",
+      "start": 896,
+      "end": 897
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 897,
+      "end": 898
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3232",
+      "start": 898,
+      "end": 906
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 906,
+      "end": 907
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 907,
+      "end": 912
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 912,
+      "end": 916
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 916,
+      "end": 917
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3233",
+      "start": 917,
+      "end": 925
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 925,
+      "end": 926
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 926,
+      "end": 927
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 927,
+      "end": 928
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1227133513u",
+      "start": 928,
+      "end": 939
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 939,
+      "end": 940
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 940,
+      "end": 945
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 945,
+      "end": 949
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 949,
+      "end": 950
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3139",
+      "start": 950,
+      "end": 958
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 958,
+      "end": 959
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 959,
+      "end": 960
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 960,
+      "end": 961
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3230",
+      "start": 961,
+      "end": 969
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 969,
+      "end": 970
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 970,
+      "end": 971
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 971,
+      "end": 972
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3233",
+      "start": 972,
+      "end": 980
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 980,
+      "end": 981
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 981,
+      "end": 986
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 986,
+      "end": 990
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 990,
+      "end": 991
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 991,
+      "end": 992
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 992,
+      "end": 993
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3139",
+      "start": 993,
+      "end": 1001
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1001,
+      "end": 1002
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1002,
+      "end": 1007
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 1007,
+      "end": 1011
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1011,
+      "end": 1012
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3235",
+      "start": 1012,
+      "end": 1020
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1020,
+      "end": 1021
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1021,
+      "end": 1022
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1022,
+      "end": 1023
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_s0",
+      "start": 1023,
+      "end": 1027
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1027,
+      "end": 1028
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1028,
+      "end": 1033
+    },
+    {
+      "kind": "IDENT",
+      "text": "return",
+      "start": 1033,
+      "end": 1039
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1039,
+      "end": 1040
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e3235",
+      "start": 1040,
+      "end": 1048
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1048,
+      "end": 1049
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 1049,
+      "end": 1050
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 1050,
+      "end": 1051
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 1051,
+      "end": 1053
+    },
+    {
+      "kind": "IDENT",
+      "text": "kernel",
+      "start": 1053,
+      "end": 1059
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1059,
+      "end": 1060
+    },
+    {
+      "kind": "IDENT",
+      "text": "void",
+      "start": 1060,
+      "end": 1064
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1064,
+      "end": 1065
+    },
+    {
+      "kind": "IDENT",
+      "text": "main0",
+      "start": 1065,
+      "end": 1070
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1070,
+      "end": 1071
+    },
+    {
+      "kind": "IDENT",
+      "text": "constant",
+      "start": 1071,
+      "end": 1079
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1079,
+      "end": 1080
+    },
+    {
+      "kind": "IDENT",
+      "text": "UBO",
+      "start": 1080,
+      "end": 1083
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 1083,
+      "end": 1084
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1084,
+      "end": 1085
+    },
+    {
+      "kind": "IDENT",
+      "text": "ubo",
+      "start": 1085,
+      "end": 1088
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1088,
+      "end": 1089
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 1089,
+      "end": 1091
+    },
+    {
+      "kind": "IDENT",
+      "text": "buffer",
+      "start": 1091,
+      "end": 1097
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1097,
+      "end": 1098
+    },
+    {
+      "kind": "NUMBER",
+      "text": "0",
+      "start": 1098,
+      "end": 1099
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1099,
+      "end": 1100
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 1100,
+      "end": 1102
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 1102,
+      "end": 1103
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1103,
+      "end": 1104
+    },
+    {
+      "kind": "IDENT",
+      "text": "const",
+      "start": 1104,
+      "end": 1109
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1109,
+      "end": 1110
+    },
+    {
+      "kind": "IDENT",
+      "text": "device",
+      "start": 1110,
+      "end": 1116
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1116,
+      "end": 1117
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r0",
+      "start": 1117,
+      "end": 1121
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 1121,
+      "end": 1122
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1122,
+      "end": 1123
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r0",
+      "start": 1123,
+      "end": 1129
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1129,
+      "end": 1130
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 1130,
+      "end": 1132
+    },
+    {
+      "kind": "IDENT",
+      "text": "buffer",
+      "start": 1132,
+      "end": 1138
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1138,
+      "end": 1139
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1",
+      "start": 1139,
+      "end": 1140
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1140,
+      "end": 1141
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 1141,
+      "end": 1143
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 1143,
+      "end": 1144
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1144,
+      "end": 1145
+    },
+    {
+      "kind": "IDENT",
+      "text": "device",
+      "start": 1145,
+      "end": 1151
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1151,
+      "end": 1152
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r1",
+      "start": 1152,
+      "end": 1156
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 1156,
+      "end": 1157
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1157,
+      "end": 1158
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r1",
+      "start": 1158,
+      "end": 1164
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1164,
+      "end": 1165
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 1165,
+      "end": 1167
+    },
+    {
+      "kind": "IDENT",
+      "text": "buffer",
+      "start": 1167,
+      "end": 1173
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1173,
+      "end": 1174
+    },
+    {
+      "kind": "NUMBER",
+      "text": "2",
+      "start": 1174,
+      "end": 1175
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1175,
+      "end": 1176
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 1176,
+      "end": 1178
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 1178,
+      "end": 1179
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1179,
+      "end": 1180
+    },
+    {
+      "kind": "IDENT",
+      "text": "device",
+      "start": 1180,
+      "end": 1186
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1186,
+      "end": 1187
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r3",
+      "start": 1187,
+      "end": 1191
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 1191,
+      "end": 1192
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1192,
+      "end": 1193
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r3",
+      "start": 1193,
+      "end": 1199
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1199,
+      "end": 1200
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 1200,
+      "end": 1202
+    },
+    {
+      "kind": "IDENT",
+      "text": "buffer",
+      "start": 1202,
+      "end": 1208
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1208,
+      "end": 1209
+    },
+    {
+      "kind": "NUMBER",
+      "text": "3",
+      "start": 1209,
+      "end": 1210
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1210,
+      "end": 1211
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 1211,
+      "end": 1213
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 1213,
+      "end": 1214
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1214,
+      "end": 1215
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint3",
+      "start": 1215,
+      "end": 1220
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1220,
+      "end": 1221
+    },
+    {
+      "kind": "IDENT",
+      "text": "gid",
+      "start": 1221,
+      "end": 1224
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1224,
+      "end": 1225
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 1225,
+      "end": 1227
+    },
+    {
+      "kind": "IDENT",
+      "text": "thread_position_in_grid",
+      "start": 1227,
+      "end": 1250
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 1250,
+      "end": 1252
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1252,
+      "end": 1253
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1253,
+      "end": 1254
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 1254,
+      "end": 1255
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1255,
+      "end": 1260
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 1260,
+      "end": 1263
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1263,
+      "end": 1264
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_733336",
+      "start": 1264,
+      "end": 1272
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1272,
+      "end": 1273
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1273,
+      "end": 1274
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1274,
+      "end": 1275
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 1275,
+      "end": 1278
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1278,
+      "end": 1279
+    },
+    {
+      "kind": "IDENT",
+      "text": "gid",
+      "start": 1279,
+      "end": 1282
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 1282,
+      "end": 1283
+    },
+    {
+      "kind": "IDENT",
+      "text": "x",
+      "start": 1283,
+      "end": 1284
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1284,
+      "end": 1285
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1285,
+      "end": 1286
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1286,
+      "end": 1291
+    },
+    {
+      "kind": "IDENT",
+      "text": "if",
+      "start": 1291,
+      "end": 1293
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1293,
+      "end": 1294
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1294,
+      "end": 1295
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_733336",
+      "start": 1295,
+      "end": 1303
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1303,
+      "end": 1304
+    },
+    {
+      "kind": "PUNCT",
+      "text": "<",
+      "start": 1304,
+      "end": 1305
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1305,
+      "end": 1306
+    },
+    {
+      "kind": "NUMBER",
+      "text": "0",
+      "start": 1306,
+      "end": 1307
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1307,
+      "end": 1308
+    },
+    {
+      "kind": "PUNCT",
+      "text": "||",
+      "start": 1308,
+      "end": 1310
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1310,
+      "end": 1311
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_733336",
+      "start": 1311,
+      "end": 1319
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1319,
+      "end": 1320
+    },
+    {
+      "kind": "PUNCT",
+      "text": ">=",
+      "start": 1320,
+      "end": 1322
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1322,
+      "end": 1323
+    },
+    {
+      "kind": "IDENT",
+      "text": "ubo",
+      "start": 1323,
+      "end": 1326
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 1326,
+      "end": 1327
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_733333",
+      "start": 1327,
+      "end": 1335
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1335,
+      "end": 1336
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1336,
+      "end": 1337
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 1337,
+      "end": 1338
+    },
+    {
+      "kind": "WS",
+      "text": "\n        ",
+      "start": 1338,
+      "end": 1347
+    },
+    {
+      "kind": "IDENT",
+      "text": "return",
+      "start": 1347,
+      "end": 1353
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1353,
+      "end": 1354
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1354,
+      "end": 1359
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 1359,
+      "end": 1360
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1360,
+      "end": 1365
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 1365,
+      "end": 1369
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1369,
+      "end": 1370
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313933",
+      "start": 1370,
+      "end": 1380
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1380,
+      "end": 1381
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1381,
+      "end": 1382
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1382,
+      "end": 1383
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_733336",
+      "start": 1383,
+      "end": 1391
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1391,
+      "end": 1392
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1392,
+      "end": 1397
+    },
+    {
+      "kind": "IDENT",
+      "text": "float4",
+      "start": 1397,
+      "end": 1403
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1403,
+      "end": 1404
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313932",
+      "start": 1404,
+      "end": 1414
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1414,
+      "end": 1415
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1415,
+      "end": 1416
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1416,
+      "end": 1417
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r0",
+      "start": 1417,
+      "end": 1423
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 1423,
+      "end": 1424
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 1424,
+      "end": 1428
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 1428,
+      "end": 1429
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313933",
+      "start": 1429,
+      "end": 1439
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 1439,
+      "end": 1440
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1440,
+      "end": 1441
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1441,
+      "end": 1446
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 1446,
+      "end": 1452
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1452,
+      "end": 1453
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313931",
+      "start": 1453,
+      "end": 1463
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1463,
+      "end": 1464
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1464,
+      "end": 1465
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1465,
+      "end": 1466
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313932",
+      "start": 1466,
+      "end": 1476
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 1476,
+      "end": 1477
+    },
+    {
+      "kind": "IDENT",
+      "text": "xyz",
+      "start": 1477,
+      "end": 1480
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1480,
+      "end": 1481
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1481,
+      "end": 1486
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 1486,
+      "end": 1492
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1492,
+      "end": 1493
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313934",
+      "start": 1493,
+      "end": 1503
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1503,
+      "end": 1504
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1504,
+      "end": 1505
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1505,
+      "end": 1506
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 1506,
+      "end": 1512
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1512,
+      "end": 1513
+    },
+    {
+      "kind": "IDENT",
+      "text": "ubo",
+      "start": 1513,
+      "end": 1516
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 1516,
+      "end": 1517
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_733334",
+      "start": 1517,
+      "end": 1525
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1525,
+      "end": 1526
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1526,
+      "end": 1527
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1527,
+      "end": 1532
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 1532,
+      "end": 1538
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1538,
+      "end": 1539
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313930",
+      "start": 1539,
+      "end": 1549
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1549,
+      "end": 1550
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1550,
+      "end": 1551
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1551,
+      "end": 1552
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313931",
+      "start": 1552,
+      "end": 1562
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1562,
+      "end": 1563
+    },
+    {
+      "kind": "PUNCT",
+      "text": "-",
+      "start": 1563,
+      "end": 1564
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1564,
+      "end": 1565
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313934",
+      "start": 1565,
+      "end": 1575
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1575,
+      "end": 1576
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1576,
+      "end": 1581
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 1581,
+      "end": 1586
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1586,
+      "end": 1587
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313935",
+      "start": 1587,
+      "end": 1597
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1597,
+      "end": 1598
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1598,
+      "end": 1599
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1599,
+      "end": 1600
+    },
+    {
+      "kind": "IDENT",
+      "text": "ubo",
+      "start": 1600,
+      "end": 1603
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 1603,
+      "end": 1604
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_733335",
+      "start": 1604,
+      "end": 1612
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1612,
+      "end": 1613
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1613,
+      "end": 1618
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 1618,
+      "end": 1624
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1624,
+      "end": 1625
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313839",
+      "start": 1625,
+      "end": 1635
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1635,
+      "end": 1636
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1636,
+      "end": 1637
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1637,
+      "end": 1638
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313930",
+      "start": 1638,
+      "end": 1648
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1648,
+      "end": 1649
+    },
+    {
+      "kind": "PUNCT",
+      "text": "*",
+      "start": 1649,
+      "end": 1650
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1650,
+      "end": 1651
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313935",
+      "start": 1651,
+      "end": 1661
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1661,
+      "end": 1662
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1662,
+      "end": 1667
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 1667,
+      "end": 1673
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1673,
+      "end": 1674
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n188",
+      "start": 1674,
+      "end": 1680
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1680,
+      "end": 1681
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1681,
+      "end": 1682
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1682,
+      "end": 1683
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313839",
+      "start": 1683,
+      "end": 1693
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1693,
+      "end": 1694
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1694,
+      "end": 1699
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 1699,
+      "end": 1705
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1705,
+      "end": 1706
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323030",
+      "start": 1706,
+      "end": 1716
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1716,
+      "end": 1717
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1717,
+      "end": 1718
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1718,
+      "end": 1719
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n188",
+      "start": 1719,
+      "end": 1725
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1725,
+      "end": 1726
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1726,
+      "end": 1731
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 1731,
+      "end": 1736
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1736,
+      "end": 1737
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313939",
+      "start": 1737,
+      "end": 1747
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1747,
+      "end": 1748
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1748,
+      "end": 1749
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1749,
+      "end": 1750
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323030",
+      "start": 1750,
+      "end": 1760
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 1760,
+      "end": 1761
+    },
+    {
+      "kind": "IDENT",
+      "text": "x",
+      "start": 1761,
+      "end": 1762
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1762,
+      "end": 1763
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1763,
+      "end": 1768
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 1768,
+      "end": 1773
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1773,
+      "end": 1774
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323031",
+      "start": 1774,
+      "end": 1784
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1784,
+      "end": 1785
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1785,
+      "end": 1786
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1786,
+      "end": 1787
+    },
+    {
+      "kind": "NUMBER",
+      "text": "0.0",
+      "start": 1787,
+      "end": 1790
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1790,
+      "end": 1791
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1791,
+      "end": 1796
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 1796,
+      "end": 1801
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1801,
+      "end": 1802
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323032",
+      "start": 1802,
+      "end": 1812
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1812,
+      "end": 1813
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1813,
+      "end": 1814
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1814,
+      "end": 1815
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1023.0",
+      "start": 1815,
+      "end": 1821
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1821,
+      "end": 1822
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1822,
+      "end": 1827
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 1827,
+      "end": 1832
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1832,
+      "end": 1833
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313938",
+      "start": 1833,
+      "end": 1843
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1843,
+      "end": 1844
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1844,
+      "end": 1845
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1845,
+      "end": 1846
+    },
+    {
+      "kind": "IDENT",
+      "text": "clamp",
+      "start": 1846,
+      "end": 1851
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1851,
+      "end": 1852
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313939",
+      "start": 1852,
+      "end": 1862
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 1862,
+      "end": 1863
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1863,
+      "end": 1864
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323031",
+      "start": 1864,
+      "end": 1874
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 1874,
+      "end": 1875
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1875,
+      "end": 1876
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323032",
+      "start": 1876,
+      "end": 1886
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1886,
+      "end": 1887
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1887,
+      "end": 1888
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1888,
+      "end": 1893
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 1893,
+      "end": 1897
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1897,
+      "end": 1898
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313937",
+      "start": 1898,
+      "end": 1908
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1908,
+      "end": 1909
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1909,
+      "end": 1910
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1910,
+      "end": 1911
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 1911,
+      "end": 1915
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 1915,
+      "end": 1916
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313938",
+      "start": 1916,
+      "end": 1926
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 1926,
+      "end": 1927
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1927,
+      "end": 1928
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1928,
+      "end": 1933
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 1933,
+      "end": 1937
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1937,
+      "end": 1938
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n196",
+      "start": 1938,
+      "end": 1944
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1944,
+      "end": 1945
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1945,
+      "end": 1946
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1946,
+      "end": 1947
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e313937",
+      "start": 1947,
+      "end": 1957
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1957,
+      "end": 1958
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1958,
+      "end": 1963
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 1963,
+      "end": 1969
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1969,
+      "end": 1970
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323037",
+      "start": 1970,
+      "end": 1980
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1980,
+      "end": 1981
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 1981,
+      "end": 1982
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 1982,
+      "end": 1983
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n188",
+      "start": 1983,
+      "end": 1989
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 1989,
+      "end": 1990
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 1990,
+      "end": 1995
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 1995,
+      "end": 2000
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2000,
+      "end": 2001
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323036",
+      "start": 2001,
+      "end": 2011
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2011,
+      "end": 2012
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2012,
+      "end": 2013
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2013,
+      "end": 2014
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323037",
+      "start": 2014,
+      "end": 2024
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 2024,
+      "end": 2025
+    },
+    {
+      "kind": "IDENT",
+      "text": "y",
+      "start": 2025,
+      "end": 2026
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2026,
+      "end": 2027
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2027,
+      "end": 2032
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 2032,
+      "end": 2037
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2037,
+      "end": 2038
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323038",
+      "start": 2038,
+      "end": 2048
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2048,
+      "end": 2049
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2049,
+      "end": 2050
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2050,
+      "end": 2051
+    },
+    {
+      "kind": "NUMBER",
+      "text": "0.0",
+      "start": 2051,
+      "end": 2054
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2054,
+      "end": 2055
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2055,
+      "end": 2060
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 2060,
+      "end": 2065
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2065,
+      "end": 2066
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323039",
+      "start": 2066,
+      "end": 2076
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2076,
+      "end": 2077
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2077,
+      "end": 2078
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2078,
+      "end": 2079
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1023.0",
+      "start": 2079,
+      "end": 2085
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2085,
+      "end": 2086
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2086,
+      "end": 2091
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 2091,
+      "end": 2096
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2096,
+      "end": 2097
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323035",
+      "start": 2097,
+      "end": 2107
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2107,
+      "end": 2108
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2108,
+      "end": 2109
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2109,
+      "end": 2110
+    },
+    {
+      "kind": "IDENT",
+      "text": "clamp",
+      "start": 2110,
+      "end": 2115
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 2115,
+      "end": 2116
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323036",
+      "start": 2116,
+      "end": 2126
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 2126,
+      "end": 2127
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2127,
+      "end": 2128
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323038",
+      "start": 2128,
+      "end": 2138
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 2138,
+      "end": 2139
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2139,
+      "end": 2140
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323039",
+      "start": 2140,
+      "end": 2150
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 2150,
+      "end": 2151
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2151,
+      "end": 2152
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2152,
+      "end": 2157
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2157,
+      "end": 2161
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2161,
+      "end": 2162
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323034",
+      "start": 2162,
+      "end": 2172
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2172,
+      "end": 2173
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2173,
+      "end": 2174
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2174,
+      "end": 2175
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2175,
+      "end": 2179
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 2179,
+      "end": 2180
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323035",
+      "start": 2180,
+      "end": 2190
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 2190,
+      "end": 2191
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2191,
+      "end": 2192
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2192,
+      "end": 2197
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2197,
+      "end": 2201
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2201,
+      "end": 2202
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n203",
+      "start": 2202,
+      "end": 2208
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2208,
+      "end": 2209
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2209,
+      "end": 2210
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2210,
+      "end": 2211
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323034",
+      "start": 2211,
+      "end": 2221
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2221,
+      "end": 2222
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2222,
+      "end": 2227
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 2227,
+      "end": 2233
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2233,
+      "end": 2234
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323134",
+      "start": 2234,
+      "end": 2244
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2244,
+      "end": 2245
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2245,
+      "end": 2246
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2246,
+      "end": 2247
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n188",
+      "start": 2247,
+      "end": 2253
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2253,
+      "end": 2254
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2254,
+      "end": 2259
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 2259,
+      "end": 2264
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2264,
+      "end": 2265
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323133",
+      "start": 2265,
+      "end": 2275
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2275,
+      "end": 2276
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2276,
+      "end": 2277
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2277,
+      "end": 2278
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323134",
+      "start": 2278,
+      "end": 2288
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 2288,
+      "end": 2289
+    },
+    {
+      "kind": "IDENT",
+      "text": "z",
+      "start": 2289,
+      "end": 2290
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2290,
+      "end": 2291
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2291,
+      "end": 2296
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 2296,
+      "end": 2301
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2301,
+      "end": 2302
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323135",
+      "start": 2302,
+      "end": 2312
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2312,
+      "end": 2313
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2313,
+      "end": 2314
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2314,
+      "end": 2315
+    },
+    {
+      "kind": "NUMBER",
+      "text": "0.0",
+      "start": 2315,
+      "end": 2318
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2318,
+      "end": 2319
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2319,
+      "end": 2324
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 2324,
+      "end": 2329
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2329,
+      "end": 2330
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323136",
+      "start": 2330,
+      "end": 2340
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2340,
+      "end": 2341
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2341,
+      "end": 2342
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2342,
+      "end": 2343
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1023.0",
+      "start": 2343,
+      "end": 2349
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2349,
+      "end": 2350
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2350,
+      "end": 2355
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 2355,
+      "end": 2360
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2360,
+      "end": 2361
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323132",
+      "start": 2361,
+      "end": 2371
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2371,
+      "end": 2372
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2372,
+      "end": 2373
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2373,
+      "end": 2374
+    },
+    {
+      "kind": "IDENT",
+      "text": "clamp",
+      "start": 2374,
+      "end": 2379
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 2379,
+      "end": 2380
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323133",
+      "start": 2380,
+      "end": 2390
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 2390,
+      "end": 2391
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2391,
+      "end": 2392
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323135",
+      "start": 2392,
+      "end": 2402
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 2402,
+      "end": 2403
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2403,
+      "end": 2404
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323136",
+      "start": 2404,
+      "end": 2414
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 2414,
+      "end": 2415
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2415,
+      "end": 2416
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2416,
+      "end": 2421
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2421,
+      "end": 2425
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2425,
+      "end": 2426
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323131",
+      "start": 2426,
+      "end": 2436
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2436,
+      "end": 2437
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2437,
+      "end": 2438
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2438,
+      "end": 2439
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2439,
+      "end": 2443
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 2443,
+      "end": 2444
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323132",
+      "start": 2444,
+      "end": 2454
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 2454,
+      "end": 2455
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2455,
+      "end": 2456
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2456,
+      "end": 2461
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2461,
+      "end": 2465
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2465,
+      "end": 2466
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n210",
+      "start": 2466,
+      "end": 2472
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2472,
+      "end": 2473
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2473,
+      "end": 2474
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2474,
+      "end": 2475
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323131",
+      "start": 2475,
+      "end": 2485
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2485,
+      "end": 2486
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2486,
+      "end": 2491
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2491,
+      "end": 2495
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2495,
+      "end": 2496
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323232",
+      "start": 2496,
+      "end": 2506
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2506,
+      "end": 2507
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2507,
+      "end": 2508
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2508,
+      "end": 2509
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n196",
+      "start": 2509,
+      "end": 2515
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2515,
+      "end": 2516
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2516,
+      "end": 2521
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2521,
+      "end": 2525
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2525,
+      "end": 2526
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323231",
+      "start": 2526,
+      "end": 2536
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2536,
+      "end": 2537
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2537,
+      "end": 2538
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2538,
+      "end": 2539
+    },
+    {
+      "kind": "IDENT",
+      "text": "fn_f0",
+      "start": 2539,
+      "end": 2544
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 2544,
+      "end": 2545
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323232",
+      "start": 2545,
+      "end": 2555
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 2555,
+      "end": 2556
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2556,
+      "end": 2557
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2557,
+      "end": 2562
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 2562,
+      "end": 2565
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2565,
+      "end": 2566
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323233",
+      "start": 2566,
+      "end": 2576
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2576,
+      "end": 2577
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2577,
+      "end": 2578
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2578,
+      "end": 2579
+    },
+    {
+      "kind": "NUMBER",
+      "text": "2",
+      "start": 2579,
+      "end": 2580
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2580,
+      "end": 2581
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2581,
+      "end": 2586
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2586,
+      "end": 2590
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2590,
+      "end": 2591
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323230",
+      "start": 2591,
+      "end": 2601
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2601,
+      "end": 2602
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2602,
+      "end": 2603
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2603,
+      "end": 2604
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323231",
+      "start": 2604,
+      "end": 2614
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2614,
+      "end": 2615
+    },
+    {
+      "kind": "PUNCT",
+      "text": "<<",
+      "start": 2615,
+      "end": 2617
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2617,
+      "end": 2618
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323233",
+      "start": 2618,
+      "end": 2628
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2628,
+      "end": 2629
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2629,
+      "end": 2634
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2634,
+      "end": 2638
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2638,
+      "end": 2639
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323236",
+      "start": 2639,
+      "end": 2649
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2649,
+      "end": 2650
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2650,
+      "end": 2651
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2651,
+      "end": 2652
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n203",
+      "start": 2652,
+      "end": 2658
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2658,
+      "end": 2659
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2659,
+      "end": 2664
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2664,
+      "end": 2668
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2668,
+      "end": 2669
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323235",
+      "start": 2669,
+      "end": 2679
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2679,
+      "end": 2680
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2680,
+      "end": 2681
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2681,
+      "end": 2682
+    },
+    {
+      "kind": "IDENT",
+      "text": "fn_f0",
+      "start": 2682,
+      "end": 2687
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 2687,
+      "end": 2688
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323236",
+      "start": 2688,
+      "end": 2698
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 2698,
+      "end": 2699
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2699,
+      "end": 2700
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2700,
+      "end": 2705
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 2705,
+      "end": 2708
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2708,
+      "end": 2709
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323237",
+      "start": 2709,
+      "end": 2719
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2719,
+      "end": 2720
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2720,
+      "end": 2721
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2721,
+      "end": 2722
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1",
+      "start": 2722,
+      "end": 2723
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2723,
+      "end": 2724
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2724,
+      "end": 2729
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2729,
+      "end": 2733
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2733,
+      "end": 2734
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323234",
+      "start": 2734,
+      "end": 2744
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2744,
+      "end": 2745
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2745,
+      "end": 2746
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2746,
+      "end": 2747
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323235",
+      "start": 2747,
+      "end": 2757
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2757,
+      "end": 2758
+    },
+    {
+      "kind": "PUNCT",
+      "text": "<<",
+      "start": 2758,
+      "end": 2760
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2760,
+      "end": 2761
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323237",
+      "start": 2761,
+      "end": 2771
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2771,
+      "end": 2772
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2772,
+      "end": 2777
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2777,
+      "end": 2781
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2781,
+      "end": 2782
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323139",
+      "start": 2782,
+      "end": 2792
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2792,
+      "end": 2793
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2793,
+      "end": 2794
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2794,
+      "end": 2795
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323230",
+      "start": 2795,
+      "end": 2805
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2805,
+      "end": 2806
+    },
+    {
+      "kind": "PUNCT",
+      "text": "|",
+      "start": 2806,
+      "end": 2807
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2807,
+      "end": 2808
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323234",
+      "start": 2808,
+      "end": 2818
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2818,
+      "end": 2819
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2819,
+      "end": 2824
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2824,
+      "end": 2828
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2828,
+      "end": 2829
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323239",
+      "start": 2829,
+      "end": 2839
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2839,
+      "end": 2840
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2840,
+      "end": 2841
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2841,
+      "end": 2842
+    },
+    {
+      "kind": "IDENT",
+      "text": "v_n210",
+      "start": 2842,
+      "end": 2848
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2848,
+      "end": 2849
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2849,
+      "end": 2854
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2854,
+      "end": 2858
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2858,
+      "end": 2859
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323238",
+      "start": 2859,
+      "end": 2869
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2869,
+      "end": 2870
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2870,
+      "end": 2871
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2871,
+      "end": 2872
+    },
+    {
+      "kind": "IDENT",
+      "text": "fn_f0",
+      "start": 2872,
+      "end": 2877
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 2877,
+      "end": 2878
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323239",
+      "start": 2878,
+      "end": 2888
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 2888,
+      "end": 2889
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2889,
+      "end": 2890
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2890,
+      "end": 2895
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2895,
+      "end": 2899
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2899,
+      "end": 2900
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323138",
+      "start": 2900,
+      "end": 2910
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2910,
+      "end": 2911
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2911,
+      "end": 2912
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2912,
+      "end": 2913
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323139",
+      "start": 2913,
+      "end": 2923
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2923,
+      "end": 2924
+    },
+    {
+      "kind": "PUNCT",
+      "text": "|",
+      "start": 2924,
+      "end": 2925
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2925,
+      "end": 2926
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323238",
+      "start": 2926,
+      "end": 2936
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2936,
+      "end": 2937
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2937,
+      "end": 2942
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 2942,
+      "end": 2946
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2946,
+      "end": 2947
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323330",
+      "start": 2947,
+      "end": 2957
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2957,
+      "end": 2958
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2958,
+      "end": 2959
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2959,
+      "end": 2960
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_733336",
+      "start": 2960,
+      "end": 2968
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 2968,
+      "end": 2969
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 2969,
+      "end": 2974
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r1",
+      "start": 2974,
+      "end": 2980
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 2980,
+      "end": 2981
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 2981,
+      "end": 2985
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 2985,
+      "end": 2986
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323330",
+      "start": 2986,
+      "end": 2996
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 2996,
+      "end": 2997
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2997,
+      "end": 2998
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 2998,
+      "end": 2999
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 2999,
+      "end": 3000
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323138",
+      "start": 3000,
+      "end": 3010
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 3010,
+      "end": 3011
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 3011,
+      "end": 3016
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 3016,
+      "end": 3020
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3020,
+      "end": 3021
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323333",
+      "start": 3021,
+      "end": 3031
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3031,
+      "end": 3032
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 3032,
+      "end": 3033
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3033,
+      "end": 3034
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_733336",
+      "start": 3034,
+      "end": 3042
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 3042,
+      "end": 3043
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 3043,
+      "end": 3048
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 3048,
+      "end": 3051
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3051,
+      "end": 3052
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323332",
+      "start": 3052,
+      "end": 3062
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3062,
+      "end": 3063
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 3063,
+      "end": 3064
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3064,
+      "end": 3065
+    },
+    {
+      "kind": "IDENT",
+      "text": "as_type",
+      "start": 3065,
+      "end": 3072
+    },
+    {
+      "kind": "PUNCT",
+      "text": "<",
+      "start": 3072,
+      "end": 3073
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 3073,
+      "end": 3076
+    },
+    {
+      "kind": "PUNCT",
+      "text": ">",
+      "start": 3076,
+      "end": 3077
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 3077,
+      "end": 3078
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323333",
+      "start": 3078,
+      "end": 3088
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 3088,
+      "end": 3089
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 3089,
+      "end": 3090
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 3090,
+      "end": 3095
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 3095,
+      "end": 3099
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3099,
+      "end": 3100
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323334",
+      "start": 3100,
+      "end": 3110
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3110,
+      "end": 3111
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 3111,
+      "end": 3112
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3112,
+      "end": 3113
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_733336",
+      "start": 3113,
+      "end": 3121
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 3121,
+      "end": 3122
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 3122,
+      "end": 3127
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r3",
+      "start": 3127,
+      "end": 3133
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 3133,
+      "end": 3134
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 3134,
+      "end": 3138
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 3138,
+      "end": 3139
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323334",
+      "start": 3139,
+      "end": 3149
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 3149,
+      "end": 3150
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3150,
+      "end": 3151
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 3151,
+      "end": 3152
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 3152,
+      "end": 3153
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e323332",
+      "start": 3153,
+      "end": 3163
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 3163,
+      "end": 3164
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 3164,
+      "end": 3165
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 3165,
+      "end": 3166
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 3166,
+      "end": 3167
+    }
+  ],
+  "uniform_members": [
+    {
+      "parameter_id": "s33",
+      "msl_type": "int",
+      "offset": 0,
+      "size": 4,
+      "alignment": 4
+    },
+    {
+      "parameter_id": "s34",
+      "msl_type": "packed_float3",
+      "offset": 16,
+      "size": 12,
+      "alignment": 16
+    },
+    {
+      "parameter_id": "s35",
+      "msl_type": "float",
+      "offset": 28,
+      "size": 4,
+      "alignment": 4
+    }
+  ],
+  "uniform_pads": [
+    {
+      "name": "_pad0",
+      "offset": 4,
+      "size": 12
+    }
+  ],
+  "uniform_total_size": 32,
+  "buffer_structs": [
+    {
+      "resource_id": "r0",
+      "element_type": "float4",
+      "element_stride": 16
+    },
+    {
+      "resource_id": "r1",
+      "element_type": "uint",
+      "element_stride": 4
+    },
+    {
+      "resource_id": "r3",
+      "element_type": "int",
+      "element_stride": 4
+    }
+  ],
+  "logical_arguments": [
+    {
+      "resource_id": "r0",
+      "address_space": "device",
+      "is_const": true,
+      "msl_type": "float4",
+      "category": "readonly",
+      "metal_index": 1
+    },
+    {
+      "resource_id": "r1",
+      "address_space": "device",
+      "is_const": false,
+      "msl_type": "uint",
+      "category": "readwrite",
+      "metal_index": 2
+    },
+    {
+      "resource_id": "r3",
+      "address_space": "device",
+      "is_const": false,
+      "msl_type": "int",
+      "category": "readwrite",
+      "metal_index": 3
+    }
+  ],
+  "helper_signatures": [
+    {
+      "name": "fn_f0",
+      "return_type": "uint",
+      "value_parameters": [
+        [
+          "uint",
+          "v_s0"
+        ]
+      ],
+      "hidden_resources": [],
+      "calls": []
+    }
+  ],
+  "helper_graph": [
+    [
+      "fn_f0",
+      []
+    ]
+  ],
+  "access_sites": [
+    {
+      "callable_name": "main0",
+      "resource_id": "r0",
+      "mode": "read",
+      "ordinal": 0
+    },
+    {
+      "callable_name": "main0",
+      "resource_id": "r1",
+      "mode": "write",
+      "ordinal": 1
+    },
+    {
+      "callable_name": "main0",
+      "resource_id": "r3",
+      "mode": "write",
+      "ordinal": 2
+    }
+  ],
+  "emitted_temp_order": [
+    "t_6e33",
+    "t_6e34",
+    "t_6e32",
+    "t_6e35",
+    "t_6e31",
+    "t_6e39",
+    "t_6e3130",
+    "t_6e38",
+    "t_6e3131",
+    "t_6e37",
+    "t_6e3135",
+    "t_6e3136",
+    "t_6e3134",
+    "t_6e3137",
+    "t_6e3133",
+    "t_6e3231",
+    "t_6e3232",
+    "t_6e3230",
+    "t_6e3233",
+    "t_6e3139",
+    "t_6e3235",
+    "t_6e313933",
+    "t_6e313932",
+    "t_6e313931",
+    "t_6e313934",
+    "t_6e313930",
+    "t_6e313935",
+    "t_6e313839",
+    "t_6e323030",
+    "t_6e313939",
+    "t_6e323031",
+    "t_6e323032",
+    "t_6e313938",
+    "t_6e313937",
+    "t_6e323037",
+    "t_6e323036",
+    "t_6e323038",
+    "t_6e323039",
+    "t_6e323035",
+    "t_6e323034",
+    "t_6e323134",
+    "t_6e323133",
+    "t_6e323135",
+    "t_6e323136",
+    "t_6e323132",
+    "t_6e323131",
+    "t_6e323232",
+    "t_6e323231",
+    "t_6e323233",
+    "t_6e323230",
+    "t_6e323236",
+    "t_6e323235",
+    "t_6e323237",
+    "t_6e323234",
+    "t_6e323139",
+    "t_6e323239",
+    "t_6e323238",
+    "t_6e323138",
+    "t_6e323330",
+    "t_6e323333",
+    "t_6e323332",
+    "t_6e323334"
+  ],
+  "operation_order": [
+    "value_ref",
+    "constant",
+    "binary:*",
+    "constant",
+    "binary:&",
+    "set_local",
+    "value_ref",
+    "constant",
+    "binary:*",
+    "constant",
+    "binary:&",
+    "set_local",
+    "value_ref",
+    "constant",
+    "binary:*",
+    "constant",
+    "binary:&",
+    "set_local",
+    "value_ref",
+    "constant",
+    "binary:*",
+    "constant",
+    "binary:&",
+    "set_local",
+    "value_ref",
+    "return",
+    "value_ref",
+    "load",
+    "swizzle:xyz",
+    "value_ref",
+    "binary:-",
+    "value_ref",
+    "binary:*",
+    "let",
+    "value_ref",
+    "swizzle:x",
+    "constant",
+    "constant",
+    "intrinsic:clamp",
+    "cast:f32->u32",
+    "let",
+    "value_ref",
+    "swizzle:y",
+    "constant",
+    "constant",
+    "intrinsic:clamp",
+    "cast:f32->u32",
+    "let",
+    "value_ref",
+    "swizzle:z",
+    "constant",
+    "constant",
+    "intrinsic:clamp",
+    "cast:f32->u32",
+    "let",
+    "value_ref",
+    "call",
+    "constant",
+    "binary:<<",
+    "value_ref",
+    "call",
+    "constant",
+    "binary:<<",
+    "binary:|",
+    "value_ref",
+    "call",
+    "binary:|",
+    "value_ref",
+    "store_write",
+    "value_ref",
+    "cast:u32->i32",
+    "value_ref",
+    "store_write"
+  ],
+  "dispatch_guard_before_first_access": true,
+  "entrypoint_count": 1,
+  "unsupported_features": []
+}

@@ -1,0 +1,30 @@
+field hist: u32[]
+field morton: u32[]
+field prefix: u32[]
+field morton_tmp: u32[]
+field prim_index_tmp: u32[]
+field prim_index: u32[]
+
+kernel radix_sort_pass(one: u32, n: u32, shift: u32):
+    @dispatch
+    for pass in range(one):
+        @serial
+        for clear_bin in range(256):
+            hist[clear_bin] = 0u
+        @serial
+        for item in range(n):
+            key = (morton[item] >> shift) & 0xFFu
+            hist[key] = hist[key] + 1u
+        sum = 0u
+        @serial
+        for prefix_bin in range(256):
+            prefix[prefix_bin] = sum
+            sum = sum + hist[prefix_bin]
+
+        @serial
+        for scatter_item in range(n):
+            key = (morton[scatter_item] >> shift) & 0xFFu
+            rank = prefix[key]
+            prefix[key] = rank + 1u
+            morton_tmp[rank] = morton[scatter_item]
+            prim_index_tmp[rank] = prim_index[scatter_item]

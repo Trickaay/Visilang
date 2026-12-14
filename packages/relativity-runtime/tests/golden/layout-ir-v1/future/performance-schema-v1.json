@@ -1,0 +1,28 @@
+{
+  "schema": "relativity.layout-performance-packet/v1",
+  "gate": "PASS_LAYOUT_PERFORMANCE_MATCHED_WORKLOAD",
+  "predecessor_gate": "PASS_METAL_LAYOUT_RUNTIME_PARITY",
+  "timings": [
+    "plan",
+    "pack",
+    "reorder",
+    "upload",
+    "map",
+    "dispatch",
+    "download",
+    "unpack",
+    "end_to_end"
+  ],
+  "requires": [
+    "raw_samples",
+    "environment",
+    "matched_workload",
+    "parity_prerequisite"
+  ],
+  "winner_rules": {
+    "intervals_overlap": "NO_WINNER",
+    "parity_false": "NO_WINNER"
+  },
+  "status": "NOT_RUN",
+  "claim_satisfied": false
+}

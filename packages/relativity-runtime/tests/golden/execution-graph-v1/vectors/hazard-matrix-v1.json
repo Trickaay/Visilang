@@ -1,0 +1,70 @@
+{
+  "schema": "relativity.execution-graph-hazard-matrix/v1",
+  "rows": [
+    {
+      "earlier": "READ",
+      "later": "READ",
+      "reasons": []
+    },
+    {
+      "earlier": "READ",
+      "later": "WRITE",
+      "reasons": [
+        "WAR"
+      ]
+    },
+    {
+      "earlier": "READ",
+      "later": "READ_WRITE",
+      "reasons": [
+        "WAR"
+      ]
+    },
+    {
+      "earlier": "WRITE",
+      "later": "READ",
+      "reasons": [
+        "RAW"
+      ]
+    },
+    {
+      "earlier": "WRITE",
+      "later": "WRITE",
+      "reasons": [
+        "WAW"
+      ]
+    },
+    {
+      "earlier": "WRITE",
+      "later": "READ_WRITE",
+      "reasons": [
+        "RAW",
+        "WAW"
+      ]
+    },
+    {
+      "earlier": "READ_WRITE",
+      "later": "READ",
+      "reasons": [
+        "RAW"
+      ]
+    },
+    {
+      "earlier": "READ_WRITE",
+      "later": "WRITE",
+      "reasons": [
+        "WAR",
+        "WAW"
+      ]
+    },
+    {
+      "earlier": "READ_WRITE",
+      "later": "READ_WRITE",
+      "reasons": [
+        "RAW",
+        "WAR",
+        "WAW"
+      ]
+    }
+  ]
+}

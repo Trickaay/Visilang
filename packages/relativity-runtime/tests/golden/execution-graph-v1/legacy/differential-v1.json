@@ -1,0 +1,14 @@
+{
+  "schema": "relativity.execution-graph-legacy-differential-evidence/v1",
+  "exhaustive_cases": 89553,
+  "random_cases": 256,
+  "excluded_cases": 14,
+  "mismatch_count": 0,
+  "exhaustive_input_sha256": "63fe7b6e5db1383966f54441758420476ff1c3b3603610b838816d63ee8b65ed",
+  "exhaustive_output_sha256": "80ecc695270d56d20802f603b23c26fcb42b1a845b8b7d1536dac6af2433ae24",
+  "random_input_sha256": "35ae8caa613df32e1ba9e1ae6f278e54520e311c7db1d034d62941b82a8c0359",
+  "random_output_sha256": "b4ea2baeb90c5e00b534cdb7bbe62572b227d88a65147fe80349196b3c98bee0",
+  "excluded_sha256": "8f54e449041f3791d66e61f72d8f87090d9efb40be5ac4af2ba0a89dd4b1ad30",
+  "bounded": true,
+  "live_source_sha256": "652110d2d2aa91297e97c0194bad8002276c1539bff5b3acba7d51b60031fb4d"
+}

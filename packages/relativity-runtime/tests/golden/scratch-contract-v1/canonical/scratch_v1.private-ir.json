@@ -1,0 +1,5911 @@
+{
+  "schema": "relativity.scratch-candidate-ir/v1",
+  "profile": [
+    "poc0",
+    "scratch_workgroup_u32x256_serial_v1"
+  ],
+  "source_id": "scratch/canonical-v1.rfrk",
+  "origin": {
+    "kind": "source",
+    "source_id": "scratch/canonical-v1.rfrk",
+    "line": 1,
+    "column": null
+  },
+  "scopes": [
+    {
+      "id": "q0",
+      "parent": null,
+      "origin": {
+        "kind": "source",
+        "source_id": "scratch/canonical-v1.rfrk",
+        "line": 4,
+        "column": null
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "r0",
+      "name": "hist",
+      "element_type": "u32",
+      "rank": 1,
+      "binding": 0,
+      "origin": {
+        "kind": "source",
+        "source_id": "scratch/canonical-v1.rfrk",
+        "line": 1,
+        "column": null
+      }
+    },
+    {
+      "id": "r1",
+      "name": "morton",
+      "element_type": "u32",
+      "rank": 1,
+      "binding": 1,
+      "origin": {
+        "kind": "source",
+        "source_id": "scratch/canonical-v1.rfrk",
+        "line": 2,
+        "column": null
+      }
+    }
+  ],
+  "scratch": [
+    {
+      "id": "t0",
+      "name": "bins",
+      "element_type": "u32",
+      "rank": 1,
+      "extent": 256,
+      "byte_length": 1024,
+      "element_alignment": 4,
+      "scope_id": "q0",
+      "address_space": "workgroup",
+      "lifetime": "workgroup_execution",
+      "access": "readwrite",
+      "initialization": "undefined_then_explicit",
+      "binding": null,
+      "allocation_id": null,
+      "origin": {
+        "kind": "synthetic",
+        "source_id": "scratch/canonical-v1.rfrk",
+        "line": 5,
+        "column": null
+      },
+      "source_origin": {
+        "kind": "source",
+        "source_id": "scratch/canonical-v1.rfrk",
+        "line": 5,
+        "column": null
+      }
+    }
+  ],
+  "entries": [
+    {
+      "id": "e0",
+      "name": "radix_histogram_scratch_v1",
+      "stage": "compute",
+      "scope_id": "q0",
+      "parameters": [
+        {
+          "id": "s0",
+          "name": "one",
+          "type": "u32",
+          "scope_id": "q0",
+          "origin": {
+            "kind": "source",
+            "source_id": "scratch/canonical-v1.rfrk",
+            "line": 4,
+            "column": null
+          }
+        },
+        {
+          "id": "s1",
+          "name": "n",
+          "type": "u32",
+          "scope_id": "q0",
+          "origin": {
+            "kind": "source",
+            "source_id": "scratch/canonical-v1.rfrk",
+            "line": 4,
+            "column": null
+          }
+        },
+        {
+          "id": "s2",
+          "name": "shift",
+          "type": "u32",
+          "scope_id": "q0",
+          "origin": {
+            "kind": "source",
+            "source_id": "scratch/canonical-v1.rfrk",
+            "line": 4,
+            "column": null
+          }
+        }
+      ],
+      "body": [
+        {
+          "kind": "serial_histogram",
+          "id": "n0",
+          "scope_id": "q0",
+          "hist_resource": "r0",
+          "morton_resource": "r1",
+          "scratch_id": "t0",
+          "one_symbol": "s0",
+          "n_symbol": "s1",
+          "shift_symbol": "s2",
+          "operations": [
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n1",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 0,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n2",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 1,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n3",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 2,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n4",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 3,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n5",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 4,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n6",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 5,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n7",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 6,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n8",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 7,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n9",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 8,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n10",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 9,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n11",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 10,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n12",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 11,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n13",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 12,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n14",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 13,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n15",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 14,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n16",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 15,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n17",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 16,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n18",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 17,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n19",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 18,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n20",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 19,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n21",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 20,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n22",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 21,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n23",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n24",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 23,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n25",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 24,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n26",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 25,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n27",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 26,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n28",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 27,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n29",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 28,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n30",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 29,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n31",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 30,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n32",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 31,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n33",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 32,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n34",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 33,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n35",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 34,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n36",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 35,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n37",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 36,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n38",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 37,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n39",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 38,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n40",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 39,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n41",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 40,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n42",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 41,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n43",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 42,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n44",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 43,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n45",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 44,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n46",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 45,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n47",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 46,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n48",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 47,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n49",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 48,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n50",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 49,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n51",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 50,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n52",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 51,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n53",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 52,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n54",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 53,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n55",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 54,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n56",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 55,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n57",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 56,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n58",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 57,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n59",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 58,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n60",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 59,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n61",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 60,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n62",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 61,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n63",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 62,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n64",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 63,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n65",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 64,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n66",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 65,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n67",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 66,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n68",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 67,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n69",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 68,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n70",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 69,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n71",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 70,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n72",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 71,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n73",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 72,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n74",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 73,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n75",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 74,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n76",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 75,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n77",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 76,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n78",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 77,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n79",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 78,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n80",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 79,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n81",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 80,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n82",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 81,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n83",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 82,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n84",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 83,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n85",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 84,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n86",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 85,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n87",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 86,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n88",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 87,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n89",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 88,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n90",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 89,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n91",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 90,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n92",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 91,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n93",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 92,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n94",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 93,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n95",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 94,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n96",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 95,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n97",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 96,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n98",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 97,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n99",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 98,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n100",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 99,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n101",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 100,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n102",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 101,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n103",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 102,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n104",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 103,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n105",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 104,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n106",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 105,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n107",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 106,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n108",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 107,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n109",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 108,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n110",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 109,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n111",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 110,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n112",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 111,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n113",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 112,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n114",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 113,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n115",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 114,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n116",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 115,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n117",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 116,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n118",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 117,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n119",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 118,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n120",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 119,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n121",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 120,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n122",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 121,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n123",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 122,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n124",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 123,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n125",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 124,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n126",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 125,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n127",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 126,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n128",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 127,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n129",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 128,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n130",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 129,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n131",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 130,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n132",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 131,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n133",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 132,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n134",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 133,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n135",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 134,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n136",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 135,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n137",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 136,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n138",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 137,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n139",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 138,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n140",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 139,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n141",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 140,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n142",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 141,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n143",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 142,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n144",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 143,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n145",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 144,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n146",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 145,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n147",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 146,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n148",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 147,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n149",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 148,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n150",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 149,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n151",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 150,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n152",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 151,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n153",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 152,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n154",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 153,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n155",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 154,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n156",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 155,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n157",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 156,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n158",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 157,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n159",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 158,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n160",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 159,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n161",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 160,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n162",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 161,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n163",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 162,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n164",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 163,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n165",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 164,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n166",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 165,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n167",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 166,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n168",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 167,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n169",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 168,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n170",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 169,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n171",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 170,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n172",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 171,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n173",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 172,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n174",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 173,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n175",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 174,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n176",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 175,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n177",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 176,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n178",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 177,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n179",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 178,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n180",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 179,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n181",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 180,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n182",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 181,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n183",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 182,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n184",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 183,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n185",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 184,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n186",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 185,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n187",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 186,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n188",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 187,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n189",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 188,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n190",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 189,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n191",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 190,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n192",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 191,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n193",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 192,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n194",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 193,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n195",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 194,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n196",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 195,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n197",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 196,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n198",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 197,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n199",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 198,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n200",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 199,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n201",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 200,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n202",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 201,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n203",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 202,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n204",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 203,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n205",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 204,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n206",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 205,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n207",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 206,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n208",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 207,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n209",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 208,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n210",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 209,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n211",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 210,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n212",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 211,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n213",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 212,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n214",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 213,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n215",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 214,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n216",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 215,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n217",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 216,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n218",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 217,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n219",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 218,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n220",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 219,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n221",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 220,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n222",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 221,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n223",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 222,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n224",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 223,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n225",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 224,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n226",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 225,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n227",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 226,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n228",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 227,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n229",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 228,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n230",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 229,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n231",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 230,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n232",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 231,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n233",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 232,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n234",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 233,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n235",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 234,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n236",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 235,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n237",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 236,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n238",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 237,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n239",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 238,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n240",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 239,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n241",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 240,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n242",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 241,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n243",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 242,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n244",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 243,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n245",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 244,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n246",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 245,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n247",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 246,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n248",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 247,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n249",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 248,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n250",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 249,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n251",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 250,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n252",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 251,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n253",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 252,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n254",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 253,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n255",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 254,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "scratch_initialize_element",
+              "id": "n256",
+              "scope_id": "q0",
+              "scratch_id": "t0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "index": 255,
+              "value": 0,
+              "conditional": false,
+              "definite": true,
+              "reads_scratch": false,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "source_order_histogram_loop",
+              "id": "n257",
+              "scope_id": "q0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "morton_resource": "r1",
+              "scratch_id": "t0",
+              "n_symbol": "s1",
+              "shift_symbol": "s2",
+              "index_proof": "masked_u8_unsigned",
+              "index_signed": false,
+              "index_lower": 0,
+              "index_upper": 255,
+              "requires_complete_initialization": true,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            },
+            {
+              "kind": "copy_all_scratch_bins",
+              "id": "n258",
+              "scope_id": "q0",
+              "invocation": [
+                0,
+                0,
+                0
+              ],
+              "scratch_id": "t0",
+              "hist_resource": "r0",
+              "extent": 256,
+              "requires_complete_initialization": true,
+              "origin": {
+                "kind": "synthetic",
+                "source_id": "scratch/canonical-v1.rfrk",
+                "line": 6,
+                "column": null
+              }
+            }
+          ],
+          "initialization_independent_of_n": true,
+          "external_effects": [
+            {
+              "resource_id": "r0",
+              "mode": "write"
+            },
+            {
+              "resource_id": "r1",
+              "mode": "read"
+            }
+          ],
+          "external_order": [
+            "r0",
+            "r1"
+          ],
+          "scratch_effects": [
+            {
+              "scratch_id": "t0",
+              "mode": "write"
+            },
+            {
+              "scratch_id": "t0",
+              "mode": "read"
+            }
+          ],
+          "scratch_order": [
+            "t0",
+            "t0"
+          ],
+          "origin": {
+            "kind": "source",
+            "source_id": "scratch/canonical-v1.rfrk",
+            "line": 6,
+            "column": null
+          }
+        }
+      ],
+      "external_effects": [
+        {
+          "resource_id": "r0",
+          "mode": "write"
+        },
+        {
+          "resource_id": "r1",
+          "mode": "read"
+        }
+      ],
+      "binding_order": [
+        "r0",
+        "r1"
+      ],
+      "scratch_effects": [
+        {
+          "scratch_id": "t0",
+          "mode": "write"
+        },
+        {
+          "scratch_id": "t0",
+          "mode": "read"
+        }
+      ],
+      "scratch_order": [
+        "t0",
+        "t0"
+      ],
+      "protocol": {
+        "local_size": [
+          64,
+          1,
+          1
+        ],
+        "workgroups": [
+          1,
+          1,
+          1
+        ],
+        "active_invocation": [
+          0,
+          0,
+          0
+        ],
+        "uses_barrier": false,
+        "uses_atomic": false,
+        "uses_subgroup": false
+      },
+      "origin": {
+        "kind": "source",
+        "source_id": "scratch/canonical-v1.rfrk",
+        "line": 4,
+        "column": null
+      }
+    }
+  ]
+}

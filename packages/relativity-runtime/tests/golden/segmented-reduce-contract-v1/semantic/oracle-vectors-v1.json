@@ -1,0 +1,124 @@
+{
+  "schema": "relativity.segmented-reduce-oracle-vectors/v1",
+  "encoding": "ieee754-binary64-little-endian",
+  "reduction": "sequential-source-order-from-positive-zero",
+  "vectors": [
+    {
+      "name": "ordinary",
+      "value_count": 4,
+      "segment_count": 5,
+      "contribution_bits_le": [
+        "3ff4000000000000",
+        "4004000000000000",
+        "bfe8000000000000",
+        "4020000000000000"
+      ],
+      "segment_offsets": [
+        0,
+        2,
+        2,
+        3,
+        4,
+        4
+      ],
+      "result_bits_le": [
+        "400e000000000000",
+        "0000000000000000",
+        "bfe8000000000000",
+        "4020000000000000",
+        "0000000000000000"
+      ],
+      "binary_offset": 0,
+      "binary_length": 40
+    },
+    {
+      "name": "empty",
+      "value_count": 0,
+      "segment_count": 2,
+      "contribution_bits_le": [],
+      "segment_offsets": [
+        0,
+        0,
+        0
+      ],
+      "result_bits_le": [
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "binary_offset": 40,
+      "binary_length": 16
+    },
+    {
+      "name": "signed-zero",
+      "value_count": 4,
+      "segment_count": 4,
+      "contribution_bits_le": [
+        "8000000000000000",
+        "8000000000000000",
+        "0000000000000000",
+        "8000000000000000"
+      ],
+      "segment_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "result_bits_le": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "binary_offset": 56,
+      "binary_length": 32
+    },
+    {
+      "name": "nonassociation",
+      "value_count": 6,
+      "segment_count": 2,
+      "contribution_bits_le": [
+        "4341c37937e08000",
+        "3ff0000000000000",
+        "c341c37937e08000",
+        "4341c37937e08000",
+        "c341c37937e08000",
+        "3ff0000000000000"
+      ],
+      "segment_offsets": [
+        0,
+        3,
+        6
+      ],
+      "result_bits_le": [
+        "0000000000000000",
+        "3ff0000000000000"
+      ],
+      "binary_offset": 88,
+      "binary_length": 16
+    },
+    {
+      "name": "subnormal",
+      "value_count": 3,
+      "segment_count": 2,
+      "contribution_bits_le": [
+        "0000000000000001",
+        "0000000000000001",
+        "8000000000000001"
+      ],
+      "segment_offsets": [
+        0,
+        2,
+        3
+      ],
+      "result_bits_le": [
+        "0000000000000002",
+        "8000000000000001"
+      ],
+      "binary_offset": 104,
+      "binary_length": 16
+    }
+  ],
+  "binary_sha256": "e8a3c414609829b069434552fdae4960ef5adc4247b5262b05f32e473294e238"
+}

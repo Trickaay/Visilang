@@ -1,0 +1,4001 @@
+{
+  "schema": "relativity.segmented-reduce-fmm-extraction/v1",
+  "purpose": "deterministic bounded P2M/M2M extraction evidence only",
+  "bounds": {
+    "fixtures": 2,
+    "orders": [
+      1,
+      2,
+      3
+    ],
+    "max_particles": 5,
+    "max_depth": 3
+  },
+  "fixtures": [
+    {
+      "name": "depth-zero",
+      "input": {
+        "positions": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "masses": [
+          2.0,
+          3.0
+        ],
+        "bucket_capacity": 8,
+        "max_depth": 0
+      },
+      "orders": [
+        {
+          "order": 1,
+          "coefficient_abi": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "particle_count": 2,
+          "cell_count": 1,
+          "p2m_contribution_count": 8,
+          "m2m_contribution_count": 0,
+          "p2m_segment_count": 1,
+          "m2m_segment_count": 0,
+          "p2m_stage_output_le_hex": "0000000000001440000000000000000000000000000000000000000000000000",
+          "m2m_stage_output_le_hex": "0000000000001440000000000000000000000000000000000000000000000000",
+          "p2m": {
+            "stage": "P2M",
+            "level": 0,
+            "output_keys": [
+              [
+                0,
+                0
+              ]
+            ],
+            "source_order": [
+              0,
+              1
+            ],
+            "source_count": 2,
+            "segment_count": 1,
+            "scalar_contribution_count": 8,
+            "segment_offsets": [
+              0,
+              2
+            ],
+            "output_shape": [
+              1,
+              4
+            ],
+            "output_le_hex": "0000000000001440000000000000000000000000000000000000000000000000",
+            "output_sha256": "aab871abde6fd1dbef18ea7c5bd6eab6f6c7affef1d39906dfb1d1958a8116a8",
+            "lanes": [
+              {
+                "coefficient_index": 0,
+                "coefficient": [
+                  0,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000400000000000000840",
+                "segment_sums_le_hex": "0000000000001440"
+              },
+              {
+                "coefficient_index": 1,
+                "coefficient": [
+                  0,
+                  0,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 2,
+                "coefficient": [
+                  0,
+                  1,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 3,
+                "coefficient": [
+                  1,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              }
+            ]
+          },
+          "m2m_levels": [],
+          "claims": {
+            "production_fmm_migration": false,
+            "full_solve": false,
+            "backend_execution": false,
+            "performance_claim": null
+          }
+        },
+        {
+          "order": 2,
+          "coefficient_abi": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "particle_count": 2,
+          "cell_count": 1,
+          "p2m_contribution_count": 20,
+          "m2m_contribution_count": 0,
+          "p2m_segment_count": 1,
+          "m2m_segment_count": 0,
+          "p2m_stage_output_le_hex": "0000000000001440000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "m2m_stage_output_le_hex": "0000000000001440000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "p2m": {
+            "stage": "P2M",
+            "level": 0,
+            "output_keys": [
+              [
+                0,
+                0
+              ]
+            ],
+            "source_order": [
+              0,
+              1
+            ],
+            "source_count": 2,
+            "segment_count": 1,
+            "scalar_contribution_count": 20,
+            "segment_offsets": [
+              0,
+              2
+            ],
+            "output_shape": [
+              1,
+              10
+            ],
+            "output_le_hex": "0000000000001440000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_sha256": "c40272ab89cf8a17e20af8ceec052acaad21a6e1e971b68da9b8c785418563e3",
+            "lanes": [
+              {
+                "coefficient_index": 0,
+                "coefficient": [
+                  0,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000400000000000000840",
+                "segment_sums_le_hex": "0000000000001440"
+              },
+              {
+                "coefficient_index": 1,
+                "coefficient": [
+                  0,
+                  0,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 2,
+                "coefficient": [
+                  0,
+                  1,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 3,
+                "coefficient": [
+                  1,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 4,
+                "coefficient": [
+                  0,
+                  0,
+                  2
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 5,
+                "coefficient": [
+                  0,
+                  1,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 6,
+                "coefficient": [
+                  0,
+                  2,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 7,
+                "coefficient": [
+                  1,
+                  0,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 8,
+                "coefficient": [
+                  1,
+                  1,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 9,
+                "coefficient": [
+                  2,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              }
+            ]
+          },
+          "m2m_levels": [],
+          "claims": {
+            "production_fmm_migration": false,
+            "full_solve": false,
+            "backend_execution": false,
+            "performance_claim": null
+          }
+        },
+        {
+          "order": 3,
+          "coefficient_abi": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "particle_count": 2,
+          "cell_count": 1,
+          "p2m_contribution_count": 40,
+          "m2m_contribution_count": 0,
+          "p2m_segment_count": 1,
+          "m2m_segment_count": 0,
+          "p2m_stage_output_le_hex": "00000000000014400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "m2m_stage_output_le_hex": "00000000000014400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "p2m": {
+            "stage": "P2M",
+            "level": 0,
+            "output_keys": [
+              [
+                0,
+                0
+              ]
+            ],
+            "source_order": [
+              0,
+              1
+            ],
+            "source_count": 2,
+            "segment_count": 1,
+            "scalar_contribution_count": 40,
+            "segment_offsets": [
+              0,
+              2
+            ],
+            "output_shape": [
+              1,
+              20
+            ],
+            "output_le_hex": "00000000000014400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "output_sha256": "0cb343326d3a37d42ef62263fa9c161effef8987b85f5f2af67e4e1ea6d1bcf3",
+            "lanes": [
+              {
+                "coefficient_index": 0,
+                "coefficient": [
+                  0,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000400000000000000840",
+                "segment_sums_le_hex": "0000000000001440"
+              },
+              {
+                "coefficient_index": 1,
+                "coefficient": [
+                  0,
+                  0,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 2,
+                "coefficient": [
+                  0,
+                  1,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 3,
+                "coefficient": [
+                  1,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 4,
+                "coefficient": [
+                  0,
+                  0,
+                  2
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 5,
+                "coefficient": [
+                  0,
+                  1,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 6,
+                "coefficient": [
+                  0,
+                  2,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 7,
+                "coefficient": [
+                  1,
+                  0,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 8,
+                "coefficient": [
+                  1,
+                  1,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 9,
+                "coefficient": [
+                  2,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 10,
+                "coefficient": [
+                  0,
+                  0,
+                  3
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 11,
+                "coefficient": [
+                  0,
+                  1,
+                  2
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 12,
+                "coefficient": [
+                  0,
+                  2,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 13,
+                "coefficient": [
+                  0,
+                  3,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 14,
+                "coefficient": [
+                  1,
+                  0,
+                  2
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 15,
+                "coefficient": [
+                  1,
+                  1,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 16,
+                "coefficient": [
+                  1,
+                  2,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 17,
+                "coefficient": [
+                  2,
+                  0,
+                  1
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 18,
+                "coefficient": [
+                  2,
+                  1,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              },
+              {
+                "coefficient_index": 19,
+                "coefficient": [
+                  3,
+                  0,
+                  0
+                ],
+                "contribution_count": 2,
+                "segment_offsets": [
+                  0,
+                  2
+                ],
+                "contributions_le_hex": "00000000000000000000000000000000",
+                "segment_sums_le_hex": "0000000000000000"
+              }
+            ]
+          },
+          "m2m_levels": [],
+          "claims": {
+            "production_fmm_migration": false,
+            "full_solve": false,
+            "backend_execution": false,
+            "performance_claim": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "branching",
+      "input": {
+        "positions": [
+          [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            -0.35,
+            -0.3,
+            -0.25
+          ],
+          [
+            0.3,
+            0.35,
+            0.25
+          ],
+          [
+            0.31,
+            0.32,
+            0.28
+          ]
+        ],
+        "masses": [
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0
+        ],
+        "bucket_capacity": 1,
+        "max_depth": 3
+      },
+      "orders": [
+        {
+          "order": 1,
+          "coefficient_abi": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "particle_count": 5,
+          "cell_count": 11,
+          "p2m_contribution_count": 20,
+          "m2m_contribution_count": 40,
+          "p2m_segment_count": 4,
+          "m2m_segment_count": 7,
+          "p2m_stage_output_le_hex": "000000000000f03f000000000000c03f000000000000c03f000000000000c03f0000000000000840000000000000d83fceccccccccccccbf383333333333b3bf0000000000002240323333333333ef3f010000000000d83f000000000000e43f0000000000000040000000000000d0bf000000000000d0bf000000000000d0bf",
+          "m2m_stage_output_le_hex": "0000000000002e4034333333333305c0cdcccccccccc08c09a999999999905c00000000000001040000000000000d0bfa09999999999b9bf909999999999a93f0000000000002640989999999999f13f000000000000e03f000000000000e83f000000000000f03f000000000000d03f000000000000d03f000000000000d03f00000000000008400000000000000000323333333333c33f323333333333d33f0000000000002240383333333333c3bf000000000000e8bf000000000000e0bf0000000000000040000000000000e0bf000000000000e0bf000000000000e0bf",
+          "p2m": {
+            "stage": "P2M",
+            "level": 3,
+            "output_keys": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                60
+              ],
+              [
+                3,
+                455
+              ],
+              [
+                3,
+                511
+              ]
+            ],
+            "source_order": [
+              0,
+              2,
+              3,
+              4,
+              1
+            ],
+            "source_count": 5,
+            "segment_count": 4,
+            "scalar_contribution_count": 20,
+            "segment_offsets": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "output_shape": [
+              4,
+              4
+            ],
+            "output_le_hex": "000000000000f03f000000000000c03f000000000000c03f000000000000c03f0000000000000840000000000000d83fceccccccccccccbf383333333333b3bf0000000000002240323333333333ef3f010000000000d83f000000000000e43f0000000000000040000000000000d0bf000000000000d0bf000000000000d0bf",
+            "output_sha256": "42e72d8d31c7399d8cd87abad8b43a3404e2fd1a229f932273f4afc6c92126e5",
+            "lanes": [
+              {
+                "coefficient_index": 0,
+                "coefficient": [
+                  0,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000f03f0000000000000840000000000000104000000000000014400000000000000040",
+                "segment_sums_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040"
+              },
+              {
+                "coefficient_index": 1,
+                "coefficient": [
+                  0,
+                  0,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03f000000000000d83f000000000000e03f646666666666de3f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03f000000000000d83f323333333333ef3f000000000000d0bf"
+              },
+              {
+                "coefficient_index": 2,
+                "coefficient": [
+                  0,
+                  1,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03fceccccccccccccbfa09999999999b93f999999999999d13f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03fceccccccccccccbf010000000000d83f000000000000d0bf"
+              },
+              {
+                "coefficient_index": 3,
+                "coefficient": [
+                  1,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03f383333333333b3bf343333333333d33fcdccccccccccd43f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03f383333333333b3bf000000000000e43f000000000000d0bf"
+              }
+            ]
+          },
+          "m2m_levels": [
+            {
+              "stage": "M2M",
+              "level": 2,
+              "output_keys": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  56
+                ],
+                [
+                  2,
+                  63
+                ]
+              ],
+              "source_order": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  60
+                ],
+                [
+                  3,
+                  455
+                ],
+                [
+                  3,
+                  511
+                ]
+              ],
+              "source_count": 4,
+              "segment_count": 4,
+              "scalar_contribution_count": 16,
+              "segment_offsets": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "output_shape": [
+                4,
+                4
+              ],
+              "output_le_hex": "000000000000f03f000000000000d03f000000000000d03f000000000000d03f00000000000008400000000000000000323333333333c33f323333333333d33f0000000000002240383333333333c3bf000000000000e8bf000000000000e0bf0000000000000040000000000000e0bf000000000000e0bf000000000000e0bf",
+              "output_sha256": "1b4bf084666b6395bb3845c4fe882082815323990fc4c9a189d37ebc5c110dff",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040",
+                  "segment_sums_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f0000000000000000383333333333c3bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f0000000000000000383333333333c3bf000000000000e0bf"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f323333333333c33f000000000000e8bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f323333333333c33f000000000000e8bf000000000000e0bf"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f323333333333d33f000000000000e0bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f323333333333d33f000000000000e0bf000000000000e0bf"
+                }
+              ]
+            },
+            {
+              "stage": "M2M",
+              "level": 1,
+              "output_keys": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "source_order": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  56
+                ],
+                [
+                  2,
+                  63
+                ]
+              ],
+              "source_count": 4,
+              "segment_count": 2,
+              "scalar_contribution_count": 16,
+              "segment_offsets": [
+                0,
+                2,
+                4
+              ],
+              "output_shape": [
+                2,
+                4
+              ],
+              "output_le_hex": "0000000000001040000000000000d0bfa09999999999b9bf909999999999a93f0000000000002640989999999999f13f000000000000e03f000000000000e83f",
+              "output_sha256": "5ea6477ede0242a92e6230c8b26c7947243f22633b3479ba5c5c3d075eae6bed",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040",
+                  "segment_sums_le_hex": "00000000000010400000000000002640"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03f000000000000e8bfcccccccccccc0040000000000000f0bf",
+                  "segment_sums_le_hex": "000000000000d0bf989999999999f13f"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03f343333333333e3bf000000000000f83f000000000000f0bf",
+                  "segment_sums_le_hex": "a09999999999b9bf000000000000e03f"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03fceccccccccccdcbf000000000000fc3f000000000000f0bf",
+                  "segment_sums_le_hex": "909999999999a93f000000000000e83f"
+                }
+              ]
+            },
+            {
+              "stage": "M2M",
+              "level": 0,
+              "output_keys": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "source_order": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "source_count": 2,
+              "segment_count": 1,
+              "scalar_contribution_count": 8,
+              "segment_offsets": [
+                0,
+                2
+              ],
+              "output_shape": [
+                1,
+                4
+              ],
+              "output_le_hex": "0000000000002e4034333333333305c0cdcccccccccc08c09a999999999905c0",
+              "output_sha256": "c9a79a5f42fc9f1b7d5c66b71a2918b854bcc2ace074b9e1d2c35a26983cde5d",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "00000000000010400000000000002640",
+                  "segment_sums_le_hex": "0000000000002e40"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "000000000000fc3f9a999999999911c0",
+                  "segment_sums_le_hex": "34333333333305c0"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "666666666666fe3f00000000000014c0",
+                  "segment_sums_le_hex": "cdcccccccccc08c0"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "666666666666004000000000000013c0",
+                  "segment_sums_le_hex": "9a999999999905c0"
+                }
+              ]
+            }
+          ],
+          "claims": {
+            "production_fmm_migration": false,
+            "full_solve": false,
+            "backend_execution": false,
+            "performance_claim": null
+          }
+        },
+        {
+          "order": 2,
+          "coefficient_abi": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "particle_count": 5,
+          "cell_count": 11,
+          "p2m_contribution_count": 50,
+          "m2m_contribution_count": 100,
+          "p2m_segment_count": 4,
+          "m2m_segment_count": 7,
+          "p2m_stage_output_le_hex": "000000000000f03f000000000000c03f000000000000c03f000000000000c03f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f0000000000000840000000000000d83fceccccccccccccbf383333333333b3bf000000000000a83fcecccccccccc9cbf49e17a14ae47913f38333333333383bf11d7a3703d0a773fc81e85eb51b85e3f0000000000002240323333333333ef3f010000000000d83f000000000000e43f58643bdf4f8dbb3f2db29defa7c6a33f40355eba490c923f1a2fdd240681b13f97438b6ce7fb993fbe7493180456a63f0000000000000040000000000000d0bf000000000000d0bf000000000000d0bf000000000000a03f000000000000a03f000000000000a03f000000000000a03f000000000000a03f000000000000a03f",
+          "m2m_stage_output_le_hex": "0000000000002e4034333333333305c0cdcccccccccc08c09a999999999905c08a4160e5d0a20e40643bdf4f8d1710404a0c022b8716114046b6f3fdd4f80f40068195438bec1040a245b6f3fdd410400000000000001040000000000000d0bfa09999999999b9bf909999999999a93f000000000000dc3f9a9999999999d93fae47e17a14aed73f343333333333d73fc3f5285c8fc2d53f52b81e85eb51d43f0000000000002640989999999999f13f000000000000e03f000000000000e83f5839b4c876beef3f884160e5d022eb3faaf1d24d6210e83f490c022b8716ed3f1d5a643bdf4fe93f4c37894160e5ea3f000000000000f03f000000000000d03f000000000000d03f000000000000d03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f00000000000008400000000000000000323333333333c33f323333333333d33f00000000000000000000000000000000b41e85eb51b87e3f0000000000000000b41e85eb51b88e3fb41e85eb51b89e3f0000000000002240383333333333c3bf000000000000e8bf000000000000e0bf40df4f8d976e723f202fdd240681853f4f8d976e1283b03f40df4f8d976e823fcca145b6f3fda43f7ce9263108ac9c3f0000000000000040000000000000e0bf000000000000e0bf000000000000e0bf000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000c03f",
+          "p2m": {
+            "stage": "P2M",
+            "level": 3,
+            "output_keys": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                60
+              ],
+              [
+                3,
+                455
+              ],
+              [
+                3,
+                511
+              ]
+            ],
+            "source_order": [
+              0,
+              2,
+              3,
+              4,
+              1
+            ],
+            "source_count": 5,
+            "segment_count": 4,
+            "scalar_contribution_count": 50,
+            "segment_offsets": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "output_shape": [
+              4,
+              10
+            ],
+            "output_le_hex": "000000000000f03f000000000000c03f000000000000c03f000000000000c03f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f0000000000000840000000000000d83fceccccccccccccbf383333333333b3bf000000000000a83fcecccccccccc9cbf49e17a14ae47913f38333333333383bf11d7a3703d0a773fc81e85eb51b85e3f0000000000002240323333333333ef3f010000000000d83f000000000000e43f58643bdf4f8dbb3f2db29defa7c6a33f40355eba490c923f1a2fdd240681b13f97438b6ce7fb993fbe7493180456a63f0000000000000040000000000000d0bf000000000000d0bf000000000000d0bf000000000000a03f000000000000a03f000000000000a03f000000000000a03f000000000000a03f000000000000a03f",
+            "output_sha256": "47b0695d7f9587b972d0eca2dd8e80c046aed2edac0f7412fbbe8ce6860965df",
+            "lanes": [
+              {
+                "coefficient_index": 0,
+                "coefficient": [
+                  0,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000f03f0000000000000840000000000000104000000000000014400000000000000040",
+                "segment_sums_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040"
+              },
+              {
+                "coefficient_index": 1,
+                "coefficient": [
+                  0,
+                  0,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03f000000000000d83f000000000000e03f646666666666de3f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03f000000000000d83f323333333333ef3f000000000000d0bf"
+              },
+              {
+                "coefficient_index": 2,
+                "coefficient": [
+                  0,
+                  1,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03fceccccccccccccbfa09999999999b93f999999999999d13f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03fceccccccccccccbf010000000000d83f000000000000d0bf"
+              },
+              {
+                "coefficient_index": 3,
+                "coefficient": [
+                  1,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03f383333333333b3bf343333333333d33fcdccccccccccd43f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03f383333333333b3bf000000000000e43f000000000000d0bf"
+              },
+              {
+                "coefficient_index": 4,
+                "coefficient": [
+                  0,
+                  0,
+                  2
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903f000000000000a83f000000000000b03fb0c876be9f1aa73f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903f000000000000a83f58643bdf4f8dbb3f000000000000a03f"
+              },
+              {
+                "coefficient_index": 5,
+                "coefficient": [
+                  0,
+                  1,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903fcecccccccccc9cbfa09999999999893f8a976e1283c09a3f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903fcecccccccccc9cbf2db29defa7c6a33f000000000000a03f"
+              },
+              {
+                "coefficient_index": 6,
+                "coefficient": [
+                  0,
+                  2,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903f49e17a14ae47913f8514ae47e17a643f5fe5d022dbf98e3f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903f49e17a14ae47913f40355eba490c923f000000000000a03f"
+              },
+              {
+                "coefficient_index": 7,
+                "coefficient": [
+                  1,
+                  0,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903f38333333333383bf343333333333a33f02560e2db29d9f3f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903f38333333333383bf1a2fdd240681b13f000000000000a03f"
+              },
+              {
+                "coefficient_index": 8,
+                "coefficient": [
+                  1,
+                  1,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903f11d7a3703d0a773fc11e85eb51b87e3fe7fba9f1d24d923f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903f11d7a3703d0a773f97438b6ce7fb993f000000000000a03f"
+              },
+              {
+                "coefficient_index": 9,
+                "coefficient": [
+                  2,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903fc81e85eb51b85e3f0cd7a3703d0a973f6f1283c0caa1953f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903fc81e85eb51b85e3fbe7493180456a63f000000000000a03f"
+              }
+            ]
+          },
+          "m2m_levels": [
+            {
+              "stage": "M2M",
+              "level": 2,
+              "output_keys": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  56
+                ],
+                [
+                  2,
+                  63
+                ]
+              ],
+              "source_order": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  60
+                ],
+                [
+                  3,
+                  455
+                ],
+                [
+                  3,
+                  511
+                ]
+              ],
+              "source_count": 4,
+              "segment_count": 4,
+              "scalar_contribution_count": 40,
+              "segment_offsets": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "output_shape": [
+                4,
+                10
+              ],
+              "output_le_hex": "000000000000f03f000000000000d03f000000000000d03f000000000000d03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f00000000000008400000000000000000323333333333c33f323333333333d33f00000000000000000000000000000000b41e85eb51b87e3f0000000000000000b41e85eb51b88e3fb41e85eb51b89e3f0000000000002240383333333333c3bf000000000000e8bf000000000000e0bf40df4f8d976e723f202fdd240681853f4f8d976e1283b03f40df4f8d976e823fcca145b6f3fda43f7ce9263108ac9c3f0000000000000040000000000000e0bf000000000000e0bf000000000000e0bf000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000c03f",
+              "output_sha256": "4d0d361024d24c9f10b9701f1b09d0ba2e3e9cddb3c735344bd625f65a0e7771",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040",
+                  "segment_sums_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f0000000000000000383333333333c3bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f0000000000000000383333333333c3bf000000000000e0bf"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f323333333333c33f000000000000e8bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f323333333333c33f000000000000e8bf000000000000e0bf"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f323333333333d33f000000000000e0bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f323333333333d33f000000000000e0bf000000000000e0bf"
+                },
+                {
+                  "coefficient_index": 4,
+                  "coefficient": [
+                    0,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03f000000000000000040df4f8d976e723f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03f000000000000000040df4f8d976e723f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 5,
+                  "coefficient": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03f0000000000000000202fdd240681853f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03f0000000000000000202fdd240681853f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 6,
+                  "coefficient": [
+                    0,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03fb41e85eb51b87e3f4f8d976e1283b03f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03fb41e85eb51b87e3f4f8d976e1283b03f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 7,
+                  "coefficient": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03f000000000000000040df4f8d976e823f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03f000000000000000040df4f8d976e823f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 8,
+                  "coefficient": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03fb41e85eb51b88e3fcca145b6f3fda43f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03fb41e85eb51b88e3fcca145b6f3fda43f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 9,
+                  "coefficient": [
+                    2,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03fb41e85eb51b89e3f7ce9263108ac9c3f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03fb41e85eb51b89e3f7ce9263108ac9c3f000000000000c03f"
+                }
+              ]
+            },
+            {
+              "stage": "M2M",
+              "level": 1,
+              "output_keys": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "source_order": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  56
+                ],
+                [
+                  2,
+                  63
+                ]
+              ],
+              "source_count": 4,
+              "segment_count": 2,
+              "scalar_contribution_count": 40,
+              "segment_offsets": [
+                0,
+                2,
+                4
+              ],
+              "output_shape": [
+                2,
+                10
+              ],
+              "output_le_hex": "0000000000001040000000000000d0bfa09999999999b9bf909999999999a93f000000000000dc3f9a9999999999d93fae47e17a14aed73f343333333333d73fc3f5285c8fc2d53f52b81e85eb51d43f0000000000002640989999999999f13f000000000000e03f000000000000e83f5839b4c876beef3f884160e5d022eb3faaf1d24d6210e83f490c022b8716ed3f1d5a643bdf4fe93f4c37894160e5ea3f",
+              "output_sha256": "d360acc4852ed10767d4b407b3cadf83c5943f8194907f4dd8411bcdb3460ba5",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040",
+                  "segment_sums_le_hex": "00000000000010400000000000002640"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03f000000000000e8bfcccccccccccc0040000000000000f0bf",
+                  "segment_sums_le_hex": "000000000000d0bf989999999999f13f"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03f343333333333e3bf000000000000f83f000000000000f0bf",
+                  "segment_sums_le_hex": "a09999999999b9bf000000000000e03f"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03fceccccccccccdcbf000000000000fc3f000000000000f0bf",
+                  "segment_sums_le_hex": "909999999999a93f000000000000e83f"
+                },
+                {
+                  "coefficient_index": 4,
+                  "coefficient": [
+                    0,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f000000000000c83faf726891ed7cdf3f000000000000e03f",
+                  "segment_sums_le_hex": "000000000000dc3f5839b4c876beef3f"
+                },
+                {
+                  "coefficient_index": 5,
+                  "coefficient": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f343333333333c33f1183c0caa145d63f000000000000e03f",
+                  "segment_sums_le_hex": "9a9999999999d93f884160e5d022eb3f"
+                },
+                {
+                  "coefficient_index": 6,
+                  "coefficient": [
+                    0,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03fb91e85eb51b8be3f54e3a59bc420d03f000000000000e03f",
+                  "segment_sums_le_hex": "ae47e17a14aed73faaf1d24d6210e83f"
+                },
+                {
+                  "coefficient_index": 7,
+                  "coefficient": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03fceccccccccccbc3f921804560e2dda3f000000000000e03f",
+                  "segment_sums_le_hex": "343333333333d73f490c022b8716ed3f"
+                },
+                {
+                  "coefficient_index": 8,
+                  "coefficient": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f0cd7a3703d0ab73f3ab4c876be9fd23f000000000000e03f",
+                  "segment_sums_le_hex": "c3f5285c8fc2d53f1d5a643bdf4fe93f"
+                },
+                {
+                  "coefficient_index": 9,
+                  "coefficient": [
+                    2,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f49e17a14ae47b13f986e1283c0cad53f000000000000e03f",
+                  "segment_sums_le_hex": "52b81e85eb51d43f4c37894160e5ea3f"
+                }
+              ]
+            },
+            {
+              "stage": "M2M",
+              "level": 0,
+              "output_keys": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "source_order": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "source_count": 2,
+              "segment_count": 1,
+              "scalar_contribution_count": 20,
+              "segment_offsets": [
+                0,
+                2
+              ],
+              "output_shape": [
+                1,
+                10
+              ],
+              "output_le_hex": "0000000000002e4034333333333305c0cdcccccccccc08c09a999999999905c08a4160e5d0a20e40643bdf4f8d1710404a0c022b8716114046b6f3fdd4f80f40068195438bec1040a245b6f3fdd41040",
+              "output_sha256": "562de753332ffea64b52190fca1cc18b754497f113509d4d859534f1a3979b65",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "00000000000010400000000000002640",
+                  "segment_sums_le_hex": "0000000000002e40"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "000000000000fc3f9a999999999911c0",
+                  "segment_sums_le_hex": "34333333333305c0"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "666666666666fe3f00000000000014c0",
+                  "segment_sums_le_hex": "cdcccccccccc08c0"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "666666666666004000000000000013c0",
+                  "segment_sums_le_hex": "9a999999999905c0"
+                },
+                {
+                  "coefficient_index": 4,
+                  "coefficient": [
+                    0,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "000000000000f33f8a4160e5d0220540",
+                  "segment_sums_le_hex": "8a4160e5d0a20e40"
+                },
+                {
+                  "coefficient_index": 5,
+                  "coefficient": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "9a9999999999f33ffca9f1d24d620640",
+                  "segment_sums_le_hex": "643bdf4f8d171040"
+                },
+                {
+                  "coefficient_index": 6,
+                  "coefficient": [
+                    0,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "52b81e85eb51f43f6abc749318040840",
+                  "segment_sums_le_hex": "4a0c022b87161140"
+                },
+                {
+                  "coefficient_index": 7,
+                  "coefficient": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "333333333333f43fac1c5a643bdf0540",
+                  "segment_sums_le_hex": "46b6f3fdd4f80f40"
+                },
+                {
+                  "coefficient_index": 8,
+                  "coefficient": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "0ad7a3703d0af53f8716d9cef7530740",
+                  "segment_sums_le_hex": "068195438bec1040"
+                },
+                {
+                  "coefficient_index": 9,
+                  "coefficient": [
+                    2,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "e07a14ae47e1f53fd34d621058b90640",
+                  "segment_sums_le_hex": "a245b6f3fdd41040"
+                }
+              ]
+            }
+          ],
+          "claims": {
+            "production_fmm_migration": false,
+            "full_solve": false,
+            "backend_execution": false,
+            "performance_claim": null
+          }
+        },
+        {
+          "order": 3,
+          "coefficient_abi": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "particle_count": 5,
+          "cell_count": 11,
+          "p2m_contribution_count": 100,
+          "m2m_contribution_count": 200,
+          "p2m_segment_count": 4,
+          "m2m_segment_count": 7,
+          "p2m_stage_output_le_hex": "000000000000f03f000000000000c03f000000000000c03f000000000000c03f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f0000000000000840000000000000d83fceccccccccccccbf383333333333b3bf000000000000a83fcecccccccccc9cbf49e17a14ae47913f38333333333383bf11d7a3703d0a773fc81e85eb51b85e3f000000000000783fcecccccccccc6cbf49e17a14ae47613f26dbf97e6abc54bf38333333333353bf11d7a3703d0a473fe2cef753e3a53bbfc81e85eb51b82e3f45df4f8d976e22bf0c7f6abc749308bf0000000000002240323333333333ef3f010000000000d83f000000000000e43f58643bdf4f8dbb3f2db29defa7c6a33f40355eba490c923f1a2fdd240681b13f97438b6ce7fb993fbe7493180456a63ff0936a9f8ec7883f8c62b9a5d590703f0bcd751a69a95c3fe5cb0bb08f4e4d3f48ba66f2cd367f3fbba0be654e97653f5afad005f52d533fb0ce31207bbd733f025cc98e8d405c3fa861f8889812693f0000000000000040000000000000d0bf000000000000d0bf000000000000d0bf000000000000a03f000000000000a03f000000000000a03f000000000000a03f000000000000a03f000000000000a03f00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf",
+          "m2m_stage_output_le_hex": "0000000000002e4034333333333305c0cdcccccccccc08c09a999999999905c08a4160e5d0a20e40643bdf4f8d1710404a0c022b8716114046b6f3fdd4f80f40068195438bec1040a245b6f3fdd410401a8ba6b39301f2bf8cc3995fcd81f2bf5c5a0d897b2cf3bfc408e1d1c611f4bfd55b035b2518f2bf6b6ad95a5fa4f2bf8c2d04392861f3bf722ec555651ff2bff384251e50b6f2bfe68711c2a30df2bf0000000000001040000000000000d0bfa09999999999b9bf909999999999a93f000000000000dc3f9a9999999999d93fae47e17a14aed73f343333333333d73fc3f5285c8fc2d53f52b81e85eb51d43f000000000000b43f666666666666b63f52b81e85eb51b83f4160e5d022dbb93fccccccccccccb83f3d0ad7a3703dba3f3108ac1c5a64bb3fae47e17a14aebb3f24068195438bbc3f9cc420b07268bd3f0000000000002640989999999999f13f000000000000e03f000000000000e83f5839b4c876beef3f884160e5d022eb3faaf1d24d6210e83f490c022b8716ed3f1d5a643bdf4fe93f4c37894160e5ea3f579a94826e2fc1bf1d3d7e6fd39fc5bf3c8db454de8ec8bfb68993fb1d8acabf9f077767edb6c3bfbae4b8533a58c7bf1a8ba6b393c1c9bfcefc6a0e10ccc5bf8577b988efc4c8bf884b8e3ba583c7bf000000000000f03f000000000000d03f000000000000d03f000000000000d03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f00000000000008400000000000000000323333333333c33f323333333333d33f00000000000000000000000000000000b41e85eb51b87e3f0000000000000000b41e85eb51b88e3fb41e85eb51b89e3f000000000000000000000000000030bc0000000000000000087f6abc7493383f00000000000000000000000000000000f57e6abc7493483f0000000000000000f57e6abc7493583ff67e6abc7493683f0000000000002240383333333333c3bf000000000000e8bf000000000000e0bf40df4f8d976e723f202fdd240681853f4f8d976e1283b03f40df4f8d976e823fcca145b6f3fda43f7ce9263108ac9c3f00e07f2bd9b121bf60dbbfb2d2a434bf8a2a357ba01548bf5fd68ba19c6877bf80e07f2bd9b131bf50dbbfb2d2a444bf3d3f8c101e6d6cbf90e07f2bd9b141bfa9c2d842908362bf90b5f81400e359bf0000000000000040000000000000e0bf000000000000e0bf000000000000e0bf000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf",
+          "p2m": {
+            "stage": "P2M",
+            "level": 3,
+            "output_keys": [
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                60
+              ],
+              [
+                3,
+                455
+              ],
+              [
+                3,
+                511
+              ]
+            ],
+            "source_order": [
+              0,
+              2,
+              3,
+              4,
+              1
+            ],
+            "source_count": 5,
+            "segment_count": 4,
+            "scalar_contribution_count": 100,
+            "segment_offsets": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "output_shape": [
+              4,
+              20
+            ],
+            "output_le_hex": "000000000000f03f000000000000c03f000000000000c03f000000000000c03f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f000000000000603f0000000000000840000000000000d83fceccccccccccccbf383333333333b3bf000000000000a83fcecccccccccc9cbf49e17a14ae47913f38333333333383bf11d7a3703d0a773fc81e85eb51b85e3f000000000000783fcecccccccccc6cbf49e17a14ae47613f26dbf97e6abc54bf38333333333353bf11d7a3703d0a473fe2cef753e3a53bbfc81e85eb51b82e3f45df4f8d976e22bf0c7f6abc749308bf0000000000002240323333333333ef3f010000000000d83f000000000000e43f58643bdf4f8dbb3f2db29defa7c6a33f40355eba490c923f1a2fdd240681b13f97438b6ce7fb993fbe7493180456a63ff0936a9f8ec7883f8c62b9a5d590703f0bcd751a69a95c3fe5cb0bb08f4e4d3f48ba66f2cd367f3fbba0be654e97653f5afad005f52d533fb0ce31207bbd733f025cc98e8d405c3fa861f8889812693f0000000000000040000000000000d0bf000000000000d0bf000000000000d0bf000000000000a03f000000000000a03f000000000000a03f000000000000a03f000000000000a03f000000000000a03f00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf00000000000070bf",
+            "output_sha256": "a92c95e936657b8981788da4f985e999f0aa8fe40be0709fdbba9f2afb115275",
+            "lanes": [
+              {
+                "coefficient_index": 0,
+                "coefficient": [
+                  0,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000f03f0000000000000840000000000000104000000000000014400000000000000040",
+                "segment_sums_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040"
+              },
+              {
+                "coefficient_index": 1,
+                "coefficient": [
+                  0,
+                  0,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03f000000000000d83f000000000000e03f646666666666de3f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03f000000000000d83f323333333333ef3f000000000000d0bf"
+              },
+              {
+                "coefficient_index": 2,
+                "coefficient": [
+                  0,
+                  1,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03fceccccccccccccbfa09999999999b93f999999999999d13f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03fceccccccccccccbf010000000000d83f000000000000d0bf"
+              },
+              {
+                "coefficient_index": 3,
+                "coefficient": [
+                  1,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000c03f383333333333b3bf343333333333d33fcdccccccccccd43f000000000000d0bf",
+                "segment_sums_le_hex": "000000000000c03f383333333333b3bf000000000000e43f000000000000d0bf"
+              },
+              {
+                "coefficient_index": 4,
+                "coefficient": [
+                  0,
+                  0,
+                  2
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903f000000000000a83f000000000000b03fb0c876be9f1aa73f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903f000000000000a83f58643bdf4f8dbb3f000000000000a03f"
+              },
+              {
+                "coefficient_index": 5,
+                "coefficient": [
+                  0,
+                  1,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903fcecccccccccc9cbfa09999999999893f8a976e1283c09a3f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903fcecccccccccc9cbf2db29defa7c6a33f000000000000a03f"
+              },
+              {
+                "coefficient_index": 6,
+                "coefficient": [
+                  0,
+                  2,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903f49e17a14ae47913f8514ae47e17a643f5fe5d022dbf98e3f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903f49e17a14ae47913f40355eba490c923f000000000000a03f"
+              },
+              {
+                "coefficient_index": 7,
+                "coefficient": [
+                  1,
+                  0,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903f38333333333383bf343333333333a33f02560e2db29d9f3f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903f38333333333383bf1a2fdd240681b13f000000000000a03f"
+              },
+              {
+                "coefficient_index": 8,
+                "coefficient": [
+                  1,
+                  1,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903f11d7a3703d0a773fc11e85eb51b87e3fe7fba9f1d24d923f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903f11d7a3703d0a773f97438b6ce7fb993f000000000000a03f"
+              },
+              {
+                "coefficient_index": 9,
+                "coefficient": [
+                  2,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000903fc81e85eb51b85e3f0cd7a3703d0a973f6f1283c0caa1953f000000000000a03f",
+                "segment_sums_le_hex": "000000000000903fc81e85eb51b85e3fbe7493180456a63f000000000000a03f"
+              },
+              {
+                "coefficient_index": 10,
+                "coefficient": [
+                  0,
+                  0,
+                  3
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603f000000000000783f000000000000803fe127d53e1d8f713f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603f000000000000783ff0936a9f8ec7883f00000000000070bf"
+              },
+              {
+                "coefficient_index": 11,
+                "coefficient": [
+                  0,
+                  1,
+                  2
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603fcecccccccccc6cbfa09999999999593f48f8a57ede54643f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603fcecccccccccc6cbf8c62b9a5d590703f00000000000070bf"
+              },
+              {
+                "coefficient_index": 12,
+                "coefficient": [
+                  0,
+                  2,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603f49e17a14ae47613f8514ae47e17a343fea478ac8b08a573f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603f49e17a14ae47613f0bcd751a69a95c3f00000000000070bf"
+              },
+              {
+                "coefficient_index": 13,
+                "coefficient": [
+                  0,
+                  3,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603f26dbf97e6abc54bf08aaf1d24d62103fa496adf545424b3f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603f26dbf97e6abc54bfe5cb0bb08f4e4d3f00000000000070bf"
+              },
+              {
+                "coefficient_index": 14,
+                "coefficient": [
+                  1,
+                  0,
+                  2
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603f38333333333353bf343333333333733f280e677e3507683f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603f38333333333353bf48ba66f2cd367f3f00000000000070bf"
+              },
+              {
+                "coefficient_index": 15,
+                "coefficient": [
+                  1,
+                  1,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603f11d7a3703d0a473fc11e85eb51b84e3f15b2bad573d25b3f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603f11d7a3703d0a473fbba0be654e97653f00000000000070bf"
+              },
+              {
+                "coefficient_index": 16,
+                "coefficient": [
+                  1,
+                  2,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603fe2cef753e3a53bbf077f6abc7493283f79aa436e861b503f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603fe2cef753e3a53bbf5afad005f52d533f00000000000070bf"
+              },
+              {
+                "coefficient_index": 17,
+                "coefficient": [
+                  2,
+                  0,
+                  1
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603fc81e85eb51b82e3f0cd7a3703d0a673f53c6bfcfb870603f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603fc81e85eb51b82e3fb0ce31207bbd733f00000000000070bf"
+              },
+              {
+                "coefficient_index": 18,
+                "coefficient": [
+                  2,
+                  1,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603f45df4f8d976e22bf41df4f8d976e423f616c21c84109533f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603f45df4f8d976e22bf025cc98e8d405c3f00000000000070bf"
+              },
+              {
+                "coefficient_index": 19,
+                "coefficient": [
+                  3,
+                  0,
+                  0
+                ],
+                "contribution_count": 5,
+                "segment_offsets": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "contributions_le_hex": "000000000000603f0c7f6abc749308bfddcef753e3a55b3f74f4f8bd4d7f563f00000000000070bf",
+                "segment_sums_le_hex": "000000000000603f0c7f6abc749308bfa861f8889812693f00000000000070bf"
+              }
+            ]
+          },
+          "m2m_levels": [
+            {
+              "stage": "M2M",
+              "level": 2,
+              "output_keys": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  56
+                ],
+                [
+                  2,
+                  63
+                ]
+              ],
+              "source_order": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  60
+                ],
+                [
+                  3,
+                  455
+                ],
+                [
+                  3,
+                  511
+                ]
+              ],
+              "source_count": 4,
+              "segment_count": 4,
+              "scalar_contribution_count": 80,
+              "segment_offsets": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "output_shape": [
+                4,
+                20
+              ],
+              "output_le_hex": "000000000000f03f000000000000d03f000000000000d03f000000000000d03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000b03f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f000000000000903f00000000000008400000000000000000323333333333c33f323333333333d33f00000000000000000000000000000000b41e85eb51b87e3f0000000000000000b41e85eb51b88e3fb41e85eb51b89e3f000000000000000000000000000030bc0000000000000000087f6abc7493383f00000000000000000000000000000000f57e6abc7493483f0000000000000000f57e6abc7493583ff67e6abc7493683f0000000000002240383333333333c3bf000000000000e8bf000000000000e0bf40df4f8d976e723f202fdd240681853f4f8d976e1283b03f40df4f8d976e823fcca145b6f3fda43f7ce9263108ac9c3f00e07f2bd9b121bf60dbbfb2d2a434bf8a2a357ba01548bf5fd68ba19c6877bf80e07f2bd9b131bf50dbbfb2d2a444bf3d3f8c101e6d6cbf90e07f2bd9b141bfa9c2d842908362bf90b5f81400e359bf0000000000000040000000000000e0bf000000000000e0bf000000000000e0bf000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000c03f000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf000000000000a0bf",
+              "output_sha256": "54cdb7dfaa7193077d15048a0f3542f3289a0b10e9e3094ce2bff9015372b3bf",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040",
+                  "segment_sums_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f0000000000000000383333333333c3bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f0000000000000000383333333333c3bf000000000000e0bf"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f323333333333c33f000000000000e8bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f323333333333c33f000000000000e8bf000000000000e0bf"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f323333333333d33f000000000000e0bf000000000000e0bf",
+                  "segment_sums_le_hex": "000000000000d03f323333333333d33f000000000000e0bf000000000000e0bf"
+                },
+                {
+                  "coefficient_index": 4,
+                  "coefficient": [
+                    0,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03f000000000000000040df4f8d976e723f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03f000000000000000040df4f8d976e723f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 5,
+                  "coefficient": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03f0000000000000000202fdd240681853f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03f0000000000000000202fdd240681853f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 6,
+                  "coefficient": [
+                    0,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03fb41e85eb51b87e3f4f8d976e1283b03f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03fb41e85eb51b87e3f4f8d976e1283b03f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 7,
+                  "coefficient": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03f000000000000000040df4f8d976e823f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03f000000000000000040df4f8d976e823f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 8,
+                  "coefficient": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03fb41e85eb51b88e3fcca145b6f3fda43f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03fb41e85eb51b88e3fcca145b6f3fda43f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 9,
+                  "coefficient": [
+                    2,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000b03fb41e85eb51b89e3f7ce9263108ac9c3f000000000000c03f",
+                  "segment_sums_le_hex": "000000000000b03fb41e85eb51b89e3f7ce9263108ac9c3f000000000000c03f"
+                },
+                {
+                  "coefficient_index": 10,
+                  "coefficient": [
+                    0,
+                    0,
+                    3
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903f000000000000000000e07f2bd9b121bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903f000000000000000000e07f2bd9b121bf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 11,
+                  "coefficient": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903f00000000000030bc60dbbfb2d2a434bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903f00000000000030bc60dbbfb2d2a434bf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 12,
+                  "coefficient": [
+                    0,
+                    2,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903f00000000000000008a2a357ba01548bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903f00000000000000008a2a357ba01548bf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 13,
+                  "coefficient": [
+                    0,
+                    3,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903f087f6abc7493383f5fd68ba19c6877bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903f087f6abc7493383f5fd68ba19c6877bf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 14,
+                  "coefficient": [
+                    1,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903f000000000000000080e07f2bd9b131bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903f000000000000000080e07f2bd9b131bf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 15,
+                  "coefficient": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903f000000000000000050dbbfb2d2a444bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903f000000000000000050dbbfb2d2a444bf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 16,
+                  "coefficient": [
+                    1,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903ff57e6abc7493483f3d3f8c101e6d6cbf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903ff57e6abc7493483f3d3f8c101e6d6cbf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 17,
+                  "coefficient": [
+                    2,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903f000000000000000090e07f2bd9b141bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903f000000000000000090e07f2bd9b141bf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 18,
+                  "coefficient": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903ff57e6abc7493583fa9c2d842908362bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903ff57e6abc7493583fa9c2d842908362bf000000000000a0bf"
+                },
+                {
+                  "coefficient_index": 19,
+                  "coefficient": [
+                    3,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000903ff67e6abc7493683f90b5f81400e359bf000000000000a0bf",
+                  "segment_sums_le_hex": "000000000000903ff67e6abc7493683f90b5f81400e359bf000000000000a0bf"
+                }
+              ]
+            },
+            {
+              "stage": "M2M",
+              "level": 1,
+              "output_keys": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "source_order": [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  2,
+                  56
+                ],
+                [
+                  2,
+                  63
+                ]
+              ],
+              "source_count": 4,
+              "segment_count": 2,
+              "scalar_contribution_count": 80,
+              "segment_offsets": [
+                0,
+                2,
+                4
+              ],
+              "output_shape": [
+                2,
+                20
+              ],
+              "output_le_hex": "0000000000001040000000000000d0bfa09999999999b9bf909999999999a93f000000000000dc3f9a9999999999d93fae47e17a14aed73f343333333333d73fc3f5285c8fc2d53f52b81e85eb51d43f000000000000b43f666666666666b63f52b81e85eb51b83f4160e5d022dbb93fccccccccccccb83f3d0ad7a3703dba3f3108ac1c5a64bb3fae47e17a14aebb3f24068195438bbc3f9cc420b07268bd3f0000000000002640989999999999f13f000000000000e03f000000000000e83f5839b4c876beef3f884160e5d022eb3faaf1d24d6210e83f490c022b8716ed3f1d5a643bdf4fe93f4c37894160e5ea3f579a94826e2fc1bf1d3d7e6fd39fc5bf3c8db454de8ec8bfb68993fb1d8acabf9f077767edb6c3bfbae4b8533a58c7bf1a8ba6b393c1c9bfcefc6a0e10ccc5bf8577b988efc4c8bf884b8e3ba583c7bf",
+              "output_sha256": "52830ac812ae70e79afc1417b4b1ed09fd8f970ac65ff1bf115b41929836b416",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000f03f000000000000084000000000000022400000000000000040",
+                  "segment_sums_le_hex": "00000000000010400000000000002640"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03f000000000000e8bfcccccccccccc0040000000000000f0bf",
+                  "segment_sums_le_hex": "000000000000d0bf989999999999f13f"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03f343333333333e3bf000000000000f83f000000000000f0bf",
+                  "segment_sums_le_hex": "a09999999999b9bf000000000000e03f"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000e03fceccccccccccdcbf000000000000fc3f000000000000f0bf",
+                  "segment_sums_le_hex": "909999999999a93f000000000000e83f"
+                },
+                {
+                  "coefficient_index": 4,
+                  "coefficient": [
+                    0,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f000000000000c83faf726891ed7cdf3f000000000000e03f",
+                  "segment_sums_le_hex": "000000000000dc3f5839b4c876beef3f"
+                },
+                {
+                  "coefficient_index": 5,
+                  "coefficient": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f343333333333c33f1183c0caa145d63f000000000000e03f",
+                  "segment_sums_le_hex": "9a9999999999d93f884160e5d022eb3f"
+                },
+                {
+                  "coefficient_index": 6,
+                  "coefficient": [
+                    0,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03fb91e85eb51b8be3f54e3a59bc420d03f000000000000e03f",
+                  "segment_sums_le_hex": "ae47e17a14aed73faaf1d24d6210e83f"
+                },
+                {
+                  "coefficient_index": 7,
+                  "coefficient": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03fceccccccccccbc3f921804560e2dda3f000000000000e03f",
+                  "segment_sums_le_hex": "343333333333d73f490c022b8716ed3f"
+                },
+                {
+                  "coefficient_index": 8,
+                  "coefficient": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f0cd7a3703d0ab73f3ab4c876be9fd23f000000000000e03f",
+                  "segment_sums_le_hex": "c3f5285c8fc2d53f1d5a643bdf4fe93f"
+                },
+                {
+                  "coefficient_index": 9,
+                  "coefficient": [
+                    2,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000d03f49e17a14ae47b13f986e1283c0cad53f000000000000e03f",
+                  "segment_sums_le_hex": "52b81e85eb51d43f4c37894160e5ea3f"
+                },
+                {
+                  "coefficient_index": 10,
+                  "coefficient": [
+                    0,
+                    0,
+                    3
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03f000000000000a8bf52cbd6fa22a1bd3f000000000000d0bf",
+                  "segment_sums_le_hex": "000000000000b43f579a94826e2fc1bf"
+                },
+                {
+                  "coefficient_index": 11,
+                  "coefficient": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03f343333333333a3bfc685032159c0b43f000000000000d0bf",
+                  "segment_sums_le_hex": "666666666666b63f1d3d7e6fd39fc5bf"
+                },
+                {
+                  "coefficient_index": 12,
+                  "coefficient": [
+                    0,
+                    2,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03fb91e85eb51b89ebf12cb2dad86c4ad3f000000000000d0bf",
+                  "segment_sums_le_hex": "52b81e85eb51b83f3c8db454de8ec8bf"
+                },
+                {
+                  "coefficient_index": 13,
+                  "coefficient": [
+                    0,
+                    3,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03ffb7e6abc749398bf2ad9b11188d7a53f000000000000d0bf",
+                  "segment_sums_le_hex": "4160e5d022dbb93fb68993fb1d8acabf"
+                },
+                {
+                  "coefficient_index": 14,
+                  "coefficient": [
+                    1,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03fcecccccccccc9cbfc2f011312592b83f000000000000d0bf",
+                  "segment_sums_le_hex": "ccccccccccccb83f9f077767edb6c3bf"
+                },
+                {
+                  "coefficient_index": 15,
+                  "coefficient": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03f0cd7a3703d0a97bf8d368e588b4fb13f000000000000d0bf",
+                  "segment_sums_le_hex": "3d0ad7a3703dba3fbae4b8533a58c7bf"
+                },
+                {
+                  "coefficient_index": 16,
+                  "coefficient": [
+                    1,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03f3cdf4f8d976e92bf9ad36531b1f9a83f000000000000d0bf",
+                  "segment_sums_le_hex": "3108ac1c5a64bb3f1a8ba6b393c1c9bf"
+                },
+                {
+                  "coefficient_index": 17,
+                  "coefficient": [
+                    2,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03f49e17a14ae4791bf63062ae3df67b43f000000000000d0bf",
+                  "segment_sums_le_hex": "ae47e17a14aebb3fcefc6a0e10ccc5bf"
+                },
+                {
+                  "coefficient_index": 18,
+                  "coefficient": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03fddcef753e3a58bbfeb211add41ecac3f000000000000d0bf",
+                  "segment_sums_le_hex": "24068195438bbc3f8577b988efc4c8bf"
+                },
+                {
+                  "coefficient_index": 19,
+                  "coefficient": [
+                    3,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 4,
+                  "segment_offsets": [
+                    0,
+                    2,
+                    4
+                  ],
+                  "contributions_le_hex": "000000000000c03f24dbf97e6abc84bff168e388b5f8b03f000000000000d0bf",
+                  "segment_sums_le_hex": "9cc420b07268bd3f884b8e3ba583c7bf"
+                }
+              ]
+            },
+            {
+              "stage": "M2M",
+              "level": 0,
+              "output_keys": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "source_order": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  7
+                ]
+              ],
+              "source_count": 2,
+              "segment_count": 1,
+              "scalar_contribution_count": 40,
+              "segment_offsets": [
+                0,
+                2
+              ],
+              "output_shape": [
+                1,
+                20
+              ],
+              "output_le_hex": "0000000000002e4034333333333305c0cdcccccccccc08c09a999999999905c08a4160e5d0a20e40643bdf4f8d1710404a0c022b8716114046b6f3fdd4f80f40068195438bec1040a245b6f3fdd410401a8ba6b39301f2bf8cc3995fcd81f2bf5c5a0d897b2cf3bfc408e1d1c611f4bfd55b035b2518f2bf6b6ad95a5fa4f2bf8c2d04392861f3bf722ec555651ff2bff384251e50b6f2bfe68711c2a30df2bf",
+              "output_sha256": "c84be5f929d6b629d56b2a8bdcec4921d8ae82795d2bee4a74874a9e0da323a1",
+              "lanes": [
+                {
+                  "coefficient_index": 0,
+                  "coefficient": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "00000000000010400000000000002640",
+                  "segment_sums_le_hex": "0000000000002e40"
+                },
+                {
+                  "coefficient_index": 1,
+                  "coefficient": [
+                    0,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "000000000000fc3f9a999999999911c0",
+                  "segment_sums_le_hex": "34333333333305c0"
+                },
+                {
+                  "coefficient_index": 2,
+                  "coefficient": [
+                    0,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "666666666666fe3f00000000000014c0",
+                  "segment_sums_le_hex": "cdcccccccccc08c0"
+                },
+                {
+                  "coefficient_index": 3,
+                  "coefficient": [
+                    1,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "666666666666004000000000000013c0",
+                  "segment_sums_le_hex": "9a999999999905c0"
+                },
+                {
+                  "coefficient_index": 4,
+                  "coefficient": [
+                    0,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "000000000000f33f8a4160e5d0220540",
+                  "segment_sums_le_hex": "8a4160e5d0a20e40"
+                },
+                {
+                  "coefficient_index": 5,
+                  "coefficient": [
+                    0,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "9a9999999999f33ffca9f1d24d620640",
+                  "segment_sums_le_hex": "643bdf4f8d171040"
+                },
+                {
+                  "coefficient_index": 6,
+                  "coefficient": [
+                    0,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "52b81e85eb51f43f6abc749318040840",
+                  "segment_sums_le_hex": "4a0c022b87161140"
+                },
+                {
+                  "coefficient_index": 7,
+                  "coefficient": [
+                    1,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "333333333333f43fac1c5a643bdf0540",
+                  "segment_sums_le_hex": "46b6f3fdd4f80f40"
+                },
+                {
+                  "coefficient_index": 8,
+                  "coefficient": [
+                    1,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "0ad7a3703d0af53f8716d9cef7530740",
+                  "segment_sums_le_hex": "068195438bec1040"
+                },
+                {
+                  "coefficient_index": 9,
+                  "coefficient": [
+                    2,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "e07a14ae47e1f53fd34d621058b90640",
+                  "segment_sums_le_hex": "a245b6f3fdd41040"
+                },
+                {
+                  "coefficient_index": 10,
+                  "coefficient": [
+                    0,
+                    0,
+                    3
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "0000000000c0f03f8d45d3d9c96001c0",
+                  "segment_sums_le_hex": "1a8ba6b39301f2bf"
+                },
+                {
+                  "coefficient_index": 11,
+                  "coefficient": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "6666666666e6f03ff91400e319b401c0",
+                  "segment_sums_le_hex": "8cc3995fcd81f2bf"
+                },
+                {
+                  "coefficient_index": 12,
+                  "coefficient": [
+                    0,
+                    2,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "14ae47e17a14f13f38842a357b2002c0",
+                  "segment_sums_le_hex": "5c5a0d897b2cf3bf"
+                },
+                {
+                  "coefficient_index": 13,
+                  "coefficient": [
+                    0,
+                    3,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "b29defa7c64bf13f3b53e8bcc6ae02c0",
+                  "segment_sums_le_hex": "c408e1d1c611f4bf"
+                },
+                {
+                  "coefficient_index": 14,
+                  "coefficient": [
+                    1,
+                    0,
+                    2
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "cdcccccccc0cf13f5114e813799201c0",
+                  "segment_sums_le_hex": "d55b035b2518f2bf"
+                },
+                {
+                  "coefficient_index": 15,
+                  "coefficient": [
+                    1,
+                    1,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "c3f5285c8f42f13f1730815b77f301c0",
+                  "segment_sums_le_hex": "6b6ad95a5fa4f2bf"
+                },
+                {
+                  "coefficient_index": 16,
+                  "coefficient": [
+                    1,
+                    2,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "508d976e1283f13f6eddcd531d7202c0",
+                  "segment_sums_le_hex": "8c2d04392861f3bf"
+                },
+                {
+                  "coefficient_index": 17,
+                  "coefficient": [
+                    2,
+                    0,
+                    1
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "b81e85eb5178f13f9526a5a0dbcb01c0",
+                  "segment_sums_le_hex": "722ec555651ff2bf"
+                },
+                {
+                  "coefficient_index": 18,
+                  "coefficient": [
+                    2,
+                    1,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "dd24068195c3f13fe8d495cff23c02c0",
+                  "segment_sums_le_hex": "f384251e50b6f2bf"
+                },
+                {
+                  "coefficient_index": 19,
+                  "coefficient": [
+                    3,
+                    0,
+                    0
+                  ],
+                  "contribution_count": 2,
+                  "segment_offsets": [
+                    0,
+                    2
+                  ],
+                  "contributions_le_hex": "022b8716d90ef23f74594c6c3e0e02c0",
+                  "segment_sums_le_hex": "e68711c2a30df2bf"
+                }
+              ]
+            }
+          ],
+          "claims": {
+            "production_fmm_migration": false,
+            "full_solve": false,
+            "backend_execution": false,
+            "performance_claim": null
+          }
+        }
+      ]
+    }
+  ],
+  "trust": {
+    "independent_scalar_stream_materialization": true,
+    "historical_fmm_stage_byte_parity": true,
+    "unkeyed_hashes_are_integrity_not_authentication": true
+  },
+  "claims": {
+    "backend": false,
+    "runtime": false,
+    "native": false,
+    "metal_f64": false,
+    "f32_substitution": false,
+    "public_api": false,
+    "production_fmm_migration": false,
+    "performance": false
+  }
+}

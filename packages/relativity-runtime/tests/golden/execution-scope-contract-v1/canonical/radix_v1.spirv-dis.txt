@@ -1,0 +1,710 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Khronos Glslang Reference Front End; 11
+; Bound: 428
+; Schema: 0
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gl_GlobalInvocationID
+               OpExecutionMode %main LocalSize 64 1 1
+               OpSource GLSL 450
+               OpName %main "main"
+               OpName %invocation "invocation"
+               OpName %gl_GlobalInvocationID "gl_GlobalInvocationID"
+               OpName %UBO "UBO"
+               OpMemberName %UBO 0 "one"
+               OpMemberName %UBO 1 "n"
+               OpMemberName %UBO 2 "shift"
+               OpName %ubo "ubo"
+               OpName %clear_bin "clear_bin"
+               OpName %Hist "Hist"
+               OpMemberName %Hist 0 "hist"
+               OpName %_ ""
+               OpName %item "item"
+               OpName %key_0 "key_0"
+               OpName %Morton "Morton"
+               OpMemberName %Morton 0 "morton"
+               OpName %__0 ""
+               OpName %sum_0 "sum_0"
+               OpName %prefix_bin "prefix_bin"
+               OpName %Prefix "Prefix"
+               OpMemberName %Prefix 0 "prefix"
+               OpName %__1 ""
+               OpName %scatter_item "scatter_item"
+               OpName %digit_0 "digit_0"
+               OpName %rank_0 "rank_0"
+               OpName %MortonTmp "MortonTmp"
+               OpMemberName %MortonTmp 0 "morton_tmp"
+               OpName %__2 ""
+               OpName %PrimIndexTmp "PrimIndexTmp"
+               OpMemberName %PrimIndexTmp 0 "prim_index_tmp"
+               OpName %__3 ""
+               OpName %PrimIndex "PrimIndex"
+               OpMemberName %PrimIndex 0 "prim_index"
+               OpName %__4 ""
+               OpName %clear_bin_0 "clear_bin"
+               OpName %item_0 "item"
+               OpName %key_1 "key_1"
+               OpName %sum_1 "sum_1"
+               OpName %prefix_bin_0 "prefix_bin"
+               OpName %scatter_item_0 "scatter_item"
+               OpName %digit_1 "digit_1"
+               OpName %rank_1 "rank_1"
+               OpName %clear_bin_1 "clear_bin"
+               OpName %item_1 "item"
+               OpName %key_2 "key_2"
+               OpName %sum_2 "sum_2"
+               OpName %prefix_bin_1 "prefix_bin"
+               OpName %scatter_item_1 "scatter_item"
+               OpName %digit_2 "digit_2"
+               OpName %rank_2 "rank_2"
+               OpName %clear_bin_2 "clear_bin"
+               OpName %item_2 "item"
+               OpName %key_3 "key_3"
+               OpName %sum_3 "sum_3"
+               OpName %prefix_bin_2 "prefix_bin"
+               OpName %scatter_item_2 "scatter_item"
+               OpName %digit_3 "digit_3"
+               OpName %rank_3 "rank_3"
+               OpDecorate %gl_GlobalInvocationID BuiltIn GlobalInvocationId
+               OpDecorate %UBO Block
+               OpMemberDecorate %UBO 0 Offset 0
+               OpMemberDecorate %UBO 1 Offset 4
+               OpMemberDecorate %UBO 2 Offset 8
+               OpDecorate %ubo Binding 6
+               OpDecorate %ubo DescriptorSet 0
+               OpDecorate %_runtimearr_uint ArrayStride 4
+               OpDecorate %Hist Block
+               OpMemberDecorate %Hist 0 Offset 0
+               OpDecorate %_ Binding 0
+               OpDecorate %_ DescriptorSet 0
+               OpDecorate %_runtimearr_uint_0 ArrayStride 4
+               OpDecorate %Morton Block
+               OpMemberDecorate %Morton 0 Offset 0
+               OpDecorate %__0 Binding 1
+               OpDecorate %__0 DescriptorSet 0
+               OpDecorate %_runtimearr_uint_1 ArrayStride 4
+               OpDecorate %Prefix Block
+               OpMemberDecorate %Prefix 0 Offset 0
+               OpDecorate %__1 Binding 2
+               OpDecorate %__1 DescriptorSet 0
+               OpDecorate %_runtimearr_uint_2 ArrayStride 4
+               OpDecorate %MortonTmp Block
+               OpMemberDecorate %MortonTmp 0 Offset 0
+               OpDecorate %__2 Binding 3
+               OpDecorate %__2 DescriptorSet 0
+               OpDecorate %_runtimearr_uint_3 ArrayStride 4
+               OpDecorate %PrimIndexTmp Block
+               OpMemberDecorate %PrimIndexTmp 0 Offset 0
+               OpDecorate %__3 Binding 4
+               OpDecorate %__3 DescriptorSet 0
+               OpDecorate %_runtimearr_uint_4 ArrayStride 4
+               OpDecorate %PrimIndex Block
+               OpMemberDecorate %PrimIndex 0 Offset 0
+               OpDecorate %__4 Binding 5
+               OpDecorate %__4 DescriptorSet 0
+               OpDecorate %gl_WorkGroupSize BuiltIn WorkgroupSize
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+%_ptr_Function_uint = OpTypePointer Function %uint
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%gl_GlobalInvocationID = OpVariable %_ptr_Input_v3uint Input
+     %uint_0 = OpConstant %uint 0
+%_ptr_Input_uint = OpTypePointer Input %uint
+        %UBO = OpTypeStruct %uint %uint %uint
+%_ptr_Uniform_UBO = OpTypePointer Uniform %UBO
+        %ubo = OpVariable %_ptr_Uniform_UBO Uniform
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+%_ptr_Uniform_uint = OpTypePointer Uniform %uint
+       %bool = OpTypeBool
+   %uint_256 = OpConstant %uint 256
+%_runtimearr_uint = OpTypeRuntimeArray %uint
+       %Hist = OpTypeStruct %_runtimearr_uint
+%_ptr_StorageBuffer_Hist = OpTypePointer StorageBuffer %Hist
+          %_ = OpVariable %_ptr_StorageBuffer_Hist StorageBuffer
+%_ptr_StorageBuffer_uint = OpTypePointer StorageBuffer %uint
+      %int_1 = OpConstant %int 1
+%_runtimearr_uint_0 = OpTypeRuntimeArray %uint
+     %Morton = OpTypeStruct %_runtimearr_uint_0
+%_ptr_StorageBuffer_Morton = OpTypePointer StorageBuffer %Morton
+        %__0 = OpVariable %_ptr_StorageBuffer_Morton StorageBuffer
+   %uint_255 = OpConstant %uint 255
+     %uint_1 = OpConstant %uint 1
+%_runtimearr_uint_1 = OpTypeRuntimeArray %uint
+     %Prefix = OpTypeStruct %_runtimearr_uint_1
+%_ptr_StorageBuffer_Prefix = OpTypePointer StorageBuffer %Prefix
+        %__1 = OpVariable %_ptr_StorageBuffer_Prefix StorageBuffer
+%_runtimearr_uint_2 = OpTypeRuntimeArray %uint
+  %MortonTmp = OpTypeStruct %_runtimearr_uint_2
+%_ptr_StorageBuffer_MortonTmp = OpTypePointer StorageBuffer %MortonTmp
+        %__2 = OpVariable %_ptr_StorageBuffer_MortonTmp StorageBuffer
+%_runtimearr_uint_3 = OpTypeRuntimeArray %uint
+%PrimIndexTmp = OpTypeStruct %_runtimearr_uint_3
+%_ptr_StorageBuffer_PrimIndexTmp = OpTypePointer StorageBuffer %PrimIndexTmp
+        %__3 = OpVariable %_ptr_StorageBuffer_PrimIndexTmp StorageBuffer
+%_runtimearr_uint_4 = OpTypeRuntimeArray %uint
+  %PrimIndex = OpTypeStruct %_runtimearr_uint_4
+%_ptr_StorageBuffer_PrimIndex = OpTypePointer StorageBuffer %PrimIndex
+        %__4 = OpVariable %_ptr_StorageBuffer_PrimIndex StorageBuffer
+     %uint_8 = OpConstant %uint 8
+    %uint_16 = OpConstant %uint 16
+    %uint_24 = OpConstant %uint 24
+    %uint_64 = OpConstant %uint 64
+%gl_WorkGroupSize = OpConstantComposite %v3uint %uint_64 %uint_1 %uint_1
+       %main = OpFunction %void None %3
+          %5 = OpLabel
+ %invocation = OpVariable %_ptr_Function_uint Function
+  %clear_bin = OpVariable %_ptr_Function_uint Function
+       %item = OpVariable %_ptr_Function_uint Function
+      %key_0 = OpVariable %_ptr_Function_uint Function
+      %sum_0 = OpVariable %_ptr_Function_uint Function
+ %prefix_bin = OpVariable %_ptr_Function_uint Function
+%scatter_item = OpVariable %_ptr_Function_uint Function
+    %digit_0 = OpVariable %_ptr_Function_uint Function
+     %rank_0 = OpVariable %_ptr_Function_uint Function
+%clear_bin_0 = OpVariable %_ptr_Function_uint Function
+     %item_0 = OpVariable %_ptr_Function_uint Function
+      %key_1 = OpVariable %_ptr_Function_uint Function
+      %sum_1 = OpVariable %_ptr_Function_uint Function
+%prefix_bin_0 = OpVariable %_ptr_Function_uint Function
+%scatter_item_0 = OpVariable %_ptr_Function_uint Function
+    %digit_1 = OpVariable %_ptr_Function_uint Function
+     %rank_1 = OpVariable %_ptr_Function_uint Function
+%clear_bin_1 = OpVariable %_ptr_Function_uint Function
+     %item_1 = OpVariable %_ptr_Function_uint Function
+      %key_2 = OpVariable %_ptr_Function_uint Function
+      %sum_2 = OpVariable %_ptr_Function_uint Function
+%prefix_bin_1 = OpVariable %_ptr_Function_uint Function
+%scatter_item_1 = OpVariable %_ptr_Function_uint Function
+    %digit_2 = OpVariable %_ptr_Function_uint Function
+     %rank_2 = OpVariable %_ptr_Function_uint Function
+%clear_bin_2 = OpVariable %_ptr_Function_uint Function
+     %item_2 = OpVariable %_ptr_Function_uint Function
+      %key_3 = OpVariable %_ptr_Function_uint Function
+      %sum_3 = OpVariable %_ptr_Function_uint Function
+%prefix_bin_2 = OpVariable %_ptr_Function_uint Function
+%scatter_item_2 = OpVariable %_ptr_Function_uint Function
+    %digit_3 = OpVariable %_ptr_Function_uint Function
+     %rank_3 = OpVariable %_ptr_Function_uint Function
+         %14 = OpAccessChain %_ptr_Input_uint %gl_GlobalInvocationID %uint_0
+         %15 = OpLoad %uint %14
+               OpStore %invocation %15
+         %16 = OpLoad %uint %invocation
+         %23 = OpAccessChain %_ptr_Uniform_uint %ubo %int_0
+         %24 = OpLoad %uint %23
+         %26 = OpUGreaterThanEqual %bool %16 %24
+               OpSelectionMerge %28 None
+               OpBranchConditional %26 %27 %28
+         %27 = OpLabel
+               OpReturn
+         %28 = OpLabel
+               OpStore %clear_bin %uint_0
+               OpBranch %31
+         %31 = OpLabel
+               OpLoopMerge %33 %34 None
+               OpBranch %35
+         %35 = OpLabel
+         %36 = OpLoad %uint %clear_bin
+         %38 = OpULessThan %bool %36 %uint_256
+               OpBranchConditional %38 %32 %33
+         %32 = OpLabel
+         %43 = OpLoad %uint %clear_bin
+         %45 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %43
+               OpStore %45 %uint_0
+               OpBranch %34
+         %34 = OpLabel
+         %46 = OpLoad %uint %clear_bin
+         %48 = OpIAdd %uint %46 %int_1
+               OpStore %clear_bin %48
+               OpBranch %31
+         %33 = OpLabel
+               OpStore %item %uint_0
+               OpBranch %50
+         %50 = OpLabel
+               OpLoopMerge %52 %53 None
+               OpBranch %54
+         %54 = OpLabel
+         %55 = OpLoad %uint %item
+         %56 = OpAccessChain %_ptr_Uniform_uint %ubo %int_1
+         %57 = OpLoad %uint %56
+         %58 = OpULessThan %bool %55 %57
+               OpBranchConditional %58 %51 %52
+         %51 = OpLabel
+         %64 = OpLoad %uint %item
+         %65 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %64
+         %66 = OpLoad %uint %65
+         %67 = OpShiftRightLogical %uint %66 %uint_0
+         %69 = OpBitwiseAnd %uint %67 %uint_255
+               OpStore %key_0 %69
+         %70 = OpLoad %uint %key_0
+         %71 = OpLoad %uint %key_0
+         %72 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %71
+         %73 = OpLoad %uint %72
+         %75 = OpIAdd %uint %73 %uint_1
+         %76 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %70
+               OpStore %76 %75
+               OpBranch %53
+         %53 = OpLabel
+         %77 = OpLoad %uint %item
+         %78 = OpIAdd %uint %77 %int_1
+               OpStore %item %78
+               OpBranch %50
+         %52 = OpLabel
+               OpStore %sum_0 %uint_0
+               OpStore %prefix_bin %uint_0
+               OpBranch %81
+         %81 = OpLabel
+               OpLoopMerge %83 %84 None
+               OpBranch %85
+         %85 = OpLabel
+         %86 = OpLoad %uint %prefix_bin
+         %87 = OpULessThan %bool %86 %uint_256
+               OpBranchConditional %87 %82 %83
+         %82 = OpLabel
+         %92 = OpLoad %uint %prefix_bin
+         %93 = OpLoad %uint %sum_0
+         %94 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %92
+               OpStore %94 %93
+         %95 = OpLoad %uint %sum_0
+         %96 = OpLoad %uint %prefix_bin
+         %97 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %96
+         %98 = OpLoad %uint %97
+         %99 = OpIAdd %uint %95 %98
+               OpStore %sum_0 %99
+               OpBranch %84
+         %84 = OpLabel
+        %100 = OpLoad %uint %prefix_bin
+        %101 = OpIAdd %uint %100 %int_1
+               OpStore %prefix_bin %101
+               OpBranch %81
+         %83 = OpLabel
+               OpStore %scatter_item %uint_0
+               OpBranch %103
+        %103 = OpLabel
+               OpLoopMerge %105 %106 None
+               OpBranch %107
+        %107 = OpLabel
+        %108 = OpLoad %uint %scatter_item
+        %109 = OpAccessChain %_ptr_Uniform_uint %ubo %int_1
+        %110 = OpLoad %uint %109
+        %111 = OpULessThan %bool %108 %110
+               OpBranchConditional %111 %104 %105
+        %104 = OpLabel
+        %113 = OpLoad %uint %scatter_item
+        %114 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %113
+        %115 = OpLoad %uint %114
+        %116 = OpShiftRightLogical %uint %115 %uint_0
+        %117 = OpBitwiseAnd %uint %116 %uint_255
+               OpStore %digit_0 %117
+        %119 = OpLoad %uint %digit_0
+        %120 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %119
+        %121 = OpLoad %uint %120
+               OpStore %rank_0 %121
+        %122 = OpLoad %uint %digit_0
+        %123 = OpLoad %uint %rank_0
+        %124 = OpIAdd %uint %123 %uint_1
+        %125 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %122
+               OpStore %125 %124
+        %130 = OpLoad %uint %rank_0
+        %131 = OpLoad %uint %scatter_item
+        %132 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %131
+        %133 = OpLoad %uint %132
+        %134 = OpAccessChain %_ptr_StorageBuffer_uint %__2 %int_0 %130
+               OpStore %134 %133
+        %139 = OpLoad %uint %rank_0
+        %144 = OpLoad %uint %scatter_item
+        %145 = OpAccessChain %_ptr_StorageBuffer_uint %__4 %int_0 %144
+        %146 = OpLoad %uint %145
+        %147 = OpAccessChain %_ptr_StorageBuffer_uint %__3 %int_0 %139
+               OpStore %147 %146
+               OpBranch %106
+        %106 = OpLabel
+        %148 = OpLoad %uint %scatter_item
+        %149 = OpIAdd %uint %148 %int_1
+               OpStore %scatter_item %149
+               OpBranch %103
+        %105 = OpLabel
+               OpStore %clear_bin_0 %uint_0
+               OpBranch %151
+        %151 = OpLabel
+               OpLoopMerge %153 %154 None
+               OpBranch %155
+        %155 = OpLabel
+        %156 = OpLoad %uint %clear_bin_0
+        %157 = OpULessThan %bool %156 %uint_256
+               OpBranchConditional %157 %152 %153
+        %152 = OpLabel
+        %158 = OpLoad %uint %clear_bin_0
+        %159 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %158
+               OpStore %159 %uint_0
+               OpBranch %154
+        %154 = OpLabel
+        %160 = OpLoad %uint %clear_bin_0
+        %161 = OpIAdd %uint %160 %int_1
+               OpStore %clear_bin_0 %161
+               OpBranch %151
+        %153 = OpLabel
+               OpStore %item_0 %uint_0
+               OpBranch %163
+        %163 = OpLabel
+               OpLoopMerge %165 %166 None
+               OpBranch %167
+        %167 = OpLabel
+        %168 = OpLoad %uint %item_0
+        %169 = OpAccessChain %_ptr_Uniform_uint %ubo %int_1
+        %170 = OpLoad %uint %169
+        %171 = OpULessThan %bool %168 %170
+               OpBranchConditional %171 %164 %165
+        %164 = OpLabel
+        %173 = OpLoad %uint %item_0
+        %174 = OpAccessChain %_ptr_StorageBuffer_uint %__2 %int_0 %173
+        %175 = OpLoad %uint %174
+        %177 = OpShiftRightLogical %uint %175 %uint_8
+        %178 = OpBitwiseAnd %uint %177 %uint_255
+               OpStore %key_1 %178
+        %179 = OpLoad %uint %key_1
+        %180 = OpLoad %uint %key_1
+        %181 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %180
+        %182 = OpLoad %uint %181
+        %183 = OpIAdd %uint %182 %uint_1
+        %184 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %179
+               OpStore %184 %183
+               OpBranch %166
+        %166 = OpLabel
+        %185 = OpLoad %uint %item_0
+        %186 = OpIAdd %uint %185 %int_1
+               OpStore %item_0 %186
+               OpBranch %163
+        %165 = OpLabel
+               OpStore %sum_1 %uint_0
+               OpStore %prefix_bin_0 %uint_0
+               OpBranch %189
+        %189 = OpLabel
+               OpLoopMerge %191 %192 None
+               OpBranch %193
+        %193 = OpLabel
+        %194 = OpLoad %uint %prefix_bin_0
+        %195 = OpULessThan %bool %194 %uint_256
+               OpBranchConditional %195 %190 %191
+        %190 = OpLabel
+        %196 = OpLoad %uint %prefix_bin_0
+        %197 = OpLoad %uint %sum_1
+        %198 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %196
+               OpStore %198 %197
+        %199 = OpLoad %uint %sum_1
+        %200 = OpLoad %uint %prefix_bin_0
+        %201 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %200
+        %202 = OpLoad %uint %201
+        %203 = OpIAdd %uint %199 %202
+               OpStore %sum_1 %203
+               OpBranch %192
+        %192 = OpLabel
+        %204 = OpLoad %uint %prefix_bin_0
+        %205 = OpIAdd %uint %204 %int_1
+               OpStore %prefix_bin_0 %205
+               OpBranch %189
+        %191 = OpLabel
+               OpStore %scatter_item_0 %uint_0
+               OpBranch %207
+        %207 = OpLabel
+               OpLoopMerge %209 %210 None
+               OpBranch %211
+        %211 = OpLabel
+        %212 = OpLoad %uint %scatter_item_0
+        %213 = OpAccessChain %_ptr_Uniform_uint %ubo %int_1
+        %214 = OpLoad %uint %213
+        %215 = OpULessThan %bool %212 %214
+               OpBranchConditional %215 %208 %209
+        %208 = OpLabel
+        %217 = OpLoad %uint %scatter_item_0
+        %218 = OpAccessChain %_ptr_StorageBuffer_uint %__2 %int_0 %217
+        %219 = OpLoad %uint %218
+        %220 = OpShiftRightLogical %uint %219 %uint_8
+        %221 = OpBitwiseAnd %uint %220 %uint_255
+               OpStore %digit_1 %221
+        %223 = OpLoad %uint %digit_1
+        %224 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %223
+        %225 = OpLoad %uint %224
+               OpStore %rank_1 %225
+        %226 = OpLoad %uint %digit_1
+        %227 = OpLoad %uint %rank_1
+        %228 = OpIAdd %uint %227 %uint_1
+        %229 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %226
+               OpStore %229 %228
+        %230 = OpLoad %uint %rank_1
+        %231 = OpLoad %uint %scatter_item_0
+        %232 = OpAccessChain %_ptr_StorageBuffer_uint %__2 %int_0 %231
+        %233 = OpLoad %uint %232
+        %234 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %230
+               OpStore %234 %233
+        %235 = OpLoad %uint %rank_1
+        %236 = OpLoad %uint %scatter_item_0
+        %237 = OpAccessChain %_ptr_StorageBuffer_uint %__3 %int_0 %236
+        %238 = OpLoad %uint %237
+        %239 = OpAccessChain %_ptr_StorageBuffer_uint %__4 %int_0 %235
+               OpStore %239 %238
+               OpBranch %210
+        %210 = OpLabel
+        %240 = OpLoad %uint %scatter_item_0
+        %241 = OpIAdd %uint %240 %int_1
+               OpStore %scatter_item_0 %241
+               OpBranch %207
+        %209 = OpLabel
+               OpStore %clear_bin_1 %uint_0
+               OpBranch %243
+        %243 = OpLabel
+               OpLoopMerge %245 %246 None
+               OpBranch %247
+        %247 = OpLabel
+        %248 = OpLoad %uint %clear_bin_1
+        %249 = OpULessThan %bool %248 %uint_256
+               OpBranchConditional %249 %244 %245
+        %244 = OpLabel
+        %250 = OpLoad %uint %clear_bin_1
+        %251 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %250
+               OpStore %251 %uint_0
+               OpBranch %246
+        %246 = OpLabel
+        %252 = OpLoad %uint %clear_bin_1
+        %253 = OpIAdd %uint %252 %int_1
+               OpStore %clear_bin_1 %253
+               OpBranch %243
+        %245 = OpLabel
+               OpStore %item_1 %uint_0
+               OpBranch %255
+        %255 = OpLabel
+               OpLoopMerge %257 %258 None
+               OpBranch %259
+        %259 = OpLabel
+        %260 = OpLoad %uint %item_1
+        %261 = OpAccessChain %_ptr_Uniform_uint %ubo %int_1
+        %262 = OpLoad %uint %261
+        %263 = OpULessThan %bool %260 %262
+               OpBranchConditional %263 %256 %257
+        %256 = OpLabel
+        %265 = OpLoad %uint %item_1
+        %266 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %265
+        %267 = OpLoad %uint %266
+        %269 = OpShiftRightLogical %uint %267 %uint_16
+        %270 = OpBitwiseAnd %uint %269 %uint_255
+               OpStore %key_2 %270
+        %271 = OpLoad %uint %key_2
+        %272 = OpLoad %uint %key_2
+        %273 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %272
+        %274 = OpLoad %uint %273
+        %275 = OpIAdd %uint %274 %uint_1
+        %276 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %271
+               OpStore %276 %275
+               OpBranch %258
+        %258 = OpLabel
+        %277 = OpLoad %uint %item_1
+        %278 = OpIAdd %uint %277 %int_1
+               OpStore %item_1 %278
+               OpBranch %255
+        %257 = OpLabel
+               OpStore %sum_2 %uint_0
+               OpStore %prefix_bin_1 %uint_0
+               OpBranch %281
+        %281 = OpLabel
+               OpLoopMerge %283 %284 None
+               OpBranch %285
+        %285 = OpLabel
+        %286 = OpLoad %uint %prefix_bin_1
+        %287 = OpULessThan %bool %286 %uint_256
+               OpBranchConditional %287 %282 %283
+        %282 = OpLabel
+        %288 = OpLoad %uint %prefix_bin_1
+        %289 = OpLoad %uint %sum_2
+        %290 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %288
+               OpStore %290 %289
+        %291 = OpLoad %uint %sum_2
+        %292 = OpLoad %uint %prefix_bin_1
+        %293 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %292
+        %294 = OpLoad %uint %293
+        %295 = OpIAdd %uint %291 %294
+               OpStore %sum_2 %295
+               OpBranch %284
+        %284 = OpLabel
+        %296 = OpLoad %uint %prefix_bin_1
+        %297 = OpIAdd %uint %296 %int_1
+               OpStore %prefix_bin_1 %297
+               OpBranch %281
+        %283 = OpLabel
+               OpStore %scatter_item_1 %uint_0
+               OpBranch %299
+        %299 = OpLabel
+               OpLoopMerge %301 %302 None
+               OpBranch %303
+        %303 = OpLabel
+        %304 = OpLoad %uint %scatter_item_1
+        %305 = OpAccessChain %_ptr_Uniform_uint %ubo %int_1
+        %306 = OpLoad %uint %305
+        %307 = OpULessThan %bool %304 %306
+               OpBranchConditional %307 %300 %301
+        %300 = OpLabel
+        %309 = OpLoad %uint %scatter_item_1
+        %310 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %309
+        %311 = OpLoad %uint %310
+        %312 = OpShiftRightLogical %uint %311 %uint_16
+        %313 = OpBitwiseAnd %uint %312 %uint_255
+               OpStore %digit_2 %313
+        %315 = OpLoad %uint %digit_2
+        %316 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %315
+        %317 = OpLoad %uint %316
+               OpStore %rank_2 %317
+        %318 = OpLoad %uint %digit_2
+        %319 = OpLoad %uint %rank_2
+        %320 = OpIAdd %uint %319 %uint_1
+        %321 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %318
+               OpStore %321 %320
+        %322 = OpLoad %uint %rank_2
+        %323 = OpLoad %uint %scatter_item_1
+        %324 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %323
+        %325 = OpLoad %uint %324
+        %326 = OpAccessChain %_ptr_StorageBuffer_uint %__2 %int_0 %322
+               OpStore %326 %325
+        %327 = OpLoad %uint %rank_2
+        %328 = OpLoad %uint %scatter_item_1
+        %329 = OpAccessChain %_ptr_StorageBuffer_uint %__4 %int_0 %328
+        %330 = OpLoad %uint %329
+        %331 = OpAccessChain %_ptr_StorageBuffer_uint %__3 %int_0 %327
+               OpStore %331 %330
+               OpBranch %302
+        %302 = OpLabel
+        %332 = OpLoad %uint %scatter_item_1
+        %333 = OpIAdd %uint %332 %int_1
+               OpStore %scatter_item_1 %333
+               OpBranch %299
+        %301 = OpLabel
+               OpStore %clear_bin_2 %uint_0
+               OpBranch %335
+        %335 = OpLabel
+               OpLoopMerge %337 %338 None
+               OpBranch %339
+        %339 = OpLabel
+        %340 = OpLoad %uint %clear_bin_2
+        %341 = OpULessThan %bool %340 %uint_256
+               OpBranchConditional %341 %336 %337
+        %336 = OpLabel
+        %342 = OpLoad %uint %clear_bin_2
+        %343 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %342
+               OpStore %343 %uint_0
+               OpBranch %338
+        %338 = OpLabel
+        %344 = OpLoad %uint %clear_bin_2
+        %345 = OpIAdd %uint %344 %int_1
+               OpStore %clear_bin_2 %345
+               OpBranch %335
+        %337 = OpLabel
+               OpStore %item_2 %uint_0
+               OpBranch %347
+        %347 = OpLabel
+               OpLoopMerge %349 %350 None
+               OpBranch %351
+        %351 = OpLabel
+        %352 = OpLoad %uint %item_2
+        %353 = OpAccessChain %_ptr_Uniform_uint %ubo %int_1
+        %354 = OpLoad %uint %353
+        %355 = OpULessThan %bool %352 %354
+               OpBranchConditional %355 %348 %349
+        %348 = OpLabel
+        %357 = OpLoad %uint %item_2
+        %358 = OpAccessChain %_ptr_StorageBuffer_uint %__2 %int_0 %357
+        %359 = OpLoad %uint %358
+        %361 = OpShiftRightLogical %uint %359 %uint_24
+        %362 = OpBitwiseAnd %uint %361 %uint_255
+               OpStore %key_3 %362
+        %363 = OpLoad %uint %key_3
+        %364 = OpLoad %uint %key_3
+        %365 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %364
+        %366 = OpLoad %uint %365
+        %367 = OpIAdd %uint %366 %uint_1
+        %368 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %363
+               OpStore %368 %367
+               OpBranch %350
+        %350 = OpLabel
+        %369 = OpLoad %uint %item_2
+        %370 = OpIAdd %uint %369 %int_1
+               OpStore %item_2 %370
+               OpBranch %347
+        %349 = OpLabel
+               OpStore %sum_3 %uint_0
+               OpStore %prefix_bin_2 %uint_0
+               OpBranch %373
+        %373 = OpLabel
+               OpLoopMerge %375 %376 None
+               OpBranch %377
+        %377 = OpLabel
+        %378 = OpLoad %uint %prefix_bin_2
+        %379 = OpULessThan %bool %378 %uint_256
+               OpBranchConditional %379 %374 %375
+        %374 = OpLabel
+        %380 = OpLoad %uint %prefix_bin_2
+        %381 = OpLoad %uint %sum_3
+        %382 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %380
+               OpStore %382 %381
+        %383 = OpLoad %uint %sum_3
+        %384 = OpLoad %uint %prefix_bin_2
+        %385 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %384
+        %386 = OpLoad %uint %385
+        %387 = OpIAdd %uint %383 %386
+               OpStore %sum_3 %387
+               OpBranch %376
+        %376 = OpLabel
+        %388 = OpLoad %uint %prefix_bin_2
+        %389 = OpIAdd %uint %388 %int_1
+               OpStore %prefix_bin_2 %389
+               OpBranch %373
+        %375 = OpLabel
+               OpStore %scatter_item_2 %uint_0
+               OpBranch %391
+        %391 = OpLabel
+               OpLoopMerge %393 %394 None
+               OpBranch %395
+        %395 = OpLabel
+        %396 = OpLoad %uint %scatter_item_2
+        %397 = OpAccessChain %_ptr_Uniform_uint %ubo %int_1
+        %398 = OpLoad %uint %397
+        %399 = OpULessThan %bool %396 %398
+               OpBranchConditional %399 %392 %393
+        %392 = OpLabel
+        %401 = OpLoad %uint %scatter_item_2
+        %402 = OpAccessChain %_ptr_StorageBuffer_uint %__2 %int_0 %401
+        %403 = OpLoad %uint %402
+        %404 = OpShiftRightLogical %uint %403 %uint_24
+        %405 = OpBitwiseAnd %uint %404 %uint_255
+               OpStore %digit_3 %405
+        %407 = OpLoad %uint %digit_3
+        %408 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %407
+        %409 = OpLoad %uint %408
+               OpStore %rank_3 %409
+        %410 = OpLoad %uint %digit_3
+        %411 = OpLoad %uint %rank_3
+        %412 = OpIAdd %uint %411 %uint_1
+        %413 = OpAccessChain %_ptr_StorageBuffer_uint %__1 %int_0 %410
+               OpStore %413 %412
+        %414 = OpLoad %uint %rank_3
+        %415 = OpLoad %uint %scatter_item_2
+        %416 = OpAccessChain %_ptr_StorageBuffer_uint %__2 %int_0 %415
+        %417 = OpLoad %uint %416
+        %418 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %414
+               OpStore %418 %417
+        %419 = OpLoad %uint %rank_3
+        %420 = OpLoad %uint %scatter_item_2
+        %421 = OpAccessChain %_ptr_StorageBuffer_uint %__3 %int_0 %420
+        %422 = OpLoad %uint %421
+        %423 = OpAccessChain %_ptr_StorageBuffer_uint %__4 %int_0 %419
+               OpStore %423 %422
+               OpBranch %394
+        %394 = OpLabel
+        %424 = OpLoad %uint %scatter_item_2
+        %425 = OpIAdd %uint %424 %int_1
+               OpStore %scatter_item_2 %425
+               OpBranch %391
+        %393 = OpLabel
+               OpReturn
+               OpFunctionEnd

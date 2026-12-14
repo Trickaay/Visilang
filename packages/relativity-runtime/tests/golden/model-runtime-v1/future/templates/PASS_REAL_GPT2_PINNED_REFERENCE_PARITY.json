@@ -1,0 +1,1 @@
+{"claim_satisfied":false,"environment":null,"errors":null,"gate":"PASS_REAL_GPT2_PINNED_REFERENCE_PARITY","observations":null,"predecessor":"PASS_REAL_GPT2_ARTIFACT_LICENSE_FREEZE","predecessor_packet_sha256":"efafe1a29010032871b9258409b2641caf75bf4574576cbdcf672157bfd6b876","schema":"relativity.model-runtime-future-gate/v1","status":"NOT_RUN"}

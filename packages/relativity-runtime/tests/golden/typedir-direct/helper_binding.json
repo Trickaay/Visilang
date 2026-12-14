@@ -1,0 +1,51 @@
+{
+  "schema": "relativity.typedir-direct/v1",
+  "source_id": "helper_binding.rfrk",
+  "shaders": [
+    {
+      "name": "helper_kernel",
+      "stage": "compute",
+      "dispatch_param": "n",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n",
+          "type": "i32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "output_data",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readwrite",
+          "elem_type": "f32",
+          "struct_name": "Output_data",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "direct_data",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readonly",
+          "elem_type": "f32",
+          "struct_name": "Direct_data",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "helper_data",
+          "kind": "field",
+          "binding": 2,
+          "mode": "readonly",
+          "elem_type": "f32",
+          "struct_name": "Helper_data",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) buffer Output_data { float output_data[]; };\nlayout(std430, binding = 1) readonly buffer Direct_data { float direct_data[]; };\nlayout(std430, binding = 2) readonly buffer Helper_data { float helper_data[]; };\n\nlayout(binding = 3) uniform UBO {\n    int n;\n} ubo;\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n)) return;\n    int index_inl1 = int(i);\n    int index_inl2 = index_inl1;\n    float _relativity_inline_result_inl2 = helper_data[index_inl2];\n    float _relativity_inline_result_inl1 = (_relativity_inline_result_inl2 * 2.0);\n    output_data[i] = (direct_data[i] + _relativity_inline_result_inl1);\n}"
+    }
+  ]
+}

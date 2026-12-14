@@ -1,0 +1,208 @@
+{
+  "schema": "relativity.layout-fmm-csr-evidence/v1",
+  "real_fmm_tree": true,
+  "invariants_validated": true,
+  "schema_record": {
+    "kind": "FMM_OCCUPIED_FIXED_DEPTH_OCTREE_CSR_V1",
+    "version": 1,
+    "endian": "little",
+    "cell_order": "LEVEL_ASCENDING_THEN_MORTON_ASCENDING",
+    "particle_order": "LEAF_MORTON_X_Y_Z_ORIGINAL_ID",
+    "cell_morton_scalar": "u32",
+    "parent_scalar": "i32",
+    "offset_scalar": "u32",
+    "index_scalar": "u32",
+    "hierarchy_oracle_scalar": "f64",
+    "core_typed_ir_field_scalars": [],
+    "max_particles": 256,
+    "max_depth": 10,
+    "max_cells": 4096,
+    "max_coefficients": 20,
+    "max_scalar_contributions": 4000000
+  },
+  "artifact": {
+    "particle_count": 4,
+    "depth": 2,
+    "cell_count": 7,
+    "leaf_count": 4,
+    "level_offsets_le": {
+      "hex": "00000000010000000300000007000000",
+      "sha256": "7c1dcfd49925b922e5fd3550eba97b8177032cf82adb9a068eb35adf791c62ab",
+      "size": 16
+    },
+    "cell_morton_le": {
+      "hex": "0000000000000000070000000000000003000000380000003f000000",
+      "sha256": "1de84c6477c763262561e16d3ca58139e94459a9875d9a9f669ad55dd0788994",
+      "size": 28
+    },
+    "parent_i32_le": {
+      "hex": "ffffffff000000000000000001000000010000000200000002000000",
+      "sha256": "77f69303a2cf45734f518820ee502e6c36adcda94ad3bab828e7e4f4570d044b",
+      "size": 28
+    },
+    "child_offsets_le": {
+      "hex": "0000000002000000040000000600000006000000060000000600000006000000",
+      "sha256": "102345c0f9f4a6f42f8ac818c5142257718faf67843183a80cbfd2c91f8b0fc4",
+      "size": 32
+    },
+    "children_u32_le": {
+      "hex": "010000000200000003000000040000000500000006000000",
+      "sha256": "90d856b7ecac90c26898af8a46404297aa0ef65768f62fdf8c3f08294bcbee49",
+      "size": 24
+    },
+    "cell_center_f64_le": {
+      "hex": "909999999999a9bf989999999999b93f909999999999a93fcccccccccccce0bf010000000000d8bf353333333333dbbf343333333333db3f666666666666e23fcccccccccccce03f666666666666e8bf9a9999999999e3bf343333333333e5bf666666666666d2bf9c9999999999c1bf343333333333e5bf000000000000c83f989999999999d53f646666666666d23f343333333333e53f000000000000ea3f666666666666e83f",
+      "sha256": "d5503155ca74282835c6d98cb7028ca20bc96d1a2f3d10450fb625f7396eba8a",
+      "size": 168
+    },
+    "half_width_f64_le": {
+      "hex": "676666666666ee3f676666666666de3f676666666666de3f676666666666ce3f676666666666ce3f676666666666ce3f676666666666ce3f",
+      "sha256": "0e1a7a271a82643e72ec98a9155846d7c7af6404c99d03932a185321614bc97f",
+      "size": 56
+    },
+    "leaf_particle_offsets_le": {
+      "hex": "0000000001000000020000000300000004000000",
+      "sha256": "e528f4309e1413e6bc35aea5d8db8519384d2fcc33f9dd5d1126d73f104cf92a",
+      "size": 20
+    },
+    "leaf_particles_u32_le": {
+      "hex": "00000000020000000300000001000000",
+      "sha256": "7aa877887b42a89e842f39316984e430348fb949c60728da491e02f952a0143d",
+      "size": 16
+    },
+    "physical_to_logical_particle_le": {
+      "hex": "00000000020000000300000001000000",
+      "sha256": "7aa877887b42a89e842f39316984e430348fb949c60728da491e02f952a0143d",
+      "size": 16
+    },
+    "logical_to_physical_particle_le": {
+      "hex": "00000000030000000100000002000000",
+      "sha256": "20a743e052c9d5cfd34446bb42d40e9113bd65a8e43d9e3d108793bf2162f73c",
+      "size": 16
+    },
+    "source_tree_sha256": "63f8b7f28063fe0d578f9b764a6d64ba48bd8e969ddff4c6d550309cfaac4694",
+    "layout_schema_sha256": "b769cc43581bcb9bde322a3d42c7db47500772f45a9604abe51d78283e0f4972",
+    "artifact_sha256": "da45e6762435f3cc9a1dd09b1734b83b18b02160b6601f8b7d720d79bdd16985"
+  },
+  "evidence": {
+    "source_cell_keys": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        56
+      ],
+      [
+        2,
+        63
+      ]
+    ],
+    "level_cell_counts": [
+      1,
+      2,
+      4
+    ],
+    "internal_occupancies": [
+      4,
+      2,
+      2
+    ],
+    "coefficient_count": 20,
+    "scalar_contribution_estimate": 200,
+    "source_tree_sha256": "63f8b7f28063fe0d578f9b764a6d64ba48bd8e969ddff4c6d550309cfaac4694",
+    "layout_schema_sha256": "b769cc43581bcb9bde322a3d42c7db47500772f45a9604abe51d78283e0f4972",
+    "artifact_sha256": "da45e6762435f3cc9a1dd09b1734b83b18b02160b6601f8b7d720d79bdd16985",
+    "dynamic_sparse_allocation": false,
+    "adaptive_mesh_refinement": false,
+    "traversal": false,
+    "native_execution": false,
+    "performance_claim": null
+  },
+  "binary_index": [
+    {
+      "name": "level_offsets_le",
+      "offset": 0,
+      "size": 16,
+      "sha256": "7c1dcfd49925b922e5fd3550eba97b8177032cf82adb9a068eb35adf791c62ab"
+    },
+    {
+      "name": "cell_morton_le",
+      "offset": 16,
+      "size": 28,
+      "sha256": "1de84c6477c763262561e16d3ca58139e94459a9875d9a9f669ad55dd0788994"
+    },
+    {
+      "name": "parent_i32_le",
+      "offset": 44,
+      "size": 28,
+      "sha256": "77f69303a2cf45734f518820ee502e6c36adcda94ad3bab828e7e4f4570d044b"
+    },
+    {
+      "name": "child_offsets_le",
+      "offset": 72,
+      "size": 32,
+      "sha256": "102345c0f9f4a6f42f8ac818c5142257718faf67843183a80cbfd2c91f8b0fc4"
+    },
+    {
+      "name": "children_u32_le",
+      "offset": 104,
+      "size": 24,
+      "sha256": "90d856b7ecac90c26898af8a46404297aa0ef65768f62fdf8c3f08294bcbee49"
+    },
+    {
+      "name": "cell_center_f64_le",
+      "offset": 128,
+      "size": 168,
+      "sha256": "d5503155ca74282835c6d98cb7028ca20bc96d1a2f3d10450fb625f7396eba8a"
+    },
+    {
+      "name": "half_width_f64_le",
+      "offset": 296,
+      "size": 56,
+      "sha256": "0e1a7a271a82643e72ec98a9155846d7c7af6404c99d03932a185321614bc97f"
+    },
+    {
+      "name": "leaf_particle_offsets_le",
+      "offset": 352,
+      "size": 20,
+      "sha256": "e528f4309e1413e6bc35aea5d8db8519384d2fcc33f9dd5d1126d73f104cf92a"
+    },
+    {
+      "name": "leaf_particles_u32_le",
+      "offset": 372,
+      "size": 16,
+      "sha256": "7aa877887b42a89e842f39316984e430348fb949c60728da491e02f952a0143d"
+    },
+    {
+      "name": "physical_to_logical_particle_le",
+      "offset": 388,
+      "size": 16,
+      "sha256": "7aa877887b42a89e842f39316984e430348fb949c60728da491e02f952a0143d"
+    },
+    {
+      "name": "logical_to_physical_particle_le",
+      "offset": 404,
+      "size": 16,
+      "sha256": "20a743e052c9d5cfd34446bb42d40e9113bd65a8e43d9e3d108793bf2162f73c"
+    }
+  ],
+  "binary_sha256": "c7b2cd825e09b7ffe95b9a5e445e65b188f622f013b4534d2155cd9eb3c96b26"
+}

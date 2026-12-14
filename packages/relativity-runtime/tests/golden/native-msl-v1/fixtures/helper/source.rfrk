@@ -1,0 +1,11 @@
+field src: u32[]
+field dst: u32[]
+func read_at(i: u32) -> u32:
+    return src[i]
+func write_at(i: u32, value: u32) -> u32:
+    dst[i] = value
+    return value
+kernel helper(n: i32):
+    for i in range(n):
+        x = read_at(i)
+        y = write_at(i, x)

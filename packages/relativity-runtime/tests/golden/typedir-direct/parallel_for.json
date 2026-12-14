@@ -1,0 +1,45 @@
+{
+  "schema": "relativity.typedir-direct/v1",
+  "source_id": "parallel_for.rfrk",
+  "shaders": [
+    {
+      "name": "parallel_for",
+      "stage": "compute",
+      "dispatch_param": "n",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n",
+          "type": "i32"
+        },
+        {
+          "name": "scale",
+          "type": "f32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "output_values",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readwrite",
+          "elem_type": "f32",
+          "struct_name": "Output_values",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "source_values",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readonly",
+          "elem_type": "f32",
+          "struct_name": "Source_values",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) buffer Output_values { float output_values[]; };\nlayout(std430, binding = 1) readonly buffer Source_values { float source_values[]; };\n\nlayout(binding = 2) uniform UBO {\n    int n;\n    float scale;\n} ubo;\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n)) return;\n    output_values[i] = (source_values[i] * ubo.scale);\n}"
+    }
+  ]
+}

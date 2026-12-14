@@ -1,0 +1,10 @@
+VisiLang Mathematical Reference
+Copyright 2026 Richard Cross
+A Cross Dynamics project.
+
+This distribution derives from the project's bounded mathematical reference
+and adds public documentation, examples, input-refusal fixes and release checks.
+Its algorithms implement standard mathematical operations.
+
+The optional test dependency SymPy is installed separately and is not bundled.
+It is distributed by its authors under its own BSD licence.

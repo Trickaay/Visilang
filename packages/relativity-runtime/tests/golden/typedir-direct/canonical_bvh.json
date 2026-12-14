@@ -1,0 +1,490 @@
+{
+  "schema": "relativity.typedir-direct/v1",
+  "source_id": "canonical_bvh.rfrk",
+  "shaders": [
+    {
+      "name": "scene_bounds",
+      "stage": "compute",
+      "dispatch_param": "n",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n",
+          "type": "i32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "bounds_min",
+          "kind": "fold",
+          "binding": 0,
+          "mode": "readwrite",
+          "elem_type": "vec3",
+          "struct_name": "BoundsMinBits",
+          "combine_op": "min",
+          "identity": [
+            1e+30,
+            1e+30,
+            1e+30
+          ]
+        },
+        {
+          "name": "bounds_max",
+          "kind": "fold",
+          "binding": 1,
+          "mode": "readwrite",
+          "elem_type": "vec3",
+          "struct_name": "BoundsMaxBits",
+          "combine_op": "max",
+          "identity": [
+            -1e+30,
+            -1e+30,
+            -1e+30
+          ]
+        },
+        {
+          "name": "positions",
+          "kind": "field",
+          "binding": 2,
+          "mode": "readonly",
+          "elem_type": "vec4",
+          "struct_name": "Positions",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) buffer BoundsMinBits { uint bounds_min_bits[3]; };\nlayout(std430, binding = 1) buffer BoundsMaxBits { uint bounds_max_bits[3]; };\nlayout(std430, binding = 2) readonly buffer Positions { vec4 positions[]; };\n\nlayout(binding = 3) uniform UBO {\n    int n;\n} ubo;\n\nuint _relativity_float_flip(float f) {\n    uint bits = floatBitsToUint(f);\n    uint mask = -int(bits >> 31) | 0x80000000u;\n    return bits ^ mask;\n}\nfloat _relativity_float_unflip(uint bits) {\n    uint mask = ((bits >> 31) - 1u) | 0x80000000u;\n    return uintBitsToFloat(bits ^ mask);\n}\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n)) return;\n    vec3 _relativity_fold_val_bounds_min = (positions[i].xyz - positions[i].w);\n    atomicMin(bounds_min_bits[0], _relativity_float_flip(_relativity_fold_val_bounds_min.x));\n    atomicMin(bounds_min_bits[1], _relativity_float_flip(_relativity_fold_val_bounds_min.y));\n    atomicMin(bounds_min_bits[2], _relativity_float_flip(_relativity_fold_val_bounds_min.z));\n    vec3 _relativity_fold_val_bounds_max = (positions[i].xyz + positions[i].w);\n    atomicMax(bounds_max_bits[0], _relativity_float_flip(_relativity_fold_val_bounds_max.x));\n    atomicMax(bounds_max_bits[1], _relativity_float_flip(_relativity_fold_val_bounds_max.y));\n    atomicMax(bounds_max_bits[2], _relativity_float_flip(_relativity_fold_val_bounds_max.z));\n}"
+    },
+    {
+      "name": "morton_encode",
+      "stage": "compute",
+      "dispatch_param": "n",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n",
+          "type": "i32"
+        },
+        {
+          "name": "scene_min",
+          "type": "vec3"
+        },
+        {
+          "name": "scene_scale",
+          "type": "f32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "positions",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readonly",
+          "elem_type": "vec4",
+          "struct_name": "Positions",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "morton",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readwrite",
+          "elem_type": "u32",
+          "struct_name": "Morton",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "prim_index",
+          "kind": "field",
+          "binding": 2,
+          "mode": "readwrite",
+          "elem_type": "i32",
+          "struct_name": "Prim_index",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) readonly buffer Positions { vec4 positions[]; };\nlayout(std430, binding = 1) buffer Morton { uint morton[]; };\nlayout(std430, binding = 2) buffer Prim_index { int prim_index[]; };\n\nlayout(binding = 3) uniform UBO {\n    int n;\n    vec3 scene_min;\n    float scene_scale;\n} ubo;\n\nuint expand_bits(uint v) {\n    v = ((v * 65537u) & 4278190335u);\n    v = ((v * 257u) & 251719695u);\n    v = ((v * 17u) & 3272356035u);\n    v = ((v * 5u) & 1227133513u);\n    return v;\n}\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n)) return;\n    vec3 p = ((positions[i].xyz - ubo.scene_min) * ubo.scene_scale);\n    uint x = uint(clamp(p.x, 0.0, 1023.0));\n    uint y = uint(clamp(p.y, 0.0, 1023.0));\n    uint z = uint(clamp(p.z, 0.0, 1023.0));\n    morton[i] = (((expand_bits(x) << 2) | (expand_bits(y) << 1)) | expand_bits(z));\n    prim_index[i] = int(i);\n}"
+    },
+    {
+      "name": "radix_sort_pass",
+      "stage": "compute",
+      "dispatch_param": "one",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "one",
+          "type": "i32"
+        },
+        {
+          "name": "n",
+          "type": "i32"
+        },
+        {
+          "name": "shift",
+          "type": "i32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "hist",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readwrite",
+          "elem_type": "u32",
+          "struct_name": "Hist",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "morton",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readonly",
+          "elem_type": "u32",
+          "struct_name": "Morton",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "prefix",
+          "kind": "field",
+          "binding": 2,
+          "mode": "readwrite",
+          "elem_type": "u32",
+          "struct_name": "Prefix",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "morton_tmp",
+          "kind": "field",
+          "binding": 3,
+          "mode": "readwrite",
+          "elem_type": "u32",
+          "struct_name": "Morton_tmp",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "prim_index_tmp",
+          "kind": "field",
+          "binding": 4,
+          "mode": "readwrite",
+          "elem_type": "i32",
+          "struct_name": "Prim_index_tmp",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "prim_index",
+          "kind": "field",
+          "binding": 5,
+          "mode": "readonly",
+          "elem_type": "i32",
+          "struct_name": "Prim_index",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) buffer Hist { uint hist[]; };\nlayout(std430, binding = 1) readonly buffer Morton { uint morton[]; };\nlayout(std430, binding = 2) buffer Prefix { uint prefix[]; };\nlayout(std430, binding = 3) buffer Morton_tmp { uint morton_tmp[]; };\nlayout(std430, binding = 4) buffer Prim_index_tmp { int prim_index_tmp[]; };\nlayout(std430, binding = 5) readonly buffer Prim_index { int prim_index[]; };\n\nlayout(binding = 6) uniform UBO {\n    int one;\n    int n;\n    int shift;\n} ubo;\n\nvoid main() {\n    uint t = gl_GlobalInvocationID.x;\n    if (t >= uint(ubo.one)) return;\n    for (int b = 0; b < int(256); b++) {\n        hist[b] = 0u;\n    }\n    for (int i = 0; i < int(ubo.n); i++) {\n        uint key = ((morton[i] >> uint(ubo.shift)) & 255u);\n        hist[key] = (hist[key] + 1u);\n    }\n    uint sum = 0u;\n    for (int b = 0; b < int(256); b++) {\n        prefix[b] = sum;\n        sum = (sum + hist[b]);\n    }\n    for (int i = 0; i < int(ubo.n); i++) {\n        uint key = ((morton[i] >> uint(ubo.shift)) & 255u);\n        uint r = prefix[key];\n        prefix[key] = (r + 1u);\n        morton_tmp[r] = morton[i];\n        prim_index_tmp[r] = prim_index[i];\n    }\n}"
+    },
+    {
+      "name": "karras_build",
+      "stage": "compute",
+      "dispatch_param": "n_internal",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n",
+          "type": "i32"
+        },
+        {
+          "name": "n_internal",
+          "type": "i32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "morton",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readonly",
+          "elem_type": "u32",
+          "struct_name": "Morton",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_left",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readwrite",
+          "elem_type": "i32",
+          "struct_name": "Bvh_left",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_right",
+          "kind": "field",
+          "binding": 2,
+          "mode": "readwrite",
+          "elem_type": "i32",
+          "struct_name": "Bvh_right",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) readonly buffer Morton { uint morton[]; };\nlayout(std430, binding = 1) buffer Bvh_left { int bvh_left[]; };\nlayout(std430, binding = 2) buffer Bvh_right { int bvh_right[]; };\n\nlayout(binding = 3) uniform UBO {\n    int n;\n    int n_internal;\n} ubo;\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n_internal)) return;\n    int ii = int(i);\n    int a_inl1 = ii;\n    int b_inl1 = (ii + 1);\n    int n_inl1 = ubo.n;\n    int result_inl1 = (-1);\n    if (((b_inl1 >= 0) && (b_inl1 < n_inl1))) {\n        uint ca_inl1 = morton[a_inl1];\n        uint cb_inl1 = morton[b_inl1];\n        uint x_inl1 = (ca_inl1 ^ cb_inl1);\n        result_inl1 = 32;\n        if ((x_inl1 != 0)) {\n            result_inl1 = int((31u - uint(findMSB(x_inl1))));\n        }\n    }\n    int _relativity_inline_result_inl1 = result_inl1;\n    int d1 = _relativity_inline_result_inl1;\n    int a_inl2 = ii;\n    int b_inl2 = (ii - 1);\n    int n_inl2 = ubo.n;\n    int result_inl2 = (-1);\n    if (((b_inl2 >= 0) && (b_inl2 < n_inl2))) {\n        uint ca_inl2 = morton[a_inl2];\n        uint cb_inl2 = morton[b_inl2];\n        uint x_inl2 = (ca_inl2 ^ cb_inl2);\n        result_inl2 = 32;\n        if ((x_inl2 != 0)) {\n            result_inl2 = int((31u - uint(findMSB(x_inl2))));\n        }\n    }\n    int _relativity_inline_result_inl2 = result_inl2;\n    int d2 = _relativity_inline_result_inl2;\n    int dir = 1;\n    if ((d2 > d1)) {\n        dir = (-1);\n    }\n    int a_inl3 = ii;\n    int b_inl3 = (ii - dir);\n    int n_inl3 = ubo.n;\n    int result_inl3 = (-1);\n    if (((b_inl3 >= 0) && (b_inl3 < n_inl3))) {\n        uint ca_inl3 = morton[a_inl3];\n        uint cb_inl3 = morton[b_inl3];\n        uint x_inl3 = (ca_inl3 ^ cb_inl3);\n        result_inl3 = 32;\n        if ((x_inl3 != 0)) {\n            result_inl3 = int((31u - uint(findMSB(x_inl3))));\n        }\n    }\n    int _relativity_inline_result_inl3 = result_inl3;\n    int delta_min = _relativity_inline_result_inl3;\n    int l = 0;\n    for (int k = 0; k < int(ubo.n); k++) {\n        int candidate = (l + 1);\n        int a_inl4 = ii;\n        int b_inl4 = (ii + (candidate * dir));\n        int n_inl4 = ubo.n;\n        int result_inl4 = (-1);\n        if (((b_inl4 >= 0) && (b_inl4 < n_inl4))) {\n            uint ca_inl4 = morton[a_inl4];\n            uint cb_inl4 = morton[b_inl4];\n            uint x_inl4 = (ca_inl4 ^ cb_inl4);\n            result_inl4 = 32;\n            if ((x_inl4 != 0)) {\n                result_inl4 = int((31u - uint(findMSB(x_inl4))));\n            }\n        }\n        int _relativity_inline_result_inl4 = result_inl4;\n        if ((_relativity_inline_result_inl4 > delta_min)) {\n            l = candidate;\n        }\n    }\n    int j = (ii + (l * dir));\n    int a_inl5 = ii;\n    int b_inl5 = j;\n    int n_inl5 = ubo.n;\n    int result_inl5 = (-1);\n    if (((b_inl5 >= 0) && (b_inl5 < n_inl5))) {\n        uint ca_inl5 = morton[a_inl5];\n        uint cb_inl5 = morton[b_inl5];\n        uint x_inl5 = (ca_inl5 ^ cb_inl5);\n        result_inl5 = 32;\n        if ((x_inl5 != 0)) {\n            result_inl5 = int((31u - uint(findMSB(x_inl5))));\n        }\n    }\n    int _relativity_inline_result_inl5 = result_inl5;\n    int delta_node = _relativity_inline_result_inl5;\n    int s = 0;\n    for (int k = 0; k < int(l); k++) {\n        int candidate_s = (s + 1);\n        int a_inl6 = ii;\n        int b_inl6 = (ii + (candidate_s * dir));\n        int n_inl6 = ubo.n;\n        int result_inl6 = (-1);\n        if (((b_inl6 >= 0) && (b_inl6 < n_inl6))) {\n            uint ca_inl6 = morton[a_inl6];\n            uint cb_inl6 = morton[b_inl6];\n            uint x_inl6 = (ca_inl6 ^ cb_inl6);\n            result_inl6 = 32;\n            if ((x_inl6 != 0)) {\n                result_inl6 = int((31u - uint(findMSB(x_inl6))));\n            }\n        }\n        int _relativity_inline_result_inl6 = result_inl6;\n        if ((_relativity_inline_result_inl6 > delta_node)) {\n            s = candidate_s;\n        }\n    }\n    int gamma = (ii + (s * dir));\n    if ((dir < 0)) {\n        gamma = (gamma - 1);\n    }\n    int lo = ii;\n    int hi = j;\n    if ((j < ii)) {\n        lo = j;\n        hi = ii;\n    }\n    int left_idx = (ubo.n + gamma);\n    if ((gamma == lo)) {\n        left_idx = gamma;\n    }\n    int right_idx = ((ubo.n + gamma) + 1);\n    if (((gamma + 1) == hi)) {\n        right_idx = (gamma + 1);\n    }\n    int node_idx = (ubo.n + ii);\n    bvh_left[node_idx] = left_idx;\n    bvh_right[node_idx] = right_idx;\n}"
+    },
+    {
+      "name": "init_leaves",
+      "stage": "compute",
+      "dispatch_param": "n",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n",
+          "type": "i32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "bvh_left",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readwrite",
+          "elem_type": "i32",
+          "struct_name": "Bvh_left",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_right",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readwrite",
+          "elem_type": "i32",
+          "struct_name": "Bvh_right",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) buffer Bvh_left { int bvh_left[]; };\nlayout(std430, binding = 1) buffer Bvh_right { int bvh_right[]; };\n\nlayout(binding = 2) uniform UBO {\n    int n;\n} ubo;\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n)) return;\n    bvh_left[i] = (-1);\n    bvh_right[i] = (-1);\n}"
+    },
+    {
+      "name": "bounds_build_iter",
+      "stage": "compute",
+      "dispatch_param": "n2",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n2",
+          "type": "i32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "bvh_left",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readonly",
+          "elem_type": "i32",
+          "struct_name": "Bvh_left",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "positions",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readonly",
+          "elem_type": "vec4",
+          "struct_name": "Positions",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_bmin",
+          "kind": "field",
+          "binding": 2,
+          "mode": "readwrite",
+          "elem_type": "vec3",
+          "struct_name": "Bvh_bmin",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_bmax",
+          "kind": "field",
+          "binding": 3,
+          "mode": "readwrite",
+          "elem_type": "vec3",
+          "struct_name": "Bvh_bmax",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_right",
+          "kind": "field",
+          "binding": 4,
+          "mode": "readonly",
+          "elem_type": "i32",
+          "struct_name": "Bvh_right",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) readonly buffer Bvh_left { int bvh_left[]; };\nlayout(std430, binding = 1) readonly buffer Positions { vec4 positions[]; };\nlayout(std430, binding = 2) buffer Bvh_bmin { vec3 bvh_bmin[]; };\nlayout(std430, binding = 3) buffer Bvh_bmax { vec3 bvh_bmax[]; };\nlayout(std430, binding = 4) readonly buffer Bvh_right { int bvh_right[]; };\n\nlayout(binding = 5) uniform UBO {\n    int n2;\n} ubo;\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n2)) return;\n    if ((bvh_left[i] < 0)) {\n        vec3 p = positions[i].xyz;\n        float r = positions[i].w;\n        bvh_bmin[i] = (p - vec3(r, r, r));\n        bvh_bmax[i] = (p + vec3(r, r, r));\n    } else {\n        int l = bvh_left[i];\n        int rr = bvh_right[i];\n        bvh_bmin[i] = min(bvh_bmin[l], bvh_bmin[rr]);\n        bvh_bmax[i] = max(bvh_bmax[l], bvh_bmax[rr]);\n    }\n}"
+    },
+    {
+      "name": "escape_index_iter",
+      "stage": "compute",
+      "dispatch_param": "n2",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n2",
+          "type": "i32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "bvh_left",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readonly",
+          "elem_type": "i32",
+          "struct_name": "Bvh_left",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_right",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readonly",
+          "elem_type": "i32",
+          "struct_name": "Bvh_right",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_escape",
+          "kind": "field",
+          "binding": 2,
+          "mode": "readwrite",
+          "elem_type": "i32",
+          "struct_name": "Bvh_escape",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) readonly buffer Bvh_left { int bvh_left[]; };\nlayout(std430, binding = 1) readonly buffer Bvh_right { int bvh_right[]; };\nlayout(std430, binding = 2) buffer Bvh_escape { int bvh_escape[]; };\n\nlayout(binding = 3) uniform UBO {\n    int n2;\n} ubo;\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n2)) return;\n    if ((bvh_left[i] >= 0)) {\n        int l = bvh_left[i];\n        int rr = bvh_right[i];\n        bvh_escape[rr] = bvh_escape[i];\n        bvh_escape[l] = rr;\n    }\n}"
+    },
+    {
+      "name": "raytrace",
+      "stage": "fragment",
+      "dispatch_param": null,
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n2",
+          "type": "i32"
+        },
+        {
+          "name": "root",
+          "type": "i32"
+        },
+        {
+          "name": "cam_pos",
+          "type": "vec3"
+        },
+        {
+          "name": "cam_forward",
+          "type": "vec3"
+        },
+        {
+          "name": "cam_right",
+          "type": "vec3"
+        },
+        {
+          "name": "cam_up",
+          "type": "vec3"
+        },
+        {
+          "name": "aspect",
+          "type": "f32"
+        },
+        {
+          "name": "tan_half_fov",
+          "type": "f32"
+        },
+        {
+          "name": "width",
+          "type": "f32"
+        },
+        {
+          "name": "height",
+          "type": "f32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "bvh_bmin",
+          "kind": "field",
+          "binding": 0,
+          "mode": "readonly",
+          "elem_type": "vec3",
+          "struct_name": "Bvh_bmin",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_bmax",
+          "kind": "field",
+          "binding": 1,
+          "mode": "readonly",
+          "elem_type": "vec3",
+          "struct_name": "Bvh_bmax",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_left",
+          "kind": "field",
+          "binding": 2,
+          "mode": "readonly",
+          "elem_type": "i32",
+          "struct_name": "Bvh_left",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "positions",
+          "kind": "field",
+          "binding": 3,
+          "mode": "readonly",
+          "elem_type": "vec4",
+          "struct_name": "Positions",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "bvh_escape",
+          "kind": "field",
+          "binding": 4,
+          "mode": "readonly",
+          "elem_type": "i32",
+          "struct_name": "Bvh_escape",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\n\nlayout(std430, binding = 0) readonly buffer Bvh_bmin { vec3 bvh_bmin[]; };\nlayout(std430, binding = 1) readonly buffer Bvh_bmax { vec3 bvh_bmax[]; };\nlayout(std430, binding = 2) readonly buffer Bvh_left { int bvh_left[]; };\nlayout(std430, binding = 3) readonly buffer Positions { vec4 positions[]; };\nlayout(std430, binding = 4) readonly buffer Bvh_escape { int bvh_escape[]; };\n\nlayout(binding = 5) uniform UBO {\n    int n2;\n    int root;\n    vec3 cam_pos;\n    vec3 cam_forward;\n    vec3 cam_right;\n    vec3 cam_up;\n    float aspect;\n    float tan_half_fov;\n    float width;\n    float height;\n} ubo;\n\nint hits_aabb(vec3 ro, vec3 rd, vec3 bmin, vec3 bmax) {\n    vec3 t1 = ((bmin - ro) / rd);\n    vec3 t2 = ((bmax - ro) / rd);\n    vec3 tmin_v = min(t1, t2);\n    vec3 tmax_v = max(t1, t2);\n    float t_enter = max(max(tmin_v.x, tmin_v.y), tmin_v.z);\n    float t_exit = min(min(tmax_v.x, tmax_v.y), tmax_v.z);\n    int result = 0;\n    if (((t_exit >= t_enter) && (t_exit > 0.0))) {\n        result = 1;\n    }\n    return result;\n}\n\nfloat ray_sphere_t(vec3 ro, vec3 rd, vec3 center, float radius) {\n    vec3 oc = (ro - center);\n    float b = dot(oc, rd);\n    float c = (dot(oc, oc) - (radius * radius));\n    float disc = ((b * b) - c);\n    float result = (-1.0);\n    if ((disc >= 0.0)) {\n        float sq = sqrt(disc);\n        float t0 = ((-b) - sq);\n        float t1 = ((-b) + sq);\n        if ((t0 >= 0.0)) {\n            result = t0;\n        } else {\n            if ((t1 >= 0.0)) {\n                result = t1;\n            }\n        }\n    }\n    return result;\n}\n\nlayout(location = 0) out vec4 FragColor;\n\nvoid main() {\n    vec2 frag_coord = gl_FragCoord.xy;\n    vec3 out_color = vec3(0.0);\n    float u = (((frag_coord.x / ubo.width) * 2.0) - 1.0);\n    float v = (1.0 - ((frag_coord.y / ubo.height) * 2.0));\n    float px = ((u * ubo.aspect) * ubo.tan_half_fov);\n    float py = (v * ubo.tan_half_fov);\n    vec3 ray_dir = normalize(((ubo.cam_forward + (ubo.cam_right * px)) + (ubo.cam_up * py)));\n    int idx = ubo.root;\n    float closest_t = 1e+30;\n    vec3 hit_color = vec3(0.02, 0.02, 0.05);\n    for (int k = 0; k < int(ubo.n2); k++) {\n        if ((idx >= 0)) {\n            vec3 bmin = bvh_bmin[idx];\n            vec3 bmax = bvh_bmax[idx];\n            int is_hit = hits_aabb(ubo.cam_pos, ray_dir, bmin, bmax);\n            if ((is_hit == 1)) {\n                if ((bvh_left[idx] < 0)) {\n                    float t = ray_sphere_t(ubo.cam_pos, ray_dir, positions[idx].xyz, positions[idx].w);\n                    if ((t >= 0.0)) {\n                        if ((t < closest_t)) {\n                            closest_t = t;\n                            vec3 hit_pos = (ubo.cam_pos + (ray_dir * t));\n                            vec3 hit_normal = normalize((hit_pos - positions[idx].xyz));\n                            hit_color = ((hit_normal * 0.5) + vec3(0.5, 0.5, 0.5));\n                        }\n                    }\n                    idx = bvh_escape[idx];\n                } else {\n                    idx = bvh_left[idx];\n                }\n            } else {\n                idx = bvh_escape[idx];\n            }\n        }\n    }\n    out_color = hit_color;\n    FragColor = vec4(out_color, 1.0);\n}"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+field hist: u32[]
+field prefix: u32[]
+
+kernel radix_bucket_offsets_scan_v1(count: u32):
+    scan exclusive input=hist output=prefix count=count operator=add type=u32 identity=0u scope=dispatch order=forward initialization=identity

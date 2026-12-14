@@ -1,0 +1,51 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct UBO
+{
+    uint count;
+};
+
+struct Occupancy
+{
+    uint occupancy[1];
+};
+
+struct Active_cell_ids
+{
+    uint active_cell_ids[1];
+};
+
+struct Candidate_cell_ids
+{
+    uint candidate_cell_ids[1];
+};
+
+struct Active_count
+{
+    uint active_count[1];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(64u, 1u, 1u);
+
+kernel void main0(constant UBO& ubo [[buffer(0)]], device Occupancy& _41 [[buffer(1)]], device Active_cell_ids& _53 [[buffer(2)]], device Candidate_cell_ids& _58 [[buffer(3)]], device Active_count& _71 [[buffer(4)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    if (gl_GlobalInvocationID.x != 0u)
+    {
+        return;
+    }
+    uint emitted = 0u;
+    for (uint i = 0u; i < ubo.count; i++)
+    {
+        uint selector = _41.occupancy[i];
+        if (selector != 0u)
+        {
+            _53.active_cell_ids[emitted] = _58.candidate_cell_ids[i];
+            emitted++;
+        }
+    }
+    _71.active_count[0] = emitted;
+}
+

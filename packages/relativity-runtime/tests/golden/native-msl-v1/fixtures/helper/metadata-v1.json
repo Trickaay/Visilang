@@ -1,0 +1,151 @@
+{
+  "schema": "relativity.native-msl-source/v1",
+  "route": "typed-ir-direct-native-msl-v1",
+  "source_id": "native-msl/evidence-helper.rfrk",
+  "entry_id": "e0",
+  "typed_ir_dump": "{\"capabilities\":[\"poc0\",\"legacy_fold\"],\"entries\":[{\"body\":[{\"body\":[{\"effects\":[{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"}}],\"id\":{\"kind\":\"NodeId\",\"value\":\"n10\"},\"kind\":\"Let\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q3\"},\"symbol\":{\"display_name\":\"x\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s5\"},\"kind\":\"local\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q3\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},\"value\":{\"arguments\":[{\"id\":{\"kind\":\"NodeId\",\"value\":\"n12\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s4\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}],\"function\":{\"kind\":\"FunctionId\",\"value\":\"f0\"},\"id\":{\"kind\":\"NodeId\",\"value\":\"n11\"},\"kind\":\"Call\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}},{\"effects\":[{\"kind\":\"Effect\",\"mode\":\"write\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"}}],\"id\":{\"kind\":\"NodeId\",\"value\":\"n13\"},\"kind\":\"Let\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q3\"},\"symbol\":{\"display_name\":\"y\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s6\"},\"kind\":\"local\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q3\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},\"value\":{\"arguments\":[{\"id\":{\"kind\":\"NodeId\",\"value\":\"n15\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s4\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},{\"id\":{\"kind\":\"NodeId\",\"value\":\"n16\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s5\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}],\"function\":{\"kind\":\"FunctionId\",\"value\":\"f1\"},\"id\":{\"kind\":\"NodeId\",\"value\":\"n14\"},\"kind\":\"Call\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}}],\"body_scope\":{\"kind\":\"ScopeId\",\"value\":\"q3\"},\"count\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n9\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s3\"},\"type\":{\"element\":null,\"kind\":\"i32\",\"rank\":null}},\"effects\":[{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"}},{\"kind\":\"Effect\",\"mode\":\"write\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"}}],\"id\":{\"kind\":\"NodeId\",\"value\":\"n8\"},\"index\":{\"display_name\":\"i\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s4\"},\"kind\":\"loop_index\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q3\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},\"kind\":\"ParallelFor\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q2\"}}],\"display_name\":\"helper\",\"effects\":[{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"}},{\"kind\":\"Effect\",\"mode\":\"write\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"}}],\"id\":{\"kind\":\"EntryId\",\"value\":\"e0\"},\"kind\":\"Entry\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parameters\":[{\"display_name\":\"n\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s3\"},\"kind\":\"parameter\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q2\"},\"type\":{\"element\":null,\"kind\":\"i32\",\"rank\":null}}],\"protocol\":{\"dispatch_symbol\":{\"kind\":\"SymbolId\",\"value\":\"s3\"},\"kind\":\"ComputeProtocol\",\"local_size\":[64,1,1]},\"resource_order\":[{\"kind\":\"ResourceId\",\"value\":\"r0\"},{\"kind\":\"ResourceId\",\"value\":\"r1\"}],\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q2\"},\"stage\":\"compute\"}],\"functions\":[{\"body\":[{\"effects\":[{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"}}],\"id\":{\"kind\":\"NodeId\",\"value\":\"n0\"},\"kind\":\"Return\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q0\"},\"value\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n1\"},\"index\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n2\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s0\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},\"kind\":\"Load\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}}],\"display_name\":\"read_at\",\"effects\":[{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"}}],\"id\":{\"kind\":\"FunctionId\",\"value\":\"f0\"},\"kind\":\"Function\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parameters\":[{\"display_name\":\"i\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s0\"},\"kind\":\"parameter\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q0\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}],\"resource_order\":[{\"kind\":\"ResourceId\",\"value\":\"r0\"}],\"return_type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q0\"}},{\"body\":[{\"effects\":[{\"kind\":\"Effect\",\"mode\":\"write\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"}}],\"id\":{\"kind\":\"NodeId\",\"value\":\"n3\"},\"index\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n5\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s1\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},\"kind\":\"Store\",\"operator\":null,\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"value\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n4\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s2\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}},{\"effects\":[],\"id\":{\"kind\":\"NodeId\",\"value\":\"n6\"},\"kind\":\"Return\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"value\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n7\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s2\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}}],\"display_name\":\"write_at\",\"effects\":[{\"kind\":\"Effect\",\"mode\":\"write\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"}}],\"id\":{\"kind\":\"FunctionId\",\"value\":\"f1\"},\"kind\":\"Function\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parameters\":[{\"display_name\":\"i\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s1\"},\"kind\":\"parameter\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},{\"display_name\":\"value\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s2\"},\"kind\":\"parameter\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}}],\"resource_order\":[{\"kind\":\"ResourceId\",\"value\":\"r1\"}],\"return_type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q1\"}}],\"kind\":\"IRModule\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"resources\":[{\"combine_operator\":null,\"component_count\":null,\"display_name\":\"src\",\"host_initialized\":false,\"id\":{\"kind\":\"ResourceId\",\"value\":\"r0\"},\"identity\":null,\"kind\":\"field\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"type\":{\"element\":{\"element\":null,\"kind\":\"u32\",\"rank\":null},\"kind\":\"buffer\",\"rank\":1}},{\"combine_operator\":null,\"component_count\":null,\"display_name\":\"dst\",\"host_initialized\":false,\"id\":{\"kind\":\"ResourceId\",\"value\":\"r1\"},\"identity\":null,\"kind\":\"field\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"type\":{\"element\":{\"element\":null,\"kind\":\"u32\",\"rank\":null},\"kind\":\"buffer\",\"rank\":1}}],\"scopes\":[{\"id\":{\"kind\":\"ScopeId\",\"value\":\"q0\"},\"kind\":\"ScopeDecl\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parent\":null},{\"id\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"kind\":\"ScopeDecl\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parent\":null},{\"id\":{\"kind\":\"ScopeId\",\"value\":\"q2\"},\"kind\":\"ScopeDecl\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parent\":null},{\"id\":{\"kind\":\"ScopeId\",\"value\":\"q3\"},\"kind\":\"ScopeDecl\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parent\":{\"kind\":\"ScopeId\",\"value\":\"q2\"}}],\"source_id\":\"native-msl/evidence-helper.rfrk\"}\n",
+  "typed_ir_sha256": "4b17792cfa4387d2362c0cc2d691fb6fca902ae89d482ce5b3165473c2a98963",
+  "msl_source": "#include <metal_stdlib>\nusing namespace metal;\n\nstruct UBO {\n    int p_7333;\n    uchar _pad0[12];\n};\n\nstruct B_r0 {\n    uint data[1];\n};\n\nstruct B_r1 {\n    uint data[1];\n};\n\nuint fn_f0(uint v_s0, const device B_r0& buf_r0) {\n    uint t_6e32 = v_s0;\n    uint t_6e31 = buf_r0.data[t_6e32];\n    return t_6e31;\n}\n\nuint fn_f1(uint v_s1, uint v_s2, device B_r1& buf_r1) {\n    uint t_6e34 = v_s2;\n    uint t_6e35 = v_s1;\n    buf_r1.data[t_6e35] = t_6e34;\n    uint t_6e37 = v_s2;\n    return t_6e37;\n}\n\nkernel void main0(constant UBO& ubo [[buffer(0)]], const device B_r0& buf_r0 [[buffer(1)]], device B_r1& buf_r1 [[buffer(2)]], uint3 gid [[thread_position_in_grid]]) {\n    int s_7334 = int(gid.x);\n    if (s_7334 < 0 || s_7334 >= ubo.p_7333) {\n        return;\n    }\n    uint t_6e3132 = s_7334;\n    uint t_6e3131 = fn_f0(t_6e3132, buf_r0);\n    uint v_n10 = t_6e3131;\n    uint t_6e3135 = s_7334;\n    uint t_6e3136 = v_n10;\n    uint t_6e3134 = fn_f1(t_6e3135, t_6e3136, buf_r1);\n    uint v_n13 = t_6e3134;\n}\n",
+  "msl_utf8": {
+    "length": 998,
+    "sha256": "7c0229c729758205ce13a4e687d4cf257b6c3474b771638d3011f45a037224ec"
+  },
+  "logical_resource_order": [
+    "r0",
+    "r1"
+  ],
+  "uniform_members": [
+    {
+      "parameter_id": "s3",
+      "type": "i32",
+      "offset": 0,
+      "size": 4,
+      "alignment": 4,
+      "msl_type": "int"
+    }
+  ],
+  "uniform_total_size": 16,
+  "resources": [
+    {
+      "resource_id": "r0",
+      "logical_index": 0,
+      "semantic_mode": "read",
+      "element_type": "u32",
+      "element_stride": 4,
+      "metal_category": "readonly",
+      "metal_index": 1,
+      "sdl_category": "readonly",
+      "sdl_slot": 0,
+      "msl_element_type": "uint"
+    },
+    {
+      "resource_id": "r1",
+      "logical_index": 1,
+      "semantic_mode": "write",
+      "element_type": "u32",
+      "element_stride": 4,
+      "metal_category": "readwrite",
+      "metal_index": 2,
+      "sdl_category": "readwrite",
+      "sdl_slot": 0,
+      "msl_element_type": "uint"
+    }
+  ],
+  "dispatch": {
+    "count_parameter_id": "s3",
+    "local_size": [
+      64,
+      1,
+      1
+    ],
+    "host_plan": "plan_native_msl_dispatch_v1",
+    "zero_count_policy": "no-dispatch",
+    "padded_lane_guard": "signed-index-before-access"
+  },
+  "uniform_pads": [
+    {
+      "name": "_pad0",
+      "offset": 4,
+      "size": 12,
+      "alignment": 1,
+      "msl_type": "uchar"
+    }
+  ],
+  "emitted_operations": [
+    {
+      "node_id": "n2",
+      "operation": "value_ref",
+      "temporary": "t_6e32"
+    },
+    {
+      "node_id": "n1",
+      "operation": "load",
+      "temporary": "t_6e31"
+    },
+    {
+      "node_id": "n0",
+      "operation": "return",
+      "temporary": ""
+    },
+    {
+      "node_id": "n4",
+      "operation": "value_ref",
+      "temporary": "t_6e34"
+    },
+    {
+      "node_id": "n5",
+      "operation": "value_ref",
+      "temporary": "t_6e35"
+    },
+    {
+      "node_id": "n3",
+      "operation": "store_write",
+      "temporary": ""
+    },
+    {
+      "node_id": "n7",
+      "operation": "value_ref",
+      "temporary": "t_6e37"
+    },
+    {
+      "node_id": "n6",
+      "operation": "return",
+      "temporary": ""
+    },
+    {
+      "node_id": "n12",
+      "operation": "value_ref",
+      "temporary": "t_6e3132"
+    },
+    {
+      "node_id": "n11",
+      "operation": "call",
+      "temporary": "t_6e3131"
+    },
+    {
+      "node_id": "n10",
+      "operation": "let",
+      "temporary": ""
+    },
+    {
+      "node_id": "n15",
+      "operation": "value_ref",
+      "temporary": "t_6e3135"
+    },
+    {
+      "node_id": "n16",
+      "operation": "value_ref",
+      "temporary": "t_6e3136"
+    },
+    {
+      "node_id": "n14",
+      "operation": "call",
+      "temporary": "t_6e3134"
+    },
+    {
+      "node_id": "n13",
+      "operation": "let",
+      "temporary": ""
+    }
+  ]
+}

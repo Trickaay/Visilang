@@ -1,0 +1,5 @@
+field positions: vec4[]
+kernel scene_bounds_reduce_v1(n: i32):
+    reduce i in range(n) ordering=unordered:
+        bounds_min: vec3 = min(identity=vec3(+inf, +inf, +inf)) of positions[i].xyz - positions[i].w
+        bounds_max: vec3 = max(identity=vec3(-inf, -inf, -inf)) of positions[i].xyz + positions[i].w

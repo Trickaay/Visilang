@@ -1,0 +1,43 @@
+#include <metal_stdlib>
+using namespace metal;
+
+struct UBO {
+    int p_7333;
+    uchar _pad0[12];
+};
+
+struct B_r0 {
+    uint data[1];
+};
+
+struct B_r1 {
+    uint data[1];
+};
+
+uint fn_f0(uint v_s0, const device B_r0& buf_r0) {
+    uint t_6e32 = v_s0;
+    uint t_6e31 = buf_r0.data[t_6e32];
+    return t_6e31;
+}
+
+uint fn_f1(uint v_s1, uint v_s2, device B_r1& buf_r1) {
+    uint t_6e34 = v_s2;
+    uint t_6e35 = v_s1;
+    buf_r1.data[t_6e35] = t_6e34;
+    uint t_6e37 = v_s2;
+    return t_6e37;
+}
+
+kernel void main0(constant UBO& ubo [[buffer(0)]], const device B_r0& buf_r0 [[buffer(1)]], device B_r1& buf_r1 [[buffer(2)]], uint3 gid [[thread_position_in_grid]]) {
+    int s_7334 = int(gid.x);
+    if (s_7334 < 0 || s_7334 >= ubo.p_7333) {
+        return;
+    }
+    uint t_6e3132 = s_7334;
+    uint t_6e3131 = fn_f0(t_6e3132, buf_r0);
+    uint v_n10 = t_6e3131;
+    uint t_6e3135 = s_7334;
+    uint t_6e3136 = v_n10;
+    uint t_6e3134 = fn_f1(t_6e3135, t_6e3136, buf_r1);
+    uint v_n13 = t_6e3134;
+}

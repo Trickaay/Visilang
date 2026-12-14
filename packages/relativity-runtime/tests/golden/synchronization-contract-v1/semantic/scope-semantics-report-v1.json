@@ -1,0 +1,68 @@
+{
+  "schema": "relativity.synchronization-decoded-scope-semantics-report/v1",
+  "local_size": [
+    64,
+    1,
+    1
+  ],
+  "phase_order": [
+    "ordinary_stores",
+    "memory_barrier_0",
+    "control_barrier_0",
+    "atomic_add",
+    "memory_barrier_1",
+    "control_barrier_1",
+    "ordinary_loads"
+  ],
+  "memory_barriers": [
+    [
+      "Device",
+      "AcquireRelease|WorkgroupMemory"
+    ],
+    [
+      "Device",
+      "AcquireRelease|WorkgroupMemory"
+    ]
+  ],
+  "control_barriers": [
+    [
+      "Workgroup",
+      "Workgroup",
+      "AcquireRelease|WorkgroupMemory"
+    ],
+    [
+      "Workgroup",
+      "Workgroup",
+      "AcquireRelease|WorkgroupMemory"
+    ]
+  ],
+  "atomic_adds": [
+    [
+      "Device",
+      "Relaxed",
+      "Workgroup",
+      "u32",
+      false
+    ]
+  ],
+  "pointer_storage_class": "Workgroup",
+  "device_scope_interpretation": "Device-scope conservative mapping over Workgroup storage; not evidence of Device storage",
+  "msl": {
+    "translation_only": true,
+    "threadgroup_barriers": 2,
+    "atomic_casts": 1,
+    "cast_risk": "ordinary_uint_to_atomic_uint_pointer_cast_unresolved",
+    "native_validity_established": false
+  },
+  "claims": {
+    "native_compilation": false,
+    "native_execution": false,
+    "runtime_hardware_cooperative_verification": false,
+    "performance": false,
+    "public_cutover": false,
+    "authentication": false,
+    "provenance": false,
+    "full_size_exhaustive_checking": false,
+    "full_s4": false
+  }
+}

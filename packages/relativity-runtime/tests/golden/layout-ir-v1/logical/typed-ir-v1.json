@@ -1,0 +1,494 @@
+{
+  "schema": "relativity.layout-typed-ir-identity/v1",
+  "source_sha256": "aa2391f1f181e6ad43b9b1dca3d46d2e6410080f66f0a8b6d5645e2d29b16533",
+  "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+  "typed_ir_canonical_bytes_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+  "typed_ir": {
+    "capabilities": [
+      "poc0",
+      "legacy_fold"
+    ],
+    "entries": [
+      {
+        "body": [
+          {
+            "body": [
+              {
+                "effects": [
+                  {
+                    "kind": "Effect",
+                    "mode": "write",
+                    "resource": {
+                      "kind": "ResourceId",
+                      "value": "r1"
+                    }
+                  },
+                  {
+                    "kind": "Effect",
+                    "mode": "read",
+                    "resource": {
+                      "kind": "ResourceId",
+                      "value": "r0"
+                    }
+                  }
+                ],
+                "id": {
+                  "kind": "NodeId",
+                  "value": "n2"
+                },
+                "index": {
+                  "id": {
+                    "kind": "NodeId",
+                    "value": "n9"
+                  },
+                  "kind": "ValueRef",
+                  "origin": {
+                    "column": null,
+                    "kind": "unknown",
+                    "line": null,
+                    "source_id": null
+                  },
+                  "symbol": {
+                    "kind": "SymbolId",
+                    "value": "s2"
+                  },
+                  "type": {
+                    "element": null,
+                    "kind": "u32",
+                    "rank": null
+                  }
+                },
+                "kind": "Store",
+                "operator": null,
+                "origin": {
+                  "column": null,
+                  "kind": "unknown",
+                  "line": null,
+                  "source_id": null
+                },
+                "resource": {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                },
+                "scope": {
+                  "kind": "ScopeId",
+                  "value": "q1"
+                },
+                "value": {
+                  "id": {
+                    "kind": "NodeId",
+                    "value": "n3"
+                  },
+                  "kind": "Construct",
+                  "origin": {
+                    "column": null,
+                    "kind": "unknown",
+                    "line": null,
+                    "source_id": null
+                  },
+                  "type": {
+                    "element": null,
+                    "kind": "vec4",
+                    "rank": null
+                  },
+                  "values": [
+                    {
+                      "id": {
+                        "kind": "NodeId",
+                        "value": "n4"
+                      },
+                      "kind": "Binary",
+                      "left": {
+                        "id": {
+                          "kind": "NodeId",
+                          "value": "n5"
+                        },
+                        "index": {
+                          "id": {
+                            "kind": "NodeId",
+                            "value": "n6"
+                          },
+                          "kind": "ValueRef",
+                          "origin": {
+                            "column": null,
+                            "kind": "unknown",
+                            "line": null,
+                            "source_id": null
+                          },
+                          "symbol": {
+                            "kind": "SymbolId",
+                            "value": "s2"
+                          },
+                          "type": {
+                            "element": null,
+                            "kind": "u32",
+                            "rank": null
+                          }
+                        },
+                        "kind": "Load",
+                        "origin": {
+                          "column": null,
+                          "kind": "unknown",
+                          "line": null,
+                          "source_id": null
+                        },
+                        "resource": {
+                          "kind": "ResourceId",
+                          "value": "r0"
+                        },
+                        "type": {
+                          "element": null,
+                          "kind": "vec3",
+                          "rank": null
+                        }
+                      },
+                      "operator": "+",
+                      "origin": {
+                        "column": null,
+                        "kind": "unknown",
+                        "line": null,
+                        "source_id": null
+                      },
+                      "right": {
+                        "id": {
+                          "kind": "NodeId",
+                          "value": "n7"
+                        },
+                        "kind": "ValueRef",
+                        "origin": {
+                          "column": null,
+                          "kind": "unknown",
+                          "line": null,
+                          "source_id": null
+                        },
+                        "symbol": {
+                          "kind": "SymbolId",
+                          "value": "s1"
+                        },
+                        "type": {
+                          "element": null,
+                          "kind": "vec3",
+                          "rank": null
+                        }
+                      },
+                      "type": {
+                        "element": null,
+                        "kind": "vec3",
+                        "rank": null
+                      }
+                    },
+                    {
+                      "id": {
+                        "kind": "NodeId",
+                        "value": "n8"
+                      },
+                      "kind": "Constant",
+                      "literal": "1.0",
+                      "origin": {
+                        "column": null,
+                        "kind": "unknown",
+                        "line": null,
+                        "source_id": null
+                      },
+                      "type": {
+                        "element": null,
+                        "kind": "f32",
+                        "rank": null
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "body_scope": {
+              "kind": "ScopeId",
+              "value": "q1"
+            },
+            "count": {
+              "id": {
+                "kind": "NodeId",
+                "value": "n1"
+              },
+              "kind": "ValueRef",
+              "origin": {
+                "column": null,
+                "kind": "unknown",
+                "line": null,
+                "source_id": null
+              },
+              "symbol": {
+                "kind": "SymbolId",
+                "value": "s0"
+              },
+              "type": {
+                "element": null,
+                "kind": "i32",
+                "rank": null
+              }
+            },
+            "effects": [
+              {
+                "kind": "Effect",
+                "mode": "write",
+                "resource": {
+                  "kind": "ResourceId",
+                  "value": "r1"
+                }
+              },
+              {
+                "kind": "Effect",
+                "mode": "read",
+                "resource": {
+                  "kind": "ResourceId",
+                  "value": "r0"
+                }
+              }
+            ],
+            "id": {
+              "kind": "NodeId",
+              "value": "n0"
+            },
+            "index": {
+              "display_name": "i",
+              "id": {
+                "kind": "SymbolId",
+                "value": "s2"
+              },
+              "kind": "loop_index",
+              "origin": {
+                "column": null,
+                "kind": "unknown",
+                "line": null,
+                "source_id": null
+              },
+              "scope": {
+                "kind": "ScopeId",
+                "value": "q1"
+              },
+              "type": {
+                "element": null,
+                "kind": "u32",
+                "rank": null
+              }
+            },
+            "kind": "ParallelFor",
+            "origin": {
+              "column": null,
+              "kind": "unknown",
+              "line": null,
+              "source_id": null
+            },
+            "scope": {
+              "kind": "ScopeId",
+              "value": "q0"
+            }
+          }
+        ],
+        "display_name": "vector",
+        "effects": [
+          {
+            "kind": "Effect",
+            "mode": "write",
+            "resource": {
+              "kind": "ResourceId",
+              "value": "r1"
+            }
+          },
+          {
+            "kind": "Effect",
+            "mode": "read",
+            "resource": {
+              "kind": "ResourceId",
+              "value": "r0"
+            }
+          }
+        ],
+        "id": {
+          "kind": "EntryId",
+          "value": "e0"
+        },
+        "kind": "Entry",
+        "origin": {
+          "column": null,
+          "kind": "unknown",
+          "line": null,
+          "source_id": null
+        },
+        "parameters": [
+          {
+            "display_name": "n",
+            "id": {
+              "kind": "SymbolId",
+              "value": "s0"
+            },
+            "kind": "parameter",
+            "origin": {
+              "column": null,
+              "kind": "unknown",
+              "line": null,
+              "source_id": null
+            },
+            "scope": {
+              "kind": "ScopeId",
+              "value": "q0"
+            },
+            "type": {
+              "element": null,
+              "kind": "i32",
+              "rank": null
+            }
+          },
+          {
+            "display_name": "offset",
+            "id": {
+              "kind": "SymbolId",
+              "value": "s1"
+            },
+            "kind": "parameter",
+            "origin": {
+              "column": null,
+              "kind": "unknown",
+              "line": null,
+              "source_id": null
+            },
+            "scope": {
+              "kind": "ScopeId",
+              "value": "q0"
+            },
+            "type": {
+              "element": null,
+              "kind": "vec3",
+              "rank": null
+            }
+          }
+        ],
+        "protocol": {
+          "dispatch_symbol": {
+            "kind": "SymbolId",
+            "value": "s0"
+          },
+          "kind": "ComputeProtocol",
+          "local_size": [
+            64,
+            1,
+            1
+          ]
+        },
+        "resource_order": [
+          {
+            "kind": "ResourceId",
+            "value": "r1"
+          },
+          {
+            "kind": "ResourceId",
+            "value": "r0"
+          }
+        ],
+        "scope": {
+          "kind": "ScopeId",
+          "value": "q0"
+        },
+        "stage": "compute"
+      }
+    ],
+    "functions": [],
+    "kind": "IRModule",
+    "origin": {
+      "column": null,
+      "kind": "unknown",
+      "line": null,
+      "source_id": null
+    },
+    "resources": [
+      {
+        "combine_operator": null,
+        "component_count": null,
+        "display_name": "src",
+        "host_initialized": false,
+        "id": {
+          "kind": "ResourceId",
+          "value": "r0"
+        },
+        "identity": null,
+        "kind": "field",
+        "origin": {
+          "column": null,
+          "kind": "unknown",
+          "line": null,
+          "source_id": null
+        },
+        "type": {
+          "element": {
+            "element": null,
+            "kind": "vec3",
+            "rank": null
+          },
+          "kind": "buffer",
+          "rank": 1
+        }
+      },
+      {
+        "combine_operator": null,
+        "component_count": null,
+        "display_name": "dst",
+        "host_initialized": false,
+        "id": {
+          "kind": "ResourceId",
+          "value": "r1"
+        },
+        "identity": null,
+        "kind": "field",
+        "origin": {
+          "column": null,
+          "kind": "unknown",
+          "line": null,
+          "source_id": null
+        },
+        "type": {
+          "element": {
+            "element": null,
+            "kind": "vec4",
+            "rank": null
+          },
+          "kind": "buffer",
+          "rank": 1
+        }
+      }
+    ],
+    "scopes": [
+      {
+        "id": {
+          "kind": "ScopeId",
+          "value": "q0"
+        },
+        "kind": "ScopeDecl",
+        "origin": {
+          "column": null,
+          "kind": "unknown",
+          "line": null,
+          "source_id": null
+        },
+        "parent": null
+      },
+      {
+        "id": {
+          "kind": "ScopeId",
+          "value": "q1"
+        },
+        "kind": "ScopeDecl",
+        "origin": {
+          "column": null,
+          "kind": "unknown",
+          "line": null,
+          "source_id": null
+        },
+        "parent": {
+          "kind": "ScopeId",
+          "value": "q0"
+        }
+      }
+    ],
+    "source_id": "native-msl/vector-fixture.rfrk"
+  },
+  "unchanged": true
+}

@@ -1,0 +1,333 @@
+{
+  "schema": "relativity.reduce-v1.headless-matrix/v1",
+  "cases": [
+    {
+      "order": 0,
+      "source_id": "matrix/00-min-f32.rfrk",
+      "source": "field values: f32[]\nkernel reduce_min_f32(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: f32 = min(identity=+inf) of values[i]\n",
+      "operator": "min",
+      "logical_type": "f32",
+      "shader_name": "reduce_min_f32",
+      "shader_sha256": "75270dddc076f4e247cde477f92879e9e78c91b9f51fbc8db7c5ba8ad5200b0c",
+      "glsl_sha256": "53bba94c49de8a7053e0feb95f6f5d6f203b6e9889204d9911b4925aa83a2ff0",
+      "spirv_sha256": "c1906363f94bca3bba7e9baafeeab203e7ab05aba8caefa99f80d3b59484c526",
+      "msl_sha256": "5964a1f5d5efcf62b5d2a623e123e391346d7307f0a94a2ae1babc76d767ea3d",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 1,
+      "source_id": "matrix/01-min-vec2.rfrk",
+      "source": "field values: vec2[]\nkernel reduce_min_vec2(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec2 = min(identity=vec2(+inf, +inf)) of values[i]\n",
+      "operator": "min",
+      "logical_type": "vec2",
+      "shader_name": "reduce_min_vec2",
+      "shader_sha256": "61177461f0a897cf4cf8265d42029b6c75b253a2b924c547d4e309cdb3dbe970",
+      "glsl_sha256": "60a15c3406094caa8a96e343991e735333cc3eeb9e75f8949882497047b1e8dc",
+      "spirv_sha256": "d2fee345a6a263e0b334e16cdf3f5b4ba3c6acf5e5b3558a084a155d93413dbb",
+      "msl_sha256": "c78e80528e60e9255adbfb70748c5d216748c274c25609725a650d97103503fc",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 2,
+      "source_id": "matrix/02-min-vec3.rfrk",
+      "source": "field values: vec3[]\nkernel reduce_min_vec3(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec3 = min(identity=vec3(+inf, +inf, +inf)) of values[i]\n",
+      "operator": "min",
+      "logical_type": "vec3",
+      "shader_name": "reduce_min_vec3",
+      "shader_sha256": "f1c2122bfc8bdc00e2d0193baeefab25d642911eb86998063acce0c81f322f04",
+      "glsl_sha256": "64aa6a472e218dfefe2b89e1447891b4f537802420f7be0d13c7c4df96efbd3f",
+      "spirv_sha256": "97987cb18a0e795f83f3a5e5fc16b19dea010c0fa341acc036a258e4ab162276",
+      "msl_sha256": "af38f3219b56e107b8b557b773d90dcc298ae8bc93b7471271d499e908c1a4d8",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 3,
+      "source_id": "matrix/03-min-vec4.rfrk",
+      "source": "field values: vec4[]\nkernel reduce_min_vec4(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec4 = min(identity=vec4(+inf, +inf, +inf, +inf)) of values[i]\n",
+      "operator": "min",
+      "logical_type": "vec4",
+      "shader_name": "reduce_min_vec4",
+      "shader_sha256": "74155bbee092ed6fff952e6079a45d6f3278a2e8379da8ed2eae86d7bf1587e3",
+      "glsl_sha256": "5432844319556eb5c63820ca613b71df91d1d95c344207432ad777fc6e600a71",
+      "spirv_sha256": "6e3bdc2ef81c2feefb82764ea1b0c15de0d3a1f85fd563aa63666c4551fcac2b",
+      "msl_sha256": "d144c294cae3c74360b2c999d9242db90461640d9c9aa5914782aa404913fe69",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 4,
+      "source_id": "matrix/04-max-f32.rfrk",
+      "source": "field values: f32[]\nkernel reduce_max_f32(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: f32 = max(identity=-inf) of values[i]\n",
+      "operator": "max",
+      "logical_type": "f32",
+      "shader_name": "reduce_max_f32",
+      "shader_sha256": "8f6947b0e800e6b86e0a95ce9bc9e2ea481a500e6b36621679924247e0574c7c",
+      "glsl_sha256": "78463029fc4465a8c5c51634dadc352fe25782917ea6253f603ae4547e31239f",
+      "spirv_sha256": "9d22f89f92c4b0e29be3f19505f85f0336aa352761d055aa67f0cf070180b9f4",
+      "msl_sha256": "fbeb81f8199f16acdc7155b5fb7557b7fbfba89c34db079f001b1453548547c4",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 5,
+      "source_id": "matrix/05-max-vec2.rfrk",
+      "source": "field values: vec2[]\nkernel reduce_max_vec2(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec2 = max(identity=vec2(-inf, -inf)) of values[i]\n",
+      "operator": "max",
+      "logical_type": "vec2",
+      "shader_name": "reduce_max_vec2",
+      "shader_sha256": "3d3352eac861a52e93f86b2baa5d8d452ffeb74ad7945f2f39a6548522191cd8",
+      "glsl_sha256": "9beee48e94ad799d0d8e169083335f03c09646d8365f61d21431d156d3cd33b0",
+      "spirv_sha256": "18be4a2efef493a5692ada83de8705538d30be74ddb14f5b2aca69d2402b4a8d",
+      "msl_sha256": "bf296f6db2d846955245479f70465c5934decbda4f915d41ba1c207296426c8c",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 6,
+      "source_id": "matrix/06-max-vec3.rfrk",
+      "source": "field values: vec3[]\nkernel reduce_max_vec3(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec3 = max(identity=vec3(-inf, -inf, -inf)) of values[i]\n",
+      "operator": "max",
+      "logical_type": "vec3",
+      "shader_name": "reduce_max_vec3",
+      "shader_sha256": "15d524e1f73cc34742ae9c33f024fe49c951989673c53066a60696858be762cd",
+      "glsl_sha256": "d4cd43d91d1d0c6ec9f20a8af7c9e7ef6a9b9d330419a6c6ae8478267c16a099",
+      "spirv_sha256": "196d6c0e7012ff6b36a36bc6b87282818fa59e2da0a6127112283143835b4c8f",
+      "msl_sha256": "73c9281f0a2bf25eb1996198a78a248784d85a8beb323ddc501d56cddf5c2bf3",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 7,
+      "source_id": "matrix/07-max-vec4.rfrk",
+      "source": "field values: vec4[]\nkernel reduce_max_vec4(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec4 = max(identity=vec4(-inf, -inf, -inf, -inf)) of values[i]\n",
+      "operator": "max",
+      "logical_type": "vec4",
+      "shader_name": "reduce_max_vec4",
+      "shader_sha256": "8e37e55a81bad73393016564282306da985c89f5e565b89f346723c41ee37a82",
+      "glsl_sha256": "64de4f231ff7deb564e13d478bfc27613f855ef5146f7310c7df337ce55d0428",
+      "spirv_sha256": "8641e9145b9c1774e365501ba70fab0b090e4fbc1ced6d1f82b622552a627615",
+      "msl_sha256": "d76b4c010175d294acbf6344bd79d346b8315ad2095d94787bf6c024b36eef98",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 8,
+      "source_id": "matrix/08-add-f32.rfrk",
+      "source": "field values: f32[]\nkernel reduce_add_f32(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: f32 = add(identity=0.0) of values[i]\n",
+      "operator": "add",
+      "logical_type": "f32",
+      "shader_name": "reduce_add_f32",
+      "shader_sha256": "1ab7f5c4fd2a6bc1fd70a4a2519d8ffd82d596751e1ae0beceb0b93b3793647e",
+      "glsl_sha256": "b370a9e3b585810510819ffe066e652147d6cac4a7c12127929503ff44b91f91",
+      "spirv_sha256": "9d8541606d18a96a711f1eebf444fb42342463e15a321cce70d18803946f1f8b",
+      "msl_sha256": "49bfd84a646c8db89fd65d2b9272f6405b14228cdba68329e43efaa433b8c3ca",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 9,
+      "source_id": "matrix/09-add-vec2.rfrk",
+      "source": "field values: vec2[]\nkernel reduce_add_vec2(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec2 = add(identity=vec2(+0.0, +0.0)) of values[i]\n",
+      "operator": "add",
+      "logical_type": "vec2",
+      "shader_name": "reduce_add_vec2",
+      "shader_sha256": "a91a1f82d4d5954a229d234784c5bd1ae1a2fff86050ab964f5401126d5826b1",
+      "glsl_sha256": "012336565f8a883066e7483fd9a01a8c2bb4b6d75e1a15de5a6592a7b94876bc",
+      "spirv_sha256": "dccb1928b791c6032067798fbfee1ce06de9109f766c0c8fef6d01b6d6e3a0bb",
+      "msl_sha256": "7e389070490af47f5f2eedc41fcdba42eae304d2f6775510008ceb21a28d8e3b",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 10,
+      "source_id": "matrix/10-add-vec3.rfrk",
+      "source": "field values: vec3[]\nkernel reduce_add_vec3(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec3 = add(identity=vec3(+0.0, +0.0, +0.0)) of values[i]\n",
+      "operator": "add",
+      "logical_type": "vec3",
+      "shader_name": "reduce_add_vec3",
+      "shader_sha256": "5563ccc4e4d60567ab3223bba4099ae2f7a7858200a5ce5a19ac898a07d21717",
+      "glsl_sha256": "ee376ee5071f880893c6545a890abf563afaedac360f761abe527f5c5f54ef0a",
+      "spirv_sha256": "812195860cecdf302b5092270e8b1219072f3e5f3f67f18e139934612b5da4e2",
+      "msl_sha256": "83ef6ba632eef58e4328580c8455281b5a3c845b79347fdb462607804b9f336b",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "order": 11,
+      "source_id": "matrix/11-add-vec4.rfrk",
+      "source": "field values: vec4[]\nkernel reduce_add_vec4(n: i32):\n    reduce i in range(n) ordering=unordered:\n        result: vec4 = add(identity=vec4(+0.0, +0.0, +0.0, +0.0)) of values[i]\n",
+      "operator": "add",
+      "logical_type": "vec4",
+      "shader_name": "reduce_add_vec4",
+      "shader_sha256": "92b3f18988a16f4063015a78e12d3bf96beec023e0c9a39a2bdf6b9e9bc719ff",
+      "glsl_sha256": "cc1b11bd273aaebdde2ffe62185fc98602c1b9e2df1e466ca2a30ea443fc0dea",
+      "spirv_sha256": "3377fe3bd8d065042c5ef493d1a51155cd334c63a92d6ddbfb387695d8eb1568",
+      "msl_sha256": "aeb70c9017a3eb25289f51630cda824383f99e3220ce6d70878b0cb4ce764704",
+      "logical_bindings": [
+        "values",
+        "result"
+      ],
+      "source_bindings": [
+        0,
+        1
+      ],
+      "externally_observed_translated_slots": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "local_observations": {
+    "tools": [
+      {
+        "name": "glslangValidator",
+        "version_observation": "Glslang Version: 11:16.4.0",
+        "executable_sha256": "82cbcb538fe8e9c5773fc13a35a41df3d22124754c4e3d2edad5d7e4a2602e12",
+        "observation_scope": "local/nonportable",
+        "portable_semantic_requirement": false
+      },
+      {
+        "name": "spirv-cross",
+        "version_observation": "no-simple-version-flag",
+        "executable_sha256": "d78687cd0bfadec0734dc7b1688c4d3e971d6537f5fc1545ee3a4c44b1c9851e",
+        "observation_scope": "local/nonportable",
+        "portable_semantic_requirement": false
+      }
+    ],
+    "raw_shader_hashes_are_portable_semantics": false,
+    "translated_slots_are_portable_semantics": false,
+    "observation_scope": "local/nonportable"
+  },
+  "trust_boundary": {
+    "headless_glsl_spirv_msl_verified": true,
+    "native_metal_runtime_verified": false,
+    "gpu_runtime_verified": false,
+    "unordered_add_bit_reproducible": false,
+    "performance_claim": false
+  }
+}

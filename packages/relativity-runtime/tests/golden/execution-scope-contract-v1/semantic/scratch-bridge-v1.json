@@ -1,0 +1,45 @@
+{
+  "schema": "relativity.execution-scope-scratch-bridge-reviewed-evidence/v1",
+  "purpose": "scratch-v1-invocation-zero-representation-compatibility-only",
+  "identities": [
+    {
+      "path": "src/relativity_kernel_dsl/execution_scope_scratch_bridge_v1.py",
+      "sha256": "9641bf2999804e4fe82ed2d3c4516fa59616559a7800516e10ae044937efadc6"
+    },
+    {
+      "path": "tests/test_execution_scope_scratch_bridge_v1.py",
+      "sha256": "f5fbc6e73791ef8759ab6e6f89032fa56838d4a9b57a116b78ec45c8862cb418"
+    },
+    {
+      "path": "tests/golden/scratch-contract-v1/manifest-v1.json",
+      "sha256": "dc76bdc9568ca97871fd66c1d777f4315279fa2fe9ec9b91bc397828913df516"
+    }
+  ],
+  "logical_count": 1,
+  "local_size": [
+    64,
+    1,
+    1
+  ],
+  "groups": [
+    1,
+    1,
+    1
+  ],
+  "representation_compatibility_only": true,
+  "principal_execution_scope_evidence": false,
+  "claims": {
+    "synchronization": false,
+    "barrier": false,
+    "atomic": false,
+    "workgroup_syntax": false,
+    "native": false,
+    "runtime": false,
+    "performance": false,
+    "production_cutover": false,
+    "public": false,
+    "authentication": false,
+    "provenance": false,
+    "full_s4": false
+  }
+}

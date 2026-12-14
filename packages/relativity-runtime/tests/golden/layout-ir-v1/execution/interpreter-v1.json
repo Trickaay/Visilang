@@ -1,0 +1,1409 @@
+{
+  "schema": "relativity.layout-interpreter-evidence/v1",
+  "cases": [
+    {
+      "layout": "DENSE",
+      "n": 0,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "resolution_sha256": "baf8ff3b327529b73663422f0df681a8d020e3670b611f5f762c893ca8159361",
+        "layout_id": "DENSE",
+        "active_invocations": [],
+        "steps": 0,
+        "input_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "input_sha256": "3ce87b921a9488db4faa718af7cccba727452944b278c2c8a637b7a6dd241afb",
+        "output_sha256": "3ce87b921a9488db4faa718af7cccba727452944b278c2c8a637b7a6dd241afb",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contiguous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "DENSE",
+      "n": 1,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "resolution_sha256": "ed73c8837b4ad79014812f9b75fb89fd0c1ea4c79ec56b017cf32a6796f731df",
+        "layout_id": "DENSE",
+        "active_invocations": [
+          0
+        ],
+        "steps": 9,
+        "input_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "2dcc6cb794c0bd7b536a925598ff3d8d5116fbf4d64800b67392b3b2e31eecda"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "8960e73ce0a4a852750741f3abe0f5adac198674e6f4f09be77165a42efacc20"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "2dcc6cb794c0bd7b536a925598ff3d8d5116fbf4d64800b67392b3b2e31eecda"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b"
+          ]
+        ],
+        "input_sha256": "01df12c96660957a1d0bde61640fc375a99445c72f20c49a91f6244885524794",
+        "output_sha256": "c30b33d73b3006ff323db12a8da85a9aecc377110cc99d81ff3dd72c54c80907",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "contiguous_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "DENSE",
+      "n": 3,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "resolution_sha256": "a875d871c828744194fac3b3a5fee559d6d5aea42fe2f0e6bb7de9c885cbe865",
+        "layout_id": "DENSE",
+        "active_invocations": [
+          0,
+          1,
+          2
+        ],
+        "steps": 27,
+        "input_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "eb35525ba99094f495b3faf155451d80166a2550255beb31a13f39b8c96632db"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e"
+          ]
+        ],
+        "input_sha256": "74624db2d5399caf8abc79fdd8cfd7e77c8df5b3073cc1d660b73bad99780097",
+        "output_sha256": "ef5115a8bcc443dd40ef485fddcb87622f2d502e0c0d66df9d991921c06f129a",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "contiguous_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "DENSE",
+      "n": 65,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "resolution_sha256": "42811d11beadf4dd33b32014cd5434d74c119b6b8f132d6b20dc5158c8bb030b",
+        "layout_id": "DENSE",
+        "active_invocations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "steps": 585,
+        "input_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "360fa08cfe557496af5f01198ae3ee6c126c3526b77ab9dce06e694a5933ae18"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "fa38a2279763ebca9dca64c913224de2f0a8ae9ba39710cbd5b1c9288358891a"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "360fa08cfe557496af5f01198ae3ee6c126c3526b77ab9dce06e694a5933ae18"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a"
+          ]
+        ],
+        "input_sha256": "65033b3a80fd898851d0c49fe39e9564707f30c2b1b3554130adf12ca47ab1a8",
+        "output_sha256": "b027dec37b7becc7eec3982fdaa2b2cfad4e075439451a9b3ea5d51a2925f8d2",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "contiguous_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "SOA",
+      "n": 0,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+        "layout_id": "SOA",
+        "active_invocations": [],
+        "steps": 0,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "input_sha256": "60b4c04604f8416b1434bab5a3bc2627da5038e4f563469be43c3c08b3fa0d83",
+        "output_sha256": "60b4c04604f8416b1434bab5a3bc2627da5038e4f563469be43c3c08b3fa0d83",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contiguous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "SOA",
+      "n": 1,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+        "layout_id": "SOA",
+        "active_invocations": [
+          0
+        ],
+        "steps": 9,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "2dcc6cb794c0bd7b536a925598ff3d8d5116fbf4d64800b67392b3b2e31eecda"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "8960e73ce0a4a852750741f3abe0f5adac198674e6f4f09be77165a42efacc20"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "2dcc6cb794c0bd7b536a925598ff3d8d5116fbf4d64800b67392b3b2e31eecda"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b"
+          ]
+        ],
+        "input_sha256": "8b35baabba81623b9c0d1b0053d6bd20f05ed65ad9ca603d96f4ebb4c8e14e3a",
+        "output_sha256": "9189801dde8d82d29647d4c97a9bf4317f194f56d8ebec709bfec6ccae9da0cb",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "contiguous_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "SOA",
+      "n": 3,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "layout_id": "SOA",
+        "active_invocations": [
+          0,
+          1,
+          2
+        ],
+        "steps": 27,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "eb35525ba99094f495b3faf155451d80166a2550255beb31a13f39b8c96632db"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e"
+          ]
+        ],
+        "input_sha256": "619b196a105a506f83c56660aecf20d1639e47cc92365ac1149ded7a3257e316",
+        "output_sha256": "d3d2a5dcb02912609371f8fc00697e166ac9fdde68f20dd279f9c5db46cd0f26",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "contiguous_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "SOA",
+      "n": 65,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+        "layout_id": "SOA",
+        "active_invocations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "steps": 585,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "360fa08cfe557496af5f01198ae3ee6c126c3526b77ab9dce06e694a5933ae18"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "fa38a2279763ebca9dca64c913224de2f0a8ae9ba39710cbd5b1c9288358891a"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "360fa08cfe557496af5f01198ae3ee6c126c3526b77ab9dce06e694a5933ae18"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a"
+          ]
+        ],
+        "input_sha256": "825415a64450791c991ec206d8b243246e4dae0bc90e5ca77e6bdf4526ccce7d",
+        "output_sha256": "443a282563adaa659eb142582b8c28adba20af56955061a0788c3a94bfc5b83f",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "contiguous_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "AOS",
+      "n": 0,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+        "layout_id": "AOS",
+        "active_invocations": [],
+        "steps": 0,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "input_sha256": "668713379b5f84c28b88a859bbdfd02f9217e39d90c06db34a72c63a9cd743ad",
+        "output_sha256": "668713379b5f84c28b88a859bbdfd02f9217e39d90c06db34a72c63a9cd743ad",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contiguous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "AOS",
+      "n": 1,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+        "layout_id": "AOS",
+        "active_invocations": [
+          0
+        ],
+        "steps": 9,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "0230490eae4b86b54f51cea00af70144c6e252684f2fdea012326fb598d7c076"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "84fa1febd38b8cad95fed43222c1349d8e9deea1dd34b180fce6a0f49bb2b44d"
+          ]
+        ],
+        "input_sha256": "cc9c5d24e59a149673df2b1f52b10af81fe0ca2e1742fef870e2e8eb0b821b80",
+        "output_sha256": "e7cbc26a7d46faf8e2d7138a2bb699402f1a90133704c3887bc46e4ce4299544",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "contiguous_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "AOS",
+      "n": 3,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "layout_id": "AOS",
+        "active_invocations": [
+          0,
+          1,
+          2
+        ],
+        "steps": 27,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "5c653cdfc64f722ae65ab10c3a48a0327cc21cedd4f65befb127b3a34e7aa388"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "e17b3bc6d48802d54037fabdc42be59bbbbf6dde93220f67acf868adbbe82664"
+          ]
+        ],
+        "input_sha256": "8a3362dd31da13477ec7add5823a133a404d2634f49192129818c82c801ee544",
+        "output_sha256": "20c34b593cd0dcff2171050bc22eef784e9f7d665e765a94346b64d50a9e7fff",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "contiguous_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "AOS",
+      "n": 65,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+        "layout_id": "AOS",
+        "active_invocations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "steps": 585,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "f78bfa63f4c2a03d2095f586c12fd0047e5e13f76f1698cfe969add277c373fa"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "a6ff50e70280fdbbc8bade155f561e1fc4f5c760f627b436d9fcc0c19eb668fa"
+          ]
+        ],
+        "input_sha256": "b0615896d67f800bd0037cf0d7e9d9d2c4acb6f2559929558d8a0619db3d3212",
+        "output_sha256": "ae2599323954a61e87dbf65c84a3e67d7a2fe8b7eed192fd4423a6fad3b0192b",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "contiguous_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 0,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+        "layout_id": "MORTON_SOA",
+        "active_invocations": [],
+        "steps": 0,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "input_sha256": "cf3fcd3e3695fb1ddb305626054f6c1ce3e3e93ab5716b2c0c84c2b0dccfe912",
+        "output_sha256": "cf3fcd3e3695fb1ddb305626054f6c1ce3e3e93ab5716b2c0c84c2b0dccfe912",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contiguous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 1,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+        "layout_id": "MORTON_SOA",
+        "active_invocations": [
+          0
+        ],
+        "steps": 9,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "2dcc6cb794c0bd7b536a925598ff3d8d5116fbf4d64800b67392b3b2e31eecda"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "8960e73ce0a4a852750741f3abe0f5adac198674e6f4f09be77165a42efacc20"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "2dcc6cb794c0bd7b536a925598ff3d8d5116fbf4d64800b67392b3b2e31eecda"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b"
+          ]
+        ],
+        "input_sha256": "9e0dcb89b307928e9508be4568f902641094d0338cd3c6d3e883fafe0458275b",
+        "output_sha256": "8e002f661b9a012028a25a1078beb18ed5fa5e7e1aa0ee2bb13d17764a710eb8",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "contiguous_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 3,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "layout_id": "MORTON_SOA",
+        "active_invocations": [
+          0,
+          1,
+          2
+        ],
+        "steps": 27,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "3370a3113e10e492aad3ce7ee60d4864928c329d2f97f6bcc6e98b58baf87065"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "34b04f5686930695ff72da5a345c3e85b6c0776437b260567f6a0fa22ed661cf"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "3370a3113e10e492aad3ce7ee60d4864928c329d2f97f6bcc6e98b58baf87065"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "b9024d48fba530f2945968f7a2fe406ebc4e549afc91aac85ded7f5033b76974"
+          ]
+        ],
+        "input_sha256": "c0cbda5e951030d8547d8f2809d41461705d20bc29b0c9fb550d93298a8bddc2",
+        "output_sha256": "0fb43cc52de4c1fa3a99e1c9842e39512e194165d87777a201d53c6f7ebcc1f1",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "contiguous_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 65,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+        "layout_id": "MORTON_SOA",
+        "active_invocations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "steps": 585,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "b0b41be0a85f797af6bbcd108dc61868a7cb9a1fdf9c16b7273d4419f02152aa"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dfb0b0e5d62f0d138b3d3eebf008e4ff31f3c00c37899b96d7bdb1d29cf0dc4c"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "c1c75a95fcb9f3953761050e99b45d861fb61b7a01424b1203ad9599243a7964"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "49169feaf148daeadd538efa2ee40e4a8446cad3e881c095cb31b54a5bed2b45"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "b0b41be0a85f797af6bbcd108dc61868a7cb9a1fdf9c16b7273d4419f02152aa"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dfb0b0e5d62f0d138b3d3eebf008e4ff31f3c00c37899b96d7bdb1d29cf0dc4c"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "c1c75a95fcb9f3953761050e99b45d861fb61b7a01424b1203ad9599243a7964"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "ed8f404af102d1a3f2ccddc187148f777ee23df55daad427a7ab42c31b1e4a8a"
+          ]
+        ],
+        "input_sha256": "557b5bc588942e14afb36bb21feaccb7f8297c00f788cbb33728ccfa21b6f8ce",
+        "output_sha256": "e28d956e4f799262116a1cd18a01083ba1917622d7802e4ffe0f8538086ceca5",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "contiguous_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 0,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31",
+        "layout_id": "MORTON_AOS",
+        "active_invocations": [],
+        "steps": 0,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "input_sha256": "8c159a49af4d1069eb5d87e19a8b776fe19d603dd6a301be6ad16f31dff5e1dc",
+        "output_sha256": "8c159a49af4d1069eb5d87e19a8b776fe19d603dd6a301be6ad16f31dff5e1dc",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contiguous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 1,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900",
+        "layout_id": "MORTON_AOS",
+        "active_invocations": [
+          0
+        ],
+        "steps": 9,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "0230490eae4b86b54f51cea00af70144c6e252684f2fdea012326fb598d7c076"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "84fa1febd38b8cad95fed43222c1349d8e9deea1dd34b180fce6a0f49bb2b44d"
+          ]
+        ],
+        "input_sha256": "531b0d2c54c6533e8615878f8e69925a32f0c809c4b8bb6473de38083c59f1be",
+        "output_sha256": "6fb931d1dff057221c56a1e4934391728675a4403964cb1612eefc34d6dd61b9",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "contiguous_sha256": "517a440d2c39c8928d091633474607a8549c9b65b6a15bb82998188caf55bb4b",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 3,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "layout_id": "MORTON_AOS",
+        "active_invocations": [
+          0,
+          1,
+          2
+        ],
+        "steps": 27,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "2724f2880fedf349b51f72866a8d6f63331c2ef46b451bbb6b9af1979910077a"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "cedb7e49df4f693f59145d11f8f30256c2d14225a9cab0e4e59e431070c493c9"
+          ]
+        ],
+        "input_sha256": "e976013ff974c4d60451340489dafe12324455a83c0654429aace8814ed4d47b",
+        "output_sha256": "53a93371750d0730bf4222b92fa6cbaecd5f5f74ee1281e416bd2bb751266061",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "contiguous_sha256": "ae95f8d53c231b116674b4cbd943565893fc51c2780f76e4b8bdf952ee41c00e",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 65,
+      "evidence": {
+        "schema": "relativity.layout-execution-evidence/v1",
+        "entry_id": "e0",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d",
+        "layout_id": "MORTON_AOS",
+        "active_invocations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ],
+        "steps": 585,
+        "input_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "b0b41be0a85f797af6bbcd108dc61868a7cb9a1fdf9c16b7273d4419f02152aa"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dfb0b0e5d62f0d138b3d3eebf008e4ff31f3c00c37899b96d7bdb1d29cf0dc4c"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "240516c989c9e1750c2ce1fd535e999cb2c71097253e7b46ccf618ad2cfd06fc"
+          ]
+        ],
+        "output_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "b0b41be0a85f797af6bbcd108dc61868a7cb9a1fdf9c16b7273d4419f02152aa"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "dfb0b0e5d62f0d138b3d3eebf008e4ff31f3c00c37899b96d7bdb1d29cf0dc4c"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "3375b3a20776f42d56c60c25c9ab0d832fbd593ea048418e91183182885d5a31"
+          ]
+        ],
+        "input_sha256": "04c9c22af6b60ef55ac7d65adb1913fe9b54fc767dff213ae618bc3e2503f6bd",
+        "output_sha256": "04214666d15102fdec71be5544b6f226614c22b5d739589efc5a5d04dfa9e24d",
+        "canaries_preserved": true,
+        "padding_zero_before": true,
+        "padding_zero_after": true,
+        "claim": "headless LayoutIR interpreter parity only",
+        "direct_native_executed": false,
+        "native_execution_verified": false
+      },
+      "output_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "contiguous_sha256": "aa8cfb564ee013f0bb3010aa2e32bb7139123fbdea2d01432d4b5dae0011803a",
+      "oracle_parity": true,
+      "contiguous_parity": true,
+      "canaries_preserved": true,
+      "padding_zero": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "relativity.native-msl-route-matrix/v1",
+  "rows": [
+    {
+      "policy": "DIRECT_REQUIRED",
+      "eligible": "DIRECT",
+      "NMSL100": "UNSUPPORTED",
+      "other_failure": "FAIL_CLOSED"
+    },
+    {
+      "policy": "TRANSLATED_REQUIRED",
+      "eligible": "TRANSLATED",
+      "NMSL100": "TRANSLATED",
+      "other_failure": "TRANSLATED_OR_FAIL_CLOSED"
+    },
+    {
+      "policy": "DIRECT_THEN_TRANSLATED",
+      "eligible": "DIRECT",
+      "NMSL100": "FALLBACK_TRANSLATED",
+      "other_failure": "FAIL_CLOSED"
+    }
+  ]
+}
