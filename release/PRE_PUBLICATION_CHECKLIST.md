@@ -9,6 +9,15 @@ is prepared and verified only as far as this host allows. Legend: **✓ done in 
 Status of the tree as handed over: `PRIVATE_STAGING_NOT_PUBLISHED`. Nothing has been published,
 tagged, or given a DOI.
 
+> **Repository split applied (2026-12-17).** Per the decisions recorded in section A, the umbrella
+> was split into separate public repos: **VisiLang language** (this repo — `packages/` + `examples/`),
+> **DRA** (`Trickaay/Domain-Representation-Algebra`), **Relativity** showcase (`Trickaay/relativity`,
+> which keeps its own July history rather than a clean export), and a dedicated **Cross Dynamics
+> Pages** repo for the portal site. Items below about `research/`, `docs/`, the S1–S14 links and the
+> "umbrella" scope are handled in the DRA / relativity / Pages repos, not here. The compiler component
+> was renamed `packages/relativity-runtime` → `packages/visilang-compiler` (tree digest `cc67953a…`
+> unchanged). This restructure is staged on branch `split/visilang-language`.
+
 ---
 
 ## A. Decisions to make first
@@ -32,7 +41,7 @@ is contained in attached zip
 - ☐ Tag the prerelease (suggested `v0.1.0-rc1`); attach the sealed ZIP as the release asset.
 - ◑ Full test suite (`tests/`, needs `pytest`) — run in the release env; `quickstart.py` already PASSES here.
 
-**Relativity runtime (`packages/relativity-runtime/`)**
+**VisiLang compiler (`packages/visilang-compiler/`)**
 - ✓ Scrubbed public subset staged as derived rev `0.1.0a19-public3` (tree `cc67953a…`, 837 files;
   supersedes `public2` `4fcf1c1b…`), refreshed from compiler checkpoint `949b7187…` — adds the
   sampler2D/image2D kernel work, three versioned example fixtures and the standalone VisiLang
@@ -62,7 +71,9 @@ is contained in attached zip
 **Public site (`docs/`)**
 - ✓ `docs/index.html` built, self-contained, rendered-browser check PASS (toggle + figure live).
 - ☐ Drop/adjust the "research-page preview · not published" label at publication. yes 
-- ☐ Keep an original Cross Dynamics visual design (reference site informed only the IA) there is one located in "C:\Users\lord-\Downloads\cross-dynamics-pages.zip" .
+- ◑ Keep an original Cross Dynamics visual design (the reference site informed only the IA). Provided
+  as the portal site and staged into the dedicated **Cross Dynamics Pages** repo (self-contained;
+  scrub-scanned clean).
 
 - ☐ **Release-run evidence for the live oracle:** set `RELATIVITY_LEGACY_FRAME_GRAPH` and record the
   skip count; without it the legacy-oracle tests (and the whole ExecutionGraph rebuild test) skip.yes
@@ -73,17 +84,17 @@ is contained in attached zip
 
 - ☐ **This is not yet a research-source release.** Select the actual original artifacts for the public
   scope from the source register; do not reconstruct missing proofs from summaries.
-- ☐ **Replace every private S1–S14 link** ([`../research/dra/SOURCES.md`](../research/dra/SOURCES.md))
-  with a public source/release location. The private library links are **not redistributed**.
+- ☐ **Replace every private S1–S14 link** (now in the **DRA repo**, `Trickaay/Domain-Representation-Algebra`,
+  `SOURCES.md`) with a public source/release location. The private library links are **not redistributed**.
 - ☐ Replace the site's placeholders — repository revision, release-citation and contribution
   destinations, DOI/venue/peer-review status — with real public links once the repo exists.
 - ☐ Preserve historical filenames, source hashes and theorem statements; keep corrections as labelled
   history (COGA/STGA/TVA), not silent rewrites.
 
-- ☐ **Staging banners:** 22 files begin with a `PRIVATE STAGING — not published` marker on their
-  first line (including `CITATION.cff` and `CONTRIBUTING.md`); strip or adjust them in the final
-  pre-tag commit. Regenerate the exact list with a first-line scan over tracked files — every
-  occurrence in the tree is a leading banner, none hidden in file bodies.
+- ☐ **Staging banners:** after the split, **9** files in this repo begin with a `PRIVATE STAGING — not
+  published` marker on their first line (the 5 root docs, `examples/README.md`, and the 3 `release/`
+  docs); strip or adjust them in the final pre-tag commit. Regenerate the exact list with a first-line
+  scan over tracked files — every occurrence in the tree is a leading banner, none hidden in bodies.
 - ☐ **Decide whether `release/` ships** (this checklist and `RELEASE_MANIFEST.md` describe the private
   staging history, including the corrected personal-path incident).
 - ☐ **Confirm the "Sims" edition label** (`research/dra/SOURCES.md:24`, `docs/index.html:233`) is fine

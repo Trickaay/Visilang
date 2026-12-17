@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Run the three VisiLang umbrella walkthroughs that this host supports.
+"""Run the VisiLang walkthroughs that this host supports.
 
-Each walkthrough maps to one of the landing page's three routes:
+Each walkthrough maps to one of the two language routes:
 
   1. Run the mathematical reference   -> packages/math-reference (sealed rc1)
-  2. Try the computational examples   -> packages/relativity-runtime
-  3. Explore the research             -> research/case-studies/certified-periods
+  2. Try the computational examples   -> packages/visilang-compiler
+
+The DRA research and the Relativity showcase live in their own repositories
+(see the README), so they are not part of this runner.
 
 Outcomes are deliberately three-valued, so an unsupported host is never reported
 as a failure:
@@ -20,7 +22,6 @@ any GPU/native backend.
 """
 from __future__ import annotations
 
-import json
 import subprocess
 import sys
 import tempfile
@@ -29,9 +30,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 MATHREF_ZIP = REPO / "packages/math-reference/VisiLang_Math_Reference_v0_1_0_rc1.zip"
-RELATIVITY = REPO / "packages/relativity-runtime"
-PERIOD_JSON = REPO / "research/case-studies/certified-periods/data/certified_period_radii.json"
-RENDER_SCRIPT = REPO / "research/case-studies/certified-periods/scripts/render_period_bounds.py"
+COMPILER = REPO / "packages/visilang-compiler"
 
 PASS, SKIP, FAIL = "PASS", "SKIP", "FAIL"
 
@@ -79,14 +78,14 @@ def wt2_computational() -> tuple[str, str]:
         "pipeline_contract_demo",
         "visilang_pipeline_run_demo",
     ]
-    env = {"PYTHONPATH": str(RELATIVITY / "src")}
+    env = {"PYTHONPATH": str(COMPILER / "src")}
     results = []
     for name in demos:
-        path = RELATIVITY / "examples" / f"{name}.py"
+        path = COMPILER / "examples" / f"{name}.py"
         if not path.exists():
             results.append((name, SKIP, "example missing"))
             continue
-        rc, first = _run([sys.executable, str(path)], env_extra=env, cwd=RELATIVITY)
+        rc, first = _run([sys.executable, str(path)], env_extra=env, cwd=COMPILER)
         results.append((name, PASS if rc == 0 else FAIL, first[:70]))
     for name, status, detail in results:
         print(f"      - {name}: {status}  {detail}")
@@ -96,33 +95,12 @@ def wt2_computational() -> tuple[str, str]:
     return PASS, f"{ran}/{len(demos)} pipeline demos PASS (stdlib)"
 
 
-def wt3_research() -> tuple[str, str]:
-    """Validate the transcribed period data; render the figure if Matplotlib exists."""
-    if not PERIOD_JSON.exists():
-        return FAIL, "certified_period_radii.json missing"
-    data = json.loads(PERIOD_JSON.read_text(encoding="utf-8"))
-    curves = data.get("curves", [])
-    n_points = sum(len(c.get("points", [])) for c in curves)
-    if not (len(curves) == 2 and n_points == 8):
-        return FAIL, f"expected 2 curves / 8 points, got {len(curves)} / {n_points}"
-    print(f"      - data: 2 curves, 8 reported certificate radii ({data.get('status')})")
-    try:
-        import matplotlib  # noqa: F401
-    except ImportError:
-        return SKIP, "data OK; Matplotlib not installed, figure not re-rendered"
-    rc, first = _run([sys.executable, "-I", str(RENDER_SCRIPT)])
-    if rc == 0:
-        return PASS, "data OK; figure re-rendered from source table"
-    return FAIL, f"render exit {rc}: {first}"
-
-
 def main() -> int:
     walkthroughs = [
         ("1. Run the mathematical reference", wt1_math_reference),
         ("2. Try the computational examples", wt2_computational),
-        ("3. Explore the research", wt3_research),
     ]
-    print("VisiLang umbrella - walkthroughs supported on this host\n")
+    print("VisiLang language - walkthroughs supported on this host\n")
     results = []
     for title, fn in walkthroughs:
         print(f"[{title}]")

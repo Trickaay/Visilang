@@ -2,9 +2,9 @@
 
 # Walkthroughs
 
-Three routes into the umbrella, matching the landing page. Run the ones this host supports:
+Two routes into the VisiLang language. Run the ones this host supports:
 
-```powershell
+```sh
 python examples/run_walkthroughs.py
 ```
 
@@ -13,9 +13,8 @@ not a defect), **FAIL** (ran but did not satisfy its success condition). SKIPs d
 
 | # | Route | Points to | Needs | Runs on the staging host? |
 |---|---|---|---|---|
-| 1 | Run the mathematical reference | `packages/math-reference/` (sealed rc1 → `quickstart.py`) | Python + SymPy | **Yes** — 7 operations, verified-exact |
-| 2 | Try the computational examples | `packages/relativity-runtime/examples/` (template → contract → run → replay) | Python (stdlib) | **Yes** — 4/4 pipeline demos PASS |
-| 3 | Explore the research | `research/case-studies/certified-periods/` (period-bounds figure) | Python + Matplotlib | **Partial** — data validates; figure render SKIPs without Matplotlib |
+| 1 | Run the mathematical reference | `packages/math-reference/` (sealed rc1 → `quickstart.py`) | Python (stdlib; optional SymPy oracle) | **Yes** — 7 operations, verified-exact |
+| 2 | Try the computational examples | `packages/visilang-compiler/examples/` (template → contract → run → replay) | Python (stdlib) | **Yes** — 4/4 pipeline demos PASS |
 
 ## What each demonstrates
 
@@ -28,17 +27,21 @@ not a defect), **FAIL** (ran but did not satisfy its success condition). SKIPs d
    `formal_proof: NOT_PROVED` — they demonstrate the mechanism, not a proof. The GPU/SDL3 `.rfrk`
    and pygame demos in the same directory need the native toolchain and are **not** part of this
    runner.
-3. **Research.** Loads the transcribed certificate radii and (where Matplotlib is present)
-   regenerates the figure from the source table. It does **not** rerun a certificate verifier; the
-   scientific results live in the private sources (see
-   [`../research/dra/SOURCES.md`](../research/dra/SOURCES.md)).
 
-## Recorded result on the staging host (Windows, 2026-12-10)
+## Sibling projects (separate repositories)
+
+The research and the showcase that the landing site links to live in their own repositories:
+
+- **Domain Representation Algebra** — the mathematical basis VisiLang is built around:
+  <https://github.com/Trickaay/Domain-Representation-Algebra>
+- **Relativity** — the live Solar System gravity showcase/simulator:
+  <https://github.com/Trickaay/relativity>
+
+## Recorded result on the staging host (Windows)
 
 ```
 PASS  1. Run the mathematical reference
 PASS  2. Try the computational examples
-SKIP  3. Explore the research        (data OK; Matplotlib not installed)
 ```
 
 A fresh run belongs in the release environment; a historical PASS is never carried forward as fresh

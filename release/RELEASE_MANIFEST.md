@@ -4,13 +4,21 @@
 
 Unified VisiLang first release · staging prepared 2026-12-09 · **nothing published**.
 
+> **Repository split (2026-12-17).** This repository is now the **VisiLang language** only
+> (`packages/math-reference/` + `packages/visilang-compiler/` + `examples/`). The Domain
+> Representation Algebra moved to `Trickaay/Domain-Representation-Algebra`, the Relativity showcase to
+> `Trickaay/relativity` (keeping its own history), and the portal site to a dedicated Cross Dynamics
+> Pages repo. Entries below that mention `research/`, `docs/`, or an "umbrella" scope are the
+> **historical** record of how the public VisiLang compiler subset was derived; those research and
+> showcase identities now live in their own repositories.
+
 ## Component identities (exact, preserved)
 
 | Component | Source artifact | Version | SHA-256 |
 |---|---|---|---|
 | Mathematical reference | `VisiLang_Math_Reference_v0_1_0_rc1.zip` | 0.1.0-rc1 | `da30166c8c1f37ec7b78ad9dbf694c4c304d192a6c9d459876bec4324d630b84` |
-| Relativity runtime (private source) | `Relativity_0_1_0a18_Source.zip` (orig `relativity_v2-main(5).zip`) | 0.1.0a18 | `4209c6930fe291f2006b05625e750b7669c6116fc47b243dabde70e8ad3942ca` |
-| Relativity runtime (public derived) | `packages/relativity-runtime/` (scrubbed subset, 837 files) | 0.1.0a19-public3 | tree digest `cc67953a034c6a4d17cbfd4f4d9e28aa33404ee158ec02b79dc308d2280c0d8b` (supersedes public2 `4fcf1c1bbb444f69c3388c8613a99f1f77db5f2c9215be74beb999b828cbab02`; source checkpoint `949b7187819fbd1c0c9033456bb989239eee017fbfd8bd7521c3730ab6f61724`) |
+| VisiLang compiler (private source) | `Relativity_0_1_0a18_Source.zip` (orig `relativity_v2-main(5).zip`) | 0.1.0a18 | `4209c6930fe291f2006b05625e750b7669c6116fc47b243dabde70e8ad3942ca` |
+| VisiLang compiler (public derived) | `packages/visilang-compiler/` (scrubbed subset, 837 files) | 0.1.0a19-public3 | tree digest `cc67953a034c6a4d17cbfd4f4d9e28aa33404ee158ec02b79dc308d2280c0d8b` (supersedes public2 `4fcf1c1bbb444f69c3388c8613a99f1f77db5f2c9215be74beb999b828cbab02`; source checkpoint `949b7187819fbd1c0c9033456bb989239eee017fbfd8bd7521c3730ab6f61724`) |
 | DRA research planning | `DRA_Release_Planning_Packet_2026-12-09.zip` | planning-0.2 | `eaf1d2f2a3d413676a0963055da3fe17f4ac936701870c6515a29197b7b66ca9` |
 | Capability ledger | `Liquid_Metal_Language_Capability_Research_Ledger_v0_2.pdf` | 0.2 | `cee0aa4435bf856055bd4f98c66f4ee56e5868afd6d5d16ce92e394ad1c2a41d` |
 | Computational-language review | `VisiLang_Computational_Language_Review_Packet_2026-12-09.zip` | review-0.1 | `a270511df69d203268284c209e514570656fbfd19b229f2efa501fcda9264540` |
@@ -18,11 +26,11 @@ Unified VisiLang first release · staging prepared 2026-12-09 · **nothing publi
 
 ## Provenance & licence
 
-- Apache-2.0 for owner-authored release code (incl. Relativity runtime, per owner 2026-12-09).
+- Apache-2.0 for owner-authored release code (incl. VisiLang compiler, per owner 2026-12-09).
 - The sealed `rc1` ZIP is retained unchanged as a versioned asset; its identity never moves.
 - Relativity's original Python package name (`relativity_kernel_dsl`) is preserved.
 - The public Relativity component is a **derived** subset (current rev `0.1.0a19-public3`), not relabelled
-  source: see `packages/relativity-runtime/PROVENANCE_AND_SCRUB.md` for the source→derived chain and
+  source: see `packages/visilang-compiler/PROVENANCE_AND_SCRUB.md` for the source→derived chain and
   the exact scrub operations. Its tree digest is its own identity.
 - Imported third-party notices preserved where present.
 
@@ -87,7 +95,7 @@ Unified VisiLang first release · staging prepared 2026-12-09 · **nothing publi
   (`program_*` interpreter + static type layer + stdlib + `visilang_tool` + example apps) with 28
   `test_program_*` suites. Internal accounting/candidate-process files and one un-wired orphan were
   excluded; the three showcase `media/*.gif` are preserved from `public2`. Full detail in
-  `packages/relativity-runtime/PROVENANCE_AND_SCRUB.md`.
+  `packages/visilang-compiler/PROVENANCE_AND_SCRUB.md`.
 - **Checks on this host (not release evidence):** 837/837 files hash-verified against the source
   candidate manifests; new tree digest `cc67953a…` reproduces from `COMPONENT_SHA256SUMS.txt`;
   `compileall` **PASS**; leakage scan **clean**. The GPU/native suite and full `pytest` run remain

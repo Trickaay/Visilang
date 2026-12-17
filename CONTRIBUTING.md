@@ -5,10 +5,9 @@
 Thanks for your interest in VisiLang. This is an early, experimental release; the guidance below
 describes how the project is organised and the norms a contribution is expected to respect.
 
-> **Contribution sign-off is not yet finalised.** The owner will confirm the mechanism (a
-> lightweight Developer Certificate of Origin, or a Contributor License Agreement) before the
-> repository accepts outside contributions. Until then, treat this file as a draft and open an issue
-> to discuss a change before sending one.
+> **Contribution sign-off: Developer Certificate of Origin (DCO).** Sign off each commit
+> (`git commit -s`) to certify you have the right to submit it under the project's licence. This is an
+> early, experimental release — please open an issue to discuss a change before sending a large one.
 
 ## What lives here
 
@@ -18,28 +17,30 @@ reference are intentionally not part of it. Components:
 
 - `packages/math-reference/` — the sealed `0.1.0-rc1` reference. **Never edit the sealed ZIP.** A
   correction is published as a *new version*, never a relabelled old artifact.
-- `packages/relativity-runtime/` — the scrubbed public subset of the Relativity DSL, compiler and
-  reference runtimes, plus the standalone VisiLang language. It carries its own `LICENSE`, `NOTICE`
-  and `PROVENANCE_AND_SCRUB.md`.
-- `research/` — definitions, lineage and worked notes. Preserve historical filenames, source hashes
-  and theorem statements; corrections are kept as **labelled history**, not silent rewrites.
-- `examples/`, `docs/`, `release/` — walkthrough runner, site, and release records.
+- `packages/visilang-compiler/` — the scrubbed public subset of the Relativity kernel DSL compiler
+  and reference runtimes, plus the standalone VisiLang language. It carries its own `LICENSE`,
+  `NOTICE` and `PROVENANCE_AND_SCRUB.md`.
+- `examples/`, `release/` — the walkthrough runner and release records.
+
+The Domain Representation Algebra (the mathematical basis) and the Relativity showcase are **separate
+repositories**, each with its own licence and contribution terms:
+<https://github.com/Trickaay/Domain-Representation-Algebra> · <https://github.com/Trickaay/relativity>
 
 ## Running the code
 
 This release runs from a **source checkout** — no install step is required. From
-`packages/relativity-runtime/`:
+`packages/visilang-compiler/`:
 
 ```sh
 PYTHONPATH=src python -B -m pytest -q          # component tests
 PYTHONPATH=src python -B -m relativity_kernel_dsl.visilang_tool run apps/calculator/calculator.vl
 ```
 
-The umbrella walkthroughs run with `python examples/run_walkthroughs.py`.
+The walkthroughs run with `python examples/run_walkthroughs.py`.
 
 ## Changing a derived component
 
-`packages/relativity-runtime/` is a **derived revision** with a content-addressed identity. If you
+`packages/visilang-compiler/` is a **derived revision** with a content-addressed identity. If you
 change any content file under it:
 
 1. Regenerate its `COMPONENT_SHA256SUMS.txt` and record the **new tree digest** (the derivation

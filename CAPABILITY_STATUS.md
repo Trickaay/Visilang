@@ -18,8 +18,8 @@ Honest capability table. Each row states what runs **now** and what is explicitl
 | `feature_vector` transport | A float64 feature-vector representation + transport for bounded similarity/ranking (renamed from an internal name in the public subset) | A feature vector is **not** a source record, lossless payload, permission, signature or model tokenizer |
 | VisiLang general-purpose language (`program_*`) | A bounded tree-walking interpreter with a **sound static type layer**: collections, first-class functions, tagged unions with exhaustive `match`, cross-module types, and a small stdlib (list/map/dict/math/option/result/text); a `visilang_tool` build/run/test entry point and example `.vl` apps. Covered by **28 `test_program_*` suites** plus app tests | **Not** a production language runtime: no FFI/C-ABI, no package ecosystem, performance is unoptimised, and the static checker is **bounded** (it is not a full type system or soundness proof). Separate from the kernel/GPU path |
 
-**Component version tracks are separate:** the mathematical `rc1` and Relativity `a19` are
-independent version lines.
+**Component version tracks are separate:** the mathematical `rc1` and the VisiLang compiler `a19`
+are independent version lines.
 
 **Model-assisted results (attribution discipline):** any published model-assisted result must
 attribute arithmetic, argument selection and routing to the component that performed them. Any

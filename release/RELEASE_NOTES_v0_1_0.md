@@ -15,7 +15,7 @@ the representation research guiding their next integration.
 | Component | Version | What it is |
 |---|---|---|
 | Mathematical reference | `0.1.0-rc1` (`da30166c…`) | Sealed, Apache-2.0, 7 bounded operations, deterministic evaluator + glyph codec, stdlib-only |
-| Relativity runtime | `0.1.0a19-public3` (tree `cc67953a…`) | Scrubbed public subset of the Relativity DSL: `.rfrk` kernel compiler → GLSL/SDL3-GPU, pipeline/contract tooling, TensorIR, TernPipe, reference `ModelRuntime`, storage-image/sampler2D codegen, and a standalone general-purpose language. Apache-2.0, no trained weights |
+| VisiLang compiler | `0.1.0a19-public3` (tree `cc67953a…`) | Scrubbed public subset of the Relativity DSL: `.rfrk` kernel compiler → GLSL/SDL3-GPU, pipeline/contract tooling, TensorIR, TernPipe, reference `ModelRuntime`, storage-image/sampler2D codegen, and a standalone general-purpose language. Apache-2.0, no trained weights |
 | DRA research | planning-0.2 | Domain Representation Algebra: definitions, corrected COGA→STGA→TVA lineage, worked examples, claim-to-source index |
 | Case studies | note-0.1 | Certified-period K3 note + the precise open Hodge-correspondence question |
 
@@ -26,7 +26,7 @@ the representation research guiding their next integration.
 the figure needs Matplotlib, which isn't installed here). SKIP is "unsupported host", not a defect.
 
 **Supported install:** a source checkout, with no install step. To run a VisiLang program, from
-`packages/relativity-runtime/`: `PYTHONPATH=src python -B -m relativity_kernel_dsl.visilang_tool run
+`packages/visilang-compiler/`: `PYTHONPATH=src python -B -m relativity_kernel_dsl.visilang_tool run
 apps/calculator/calculator.vl`. An installable wheel / console CLI is **deferred** to a later
 reviewed revision — the current packaging metadata is a draft (missing example data and entry
 points), so the wheel is not a supported install path for this release.
@@ -60,9 +60,9 @@ VisiLang→TVT compiler.
 
 ## Provenance & licensing
 
-- Apache-2.0 for owner-authored release code (math reference, Relativity runtime). The sealed rc1
+- Apache-2.0 for owner-authored release code (math reference, VisiLang compiler). The sealed rc1
   ZIP is retained unchanged; the Relativity public component is a **derived** revision with its own
-  identity (see `packages/relativity-runtime/PROVENANCE_AND_SCRUB.md`), not a relabelling of source.
+  identity (see `packages/visilang-compiler/PROVENANCE_AND_SCRUB.md`), not a relabelling of source.
 - DRA source links (S1–S14) are private and must be replaced with public locations before publishing;
   the research payload selection is an owner step.
 - Fresh verification runs in the release environment on the exact published tree; historical PASS

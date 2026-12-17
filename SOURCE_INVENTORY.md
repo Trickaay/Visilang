@@ -1,5 +1,5 @@
 <!-- PRIVATE STAGING — not published. Inventory authored 2026-12-12; read-only mapping of the
-     existing tree. It adds no file inside packages/relativity-runtime and changes no component
+     existing tree. It adds no file inside packages/visilang-compiler and changes no component
      identity. -->
 
 # VisiLang source inventory & qualification status
@@ -16,8 +16,8 @@ remaining owner steps see [`README.md`](README.md).
   (`da30166c…`) is **never edited**. Any change is a new component revision, never a relabelled
   artifact.
 - **Derived-tree identity:** the Relativity subset is pinned by
-  `packages/relativity-runtime/COMPONENT_SHA256SUMS.txt` (837 listed files). **Any** edit inside
-  `packages/relativity-runtime/` changes that identity and requires a new derived revision named by
+  `packages/visilang-compiler/COMPONENT_SHA256SUMS.txt` (837 listed files). **Any** edit inside
+  `packages/visilang-compiler/` changes that identity and requires a new derived revision named by
   the owner (current: `0.1.0a19-public3`, tree `cc67953a…`; refreshed from checkpoint `949b7187…`,
   superseding `0.1.0a18-public2`). This inventory lives at the **repo root**, outside that
   subset, precisely so it changes no identity.
@@ -28,9 +28,9 @@ remaining owner steps see [`README.md`](README.md).
 | Package | Version | What it is | Licence |
 |---|---|---|---|
 | `packages/math-reference/` | `0.1.0-rc1` (`da30166c…`) | Sealed mathematical reference: 7 bounded operations, canonical JSON requests, deterministic evaluator, glyph codec; **stdlib-only** | Apache-2.0 |
-| `packages/relativity-runtime/` | `0.1.0a19-public3` | The Relativity DSL + compiler + typed IR stack + reference runtimes, **plus the standalone VisiLang general-purpose language** (`program_*`); scrubbed public subset; **no trained weights** | Apache-2.0 |
+| `packages/visilang-compiler/` | `0.1.0a19-public3` | The Relativity DSL + compiler + typed IR stack + reference runtimes, **plus the standalone VisiLang general-purpose language** (`program_*`); scrubbed public subset; **no trained weights** | Apache-2.0 |
 
-Source size (relativity-runtime): **175** top-level modules in `src/relativity_kernel_dsl/` (incl.
+Source size (visilang-compiler): **175** top-level modules in `src/relativity_kernel_dsl/` (incl.
 the `program_*` general-purpose language and `_planetary_math_v1`/`resource_set_layout_v1`), plus
 `relativity_lpb/` (7), `relativity_visualization/` (6) and `_experimental_v1/` (4); **215+** test
 modules **plus the 28 `test_program_*` GP-language suites**; **16** golden suites; three versioned
@@ -98,11 +98,13 @@ reference model**; it must remain distinct from the separate, larger model-train
 
 ## Git state & preserved work
 
-- Branch `main`; the staging tree is **committed locally** (First commit `fd198f5`, then the
-  `0.1.0a19-public3` relativity-runtime refresh and the release-prep commits) and the working tree is
-  clean. **Nothing is pushed** — pushing, repository creation, tagging and release bodies are owner
-  actions. Remote: `github.com/Trickaay/Visilang` (private).
-- The `0.1.0a19-public3` refresh is a declared **derived revision** of `packages/relativity-runtime/`
+- This repository is now the **VisiLang language** only; the DRA research, the Relativity showcase
+  and the portal site are **separate repositories**. The restructure (remove `research/` + the
+  DRA-preview `docs/`; rename `packages/relativity-runtime` → `packages/visilang-compiler`, tree
+  digest `cc67953a…` unchanged; reframe the docs) is staged on branch `split/visilang-language`; the
+  working tree is clean. **Nothing is pushed** — pushing, repository creation, tagging and release
+  bodies are owner actions. Remote: `github.com/Trickaay/Visilang` (private).
+- The `0.1.0a19-public3` refresh is a declared **derived revision** of `packages/visilang-compiler/`
   with its own regenerated identity (`cc67953a…`, see its `PROVENANCE_AND_SCRUB.md`); the sealed rc1
   zip is unchanged.
 
