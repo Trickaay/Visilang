@@ -15,10 +15,15 @@ tagged, or given a DOI.
 
 - ☐ **Confirm the public repository shape** — one umbrella repo (current staging) vs. separate repos.
   Staging is built for the umbrella.
+separate repos, relativity is for the showcase/simulator there is the separate dra and visilang repos for their public versions - 
+is contained in attached zip
 - ☐ **Contributor agreement / sign-off** (DCO or CLA?) — stated as "owner decision" in
   [`../CONTRIBUTING.md`](../CONTRIBUTING.md); fill it in before opening to external contributors.
+ Apache 2.0 / MIT + DCO for language; Proprietary for IDE/Cloud 
+
 - ☐ **What ships in the first cut** — the release is useful before the VisiLang→TVT adapter is
   finished; decide whether research payload selection (section C) blocks release 1 or follows it.
+ follows 
 
 ## B. Per-component readiness
 
@@ -56,13 +61,13 @@ tagged, or given a DOI.
 
 **Public site (`docs/`)**
 - ✓ `docs/index.html` built, self-contained, rendered-browser check PASS (toggle + figure live).
-- ☐ Drop/adjust the "research-page preview · not published" label at publication.
-- ☐ Keep an original Cross Dynamics visual design (reference site informed only the IA).
+- ☐ Drop/adjust the "research-page preview · not published" label at publication. yes 
+- ☐ Keep an original Cross Dynamics visual design (reference site informed only the IA) there is one located in "C:\Users\lord-\Downloads\cross-dynamics-pages.zip" .
 
 - ☐ **Release-run evidence for the live oracle:** set `RELATIVITY_LEGACY_FRAME_GRAPH` and record the
-  skip count; without it the legacy-oracle tests (and the whole ExecutionGraph rebuild test) skip.
+  skip count; without it the legacy-oracle tests (and the whole ExecutionGraph rebuild test) skip.yes
 - ☐ Optional doc pass: about ten historical docs still mention excluded `experiments/…` paths as
-  plain-text run instructions (not links).
+  plain-text run instructions (not links).sanitize
 
 ## C. Research payload & links (the private→public boundary)
 
@@ -115,7 +120,7 @@ tagged, or given a DOI.
   assisted derivation, code, verification).
 - ☐ Archive a tagged research edition with a version-specific DOI (Zenodo integration) if desired.
 - ☐ Keep expectations honest: a DOI identifies an artifact, it does not validate its claims; the
-  research does **not** claim the Hodge conjecture or nearness to a solution.
+  research does **not** claim the Hodge conjecture or nearness to a solution. yes I am happy with that
 
 ---
 
