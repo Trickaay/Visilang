@@ -91,10 +91,17 @@ tagged, or given a DOI.
 
 ## E. Repository creation & publish (owner actions)
 
-- ☐ Create the repository; add top-level README, `CAPABILITY_STATUS.md`, `CONTRIBUTING.md`, `LICENSE`.
+- ◑ Create the repository; add top-level README, `CAPABILITY_STATUS.md`, `CONTRIBUTING.md`, `LICENSE`.
+  Root `LICENSE` (Apache-2.0) and `NOTICE` are **drafted**; `CONTRIBUTING.md`, and the terms for
+  `research/` and for external contributions, are still to confirm.
 - ☐ Apache-2.0 for owner-authored code; preserve third-party notices in imported components.
 - ☐ Publish the chosen scoped edition(s); tag; write release bodies (draft in
   [`RELEASE_NOTES_v0_1_0.md`](RELEASE_NOTES_v0_1_0.md)).
+- ☐ **Publish via a clean export (chosen approach).** Strip the staging banners in the final
+  pre-tag tree, then build the public repository with **fresh history** from that exact approved
+  tree (e.g. a fresh `git init` / orphan branch with a single initial commit), so that no staging
+  commit or `PRIVATE STAGING` content ever enters the public record. Keep **this** staging
+  repository private as the original; do **not** push its existing history.
 - ☐ Enable GitHub Pages from `docs/` if serving the site there.
 
 ## F. Citation, DOI & credit

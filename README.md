@@ -23,6 +23,20 @@ the representation research guiding their next integration.
 
 Run the supported routes with `python examples/run_walkthroughs.py`.
 
+### Install & run (first release)
+
+This first release runs from a **source checkout** — the supported route; no install step is needed
+to run the walkthroughs. To run a VisiLang program directly, from `packages/relativity-runtime/`:
+
+```sh
+PYTHONPATH=src python -B -m relativity_kernel_dsl.visilang_tool run apps/calculator/calculator.vl
+```
+
+An installable wheel / console CLI is **deferred to a later reviewed revision**: the current
+packaging metadata is a draft (it omits some example data and the entry points), so the wheel is not
+a supported install path for this release. The proposal lives in
+`packages/relativity-runtime/packaging/`.
+
 ## Components
 
 | Component | Path | Version | Status |
@@ -40,6 +54,9 @@ See `CAPABILITY_STATUS.md` for exactly what each component does and does **not**
 ## Licence
 
 Apache-2.0 is the settled choice for owner-authored release code, including the Relativity runtime
-in this release. Imported components preserve their applicable existing and third-party notices.
-The sealed `rc1` ZIP is never edited; any source change gets a new component revision and fresh
-verification, never a relabelled old artifact.
+in this release. The repository root carries the Apache-2.0 `LICENSE` and a `NOTICE`; the components
+under `packages/` keep their own `LICENSE`/`NOTICE`, preserved intact. Terms for the research
+material under `research/` and for external contributions are confirmed separately by the owner.
+Imported components preserve their applicable existing and third-party notices. The sealed `rc1` ZIP
+is never edited; any source change gets a new component revision and fresh verification, never a
+relabelled old artifact.

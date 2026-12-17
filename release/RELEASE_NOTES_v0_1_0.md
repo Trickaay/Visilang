@@ -25,6 +25,12 @@ the representation research guiding their next integration.
 **computational examples PASS** (4/4 stdlib pipeline demos), **research SKIP** (period data validates;
 the figure needs Matplotlib, which isn't installed here). SKIP is "unsupported host", not a defect.
 
+**Supported install:** a source checkout, with no install step. To run a VisiLang program, from
+`packages/relativity-runtime/`: `PYTHONPATH=src python -B -m relativity_kernel_dsl.visilang_tool run
+apps/calculator/calculator.vl`. An installable wheel / console CLI is **deferred** to a later
+reviewed revision — the current packaging metadata is a draft (missing example data and entry
+points), so the wheel is not a supported install path for this release.
+
 ## The next language milestone
 
 > A VisiLang computational profile accepts typed new inputs, computes named intermediate values

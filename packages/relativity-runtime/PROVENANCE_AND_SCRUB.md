@@ -161,6 +161,29 @@ source and the core-gate tests that need the excluded `docs/worklog/` gate recor
 carried forward **as documented known failures** — no gates removed, no redacted records added, no
 hashes re-pinned. They are to be recorded fresh in the release environment.
 
+**Known failures newly surfaced in `a19-public3` (refresh-introduced, documented).** Folding the
+sampler2D / storage-image2D kernel work into this subset modified six reviewed IR source files in
+`src/relativity_kernel_dsl/` — `_ir_codegen_glsl.py`, `_ir_dump.py`, `_ir_lowering.py`,
+`_ir_model.py`, `_ir_validation.py` and `typed_ir_interpreter_v1.py`. Those files are hash-pinned by
+the reviewed-evidence manifests of five golden suites, so their `test_manifest_is*` /
+`test_reviewed_files_exist` assertions now **fail** where they **passed on `public2`**:
+
+| Golden suite (under `tests/`) | Pinned assertion (approx. line) |
+| --- | ---: |
+| `test_execution_graph_goldens_v1.py` | 423 |
+| `test_execution_scope_contract_goldens_v1.py` | 347 |
+| `test_scratch_contract_goldens_v1.py` | 327 |
+| `test_segmented_reduce_goldens_v1.py` | 367 |
+| `test_synchronization_contract_goldens_v1.py` | 411 |
+
+These failures invalidate the **reviewed identity** of the six inputs; they do **not** by themselves
+establish a wrong computation. Per owner decision they ship **as documented known exceptions** with
+claims narrowed accordingly: the reviewed-evidence pins for these six files are **stale against the
+`a19` source** and are deliberately **not re-pinned here**. The proper resolution — reviewing the
+six diffs, reproducing the relevant evidence in the release environment, and approving replacement
+digests as a **new derived revision + rebuilt checksums + re-review** — is deferred to the release
+environment. No blanket hash replacement is performed.
+
 **Checks on this host (not release evidence):** all **837/837** files hash-verified against the
 source candidate manifests during materialization; the new derived tree digest
 `cc67953a034c6a4d17cbfd4f4d9e28aa33404ee158ec02b79dc308d2280c0d8b` reproduces from the regenerated
