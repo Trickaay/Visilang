@@ -75,8 +75,10 @@ tagged, or given a DOI.
 - ☐ Preserve historical filenames, source hashes and theorem statements; keep corrections as labelled
   history (COGA/STGA/TVA), not silent rewrites.
 
-- ☐ **Staging banners:** 22 files open with a `PRIVATE STAGING — not published` HTML comment (now
-  including `CITATION.cff`); strip or adjust them in the final pre-tag commit.
+- ☐ **Staging banners:** 22 files begin with a `PRIVATE STAGING — not published` marker on their
+  first line (including `CITATION.cff` and `CONTRIBUTING.md`); strip or adjust them in the final
+  pre-tag commit. Regenerate the exact list with a first-line scan over tracked files — every
+  occurrence in the tree is a leading banner, none hidden in file bodies.
 - ☐ **Decide whether `release/` ships** (this checklist and `RELEASE_MANIFEST.md` describe the private
   staging history, including the corrected personal-path incident).
 - ☐ **Confirm the "Sims" edition label** (`research/dra/SOURCES.md:24`, `docs/index.html:233`) is fine
@@ -92,8 +94,8 @@ tagged, or given a DOI.
 ## E. Repository creation & publish (owner actions)
 
 - ◑ Create the repository; add top-level README, `CAPABILITY_STATUS.md`, `CONTRIBUTING.md`, `LICENSE`.
-  Root `LICENSE` (Apache-2.0) and `NOTICE` are **drafted**; `CONTRIBUTING.md`, and the terms for
-  `research/` and for external contributions, are still to confirm.
+  Root `LICENSE` (Apache-2.0), `NOTICE` and a draft `CONTRIBUTING.md` are **in place**; the
+  contribution sign-off mechanism (DCO vs CLA) and the terms for `research/` are still to confirm.
 - ☐ Apache-2.0 for owner-authored code; preserve third-party notices in imported components.
 - ☐ Publish the chosen scoped edition(s); tag; write release bodies (draft in
   [`RELEASE_NOTES_v0_1_0.md`](RELEASE_NOTES_v0_1_0.md)).
