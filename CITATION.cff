@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use VisiLang, please cite it using the metadata below."
+title: VisiLang
+abstract: >-
+  VisiLang explores giving a mathematical operation a stable typed identity, a readable
+  textual label, and a visual representation of the same meaning. This first release bundles
+  an executable bounded mathematical reference (seven operations, standard-library only), a
+  scrubbed public subset of the Relativity DSL, compiler and reference runtimes — including a
+  standalone general-purpose language — and the representation research guiding their
+  integration. It is an experimental prerelease.
+type: software
+authors:
+  - family-names: Cross
+    given-names: Richard
+    affiliation: Cross Dynamics
+license: Apache-2.0
+repository-code: "https://github.com/Trickaay/Visilang"
+version: 0.1.0-rc1
+keywords:
+  - typed computation
+  - domain-specific language
+  - mathematical reference
+  - visual language
+  - compiler

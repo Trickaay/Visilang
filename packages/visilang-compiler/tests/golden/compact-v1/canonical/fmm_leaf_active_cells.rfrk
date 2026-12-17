@@ -1,0 +1,7 @@
+field candidate_cell_ids: u32[]
+field occupancy: u32[]
+field active_cell_ids: u32[]
+field active_count: u32[]
+
+kernel fmm_leaf_active_cells_compact_v1(count: u32):
+    compact input=candidate_cell_ids selector=occupancy output=active_cell_ids result_count=active_count count=count type=u32 predicate=nonzero_u32 scope=dispatch order=source

@@ -1,0 +1,63 @@
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct UBO
+{
+    uint n;
+    char _m1_pad[12];
+    packed_float3 scene_min;
+    float scene_scale;
+};
+
+struct Positions
+{
+    float4 positions[1];
+};
+
+struct Morton
+{
+    uint morton[1];
+};
+
+struct PrimIndex
+{
+    uint prim_index[1];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(64u, 1u, 1u);
+
+static inline __attribute__((always_inline))
+uint expand_bits_shadow(thread uint& v)
+{
+    v = (v * 65537u) & 4278190335u;
+    v = (v * 257u) & 251719695u;
+    v = (v * 17u) & 3272356035u;
+    v = (v * 5u) & 1227133513u;
+    return v;
+}
+
+kernel void main0(constant UBO& ubo [[buffer(0)]], device Positions& _65 [[buffer(1)]], device Morton& _104 [[buffer(2)]], device PrimIndex& _124 [[buffer(3)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= ubo.n)
+    {
+        return;
+    }
+    float3 p = (_65.positions[i].xyz - float3(ubo.scene_min)) * ubo.scene_scale;
+    uint x = uint(fast::clamp(p.x, 0.0, 1023.0));
+    uint y = uint(fast::clamp(p.y, 0.0, 1023.0));
+    uint z = uint(fast::clamp(p.z, 0.0, 1023.0));
+    uint param = x;
+    uint _108 = expand_bits_shadow(param);
+    uint param_1 = y;
+    uint _112 = expand_bits_shadow(param_1);
+    uint param_2 = z;
+    uint _117 = expand_bits_shadow(param_2);
+    _104.morton[i] = ((_108 << 2u) | (_112 << 1u)) | _117;
+    _124.prim_index[i] = i;
+}
+

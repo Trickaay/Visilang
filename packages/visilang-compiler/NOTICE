@@ -1,0 +1,17 @@
+Relativity — VisiLang computational runtime
+Copyright 2026 Richard Cross
+A Cross Dynamics project.
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+these files except in compliance with the License. See the accompanying LICENSE.
+
+This public component is a curated subset derived from the private Relativity DSL
+source (internal version 0.1.0a18). The public subset deliberately excludes
+internal development logs, experiment harnesses, and private research-corpus
+intake materials, and renames an internal feature-representation subsystem to a
+neutral name. It carries no trained model weights.
+
+Third-party runtime/test dependencies are installed separately under their own
+licences and are not bundled here: NumPy, pygame-ce, PySDL3, pytest. The GLSL
+toolchain (glslangValidator, spirv-cross) is an external build-time dependency
+distributed by its own authors under its own licence.

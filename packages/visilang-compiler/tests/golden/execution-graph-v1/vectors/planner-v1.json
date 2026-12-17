@@ -1,0 +1,143 @@
+{
+  "schema": "relativity.execution-graph-planner-vectors/v1",
+  "cases": [
+    {
+      "name": "empty",
+      "edges": [],
+      "stages": []
+    },
+    {
+      "name": "independent",
+      "edges": [],
+      "stages": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "name": "chain",
+      "edges": [
+        {
+          "source_id": "a",
+          "destination_id": "b",
+          "reasons": [
+            {
+              "kind": "RAW",
+              "resource_id": "r"
+            },
+            {
+              "kind": "WAW",
+              "resource_id": "r"
+            }
+          ]
+        },
+        {
+          "source_id": "a",
+          "destination_id": "c",
+          "reasons": [
+            {
+              "kind": "RAW",
+              "resource_id": "r"
+            }
+          ]
+        },
+        {
+          "source_id": "b",
+          "destination_id": "c",
+          "reasons": [
+            {
+              "kind": "RAW",
+              "resource_id": "r"
+            }
+          ]
+        }
+      ],
+      "stages": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ]
+    },
+    {
+      "name": "diamond",
+      "edges": [
+        {
+          "source_id": "root",
+          "destination_id": "left",
+          "reasons": [
+            {
+              "kind": "EXPLICIT",
+              "resource_id": null
+            },
+            {
+              "kind": "RAW",
+              "resource_id": "a"
+            }
+          ]
+        },
+        {
+          "source_id": "root",
+          "destination_id": "right",
+          "reasons": [
+            {
+              "kind": "EXPLICIT",
+              "resource_id": null
+            },
+            {
+              "kind": "RAW",
+              "resource_id": "a"
+            }
+          ]
+        },
+        {
+          "source_id": "left",
+          "destination_id": "join",
+          "reasons": [
+            {
+              "kind": "EXPLICIT",
+              "resource_id": null
+            },
+            {
+              "kind": "RAW",
+              "resource_id": "b"
+            }
+          ]
+        },
+        {
+          "source_id": "right",
+          "destination_id": "join",
+          "reasons": [
+            {
+              "kind": "EXPLICIT",
+              "resource_id": null
+            },
+            {
+              "kind": "RAW",
+              "resource_id": "c"
+            }
+          ]
+        }
+      ],
+      "stages": [
+        [
+          "root"
+        ],
+        [
+          "left",
+          "right"
+        ],
+        [
+          "join"
+        ]
+      ]
+    }
+  ]
+}

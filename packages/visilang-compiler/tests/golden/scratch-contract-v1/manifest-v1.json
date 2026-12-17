@@ -1,0 +1,159 @@
+{
+  "schema": "relativity.scratch-reviewed-evidence-manifest/v1",
+  "status": "PASS_HEADLESS_CONTRACT-candidate",
+  "review_state": "READY_FOR_INDEPENDENT_REVIEW",
+  "artifacts": [
+    {
+      "path": "canonical/scratch_v1.comp.glsl",
+      "sha256": "f3b159cc6013c5cfc954d3d878aa8d757f058947454476255c29436043b4325b",
+      "size": 10249,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "canonical/scratch_v1.metadata.json",
+      "sha256": "16d868947a91fed2aff1ebd56d238d6693a8d644360a994a4f4bc7fceba07fd5",
+      "size": 1770,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/scratch_v1.private-ir.json",
+      "sha256": "b2994e7ec0e6e98163c480518a79fb90cef978331d4eca5f2285aa04e3e1bf2b",
+      "size": 168221,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/scratch_v1.rfrk",
+      "sha256": "9e82ed9b07021b9912b695e45218fbd96f2878f8765975d525ad4fa03d5ff3b2",
+      "size": 253,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "canonical/scratch_v1.spirv-dis.txt",
+      "sha256": "ff8f61dfbca5ba7ddac6dbf55b29e6f8a61b0ab7f08dc87bb36cb1d448b8f732",
+      "size": 45534,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "canonical/scratch_v1.spv",
+      "sha256": "e9d92bea177664219d1cb808eabc774ce6bc56498fee90496c4dca408c950c2d",
+      "size": 14532,
+      "media_type": "application/vnd.khronos.spir-v"
+    },
+    {
+      "path": "canonical/scratch_v1.translated-only.msl",
+      "sha256": "071a3201dcc2645ad83a45e4bab14f8c80e2c4847d206ebf69a9dd4daa81be0d",
+      "size": 11408,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "semantic/bounded-real-bvh-v1.json",
+      "sha256": "dd420e19d612b1c6c7789ffec5f5cf10850dcd1adc12547d88402f56771ceca1",
+      "size": 27920,
+      "media_type": "application/json"
+    },
+    {
+      "path": "semantic/histogram-vectors-v1.bin",
+      "sha256": "2d599c8a22bd8b13ea86ff5e9f18b933d79385369439354447ca3e5d64523262",
+      "size": 12288,
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "semantic/histogram-vectors-v1.json",
+      "sha256": "baf45dfe92ed3c8e266fa6142b7e169686d05388c8dd203630aa09024de68a79",
+      "size": 8909,
+      "media_type": "application/json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "glslangValidator",
+      "version": "Glslang Version: 11:16.4.0",
+      "sha256": "82cbcb538fe8e9c5773fc13a35a41df3d22124754c4e3d2edad5d7e4a2602e12"
+    },
+    {
+      "name": "spirv-dis",
+      "version": "SPIRV-Tools v2026.3 v2026.3.rc1-0-gb707790a",
+      "sha256": "decbe91bd0693eae5d1e7c4d41014ab27455412c0013a35d1b280ba368dc6c01"
+    },
+    {
+      "name": "spirv-cross",
+      "version": "Git commit: vulkan-sdk-1.4.350.0-32-g6c09849f Timestamp: 2026-07-27T16:38:29",
+      "sha256": "d78687cd0bfadec0734dc7b1688c4d3e971d6537f5fc1545ee3a4c44b1c9851e"
+    }
+  ],
+  "protected_sources": [
+    {
+      "path": "src/relativity_kernel_dsl/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_model.py",
+      "sha256": "4c297f923f89f49e77e5cc72d59408a1cd96c973355aab685867178ffa0eab85"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_validation.py",
+      "sha256": "63575f0d290da800cef5c71c0684becbe63a366aedbb87eb3f67075fcd17d0b0"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_dump.py",
+      "sha256": "49c8816c8601f61ac7d07eb1a883d755e95f5921e23950b7fabc9c5b1b8268b8"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_codegen_glsl.py",
+      "sha256": "229d0d1ba2b8705e6ba0b946181173df419ab4ef906157e64b33101d32b9f31d"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_poc0_adapter.py",
+      "sha256": "70848d378333083cbab5055af0355b5547c6ce28651e6ef9b5459d5113931cce"
+    },
+    {
+      "path": "tests/test_poc0_golden.py",
+      "sha256": "ab4f83ecf020f5acb6f28023a1baab35cd20795bd274c74321bcb2b30a0b97df"
+    },
+    {
+      "path": "tests/test_reduce_core_gate_v1.py",
+      "sha256": "e14520aa9585c2b471b44732daeb827620839e65cac987e32fbbb25c52df2a42"
+    },
+    {
+      "path": "tests/test_scan_core_gate_v1.py",
+      "sha256": "5c719fb827add56645387c5558083d264f738b7110c5293fabef592a197b6aa5"
+    },
+    {
+      "path": "tests/test_compact_core_gate_v1.py",
+      "sha256": "d3327d2a3efdc5c1597939a995f7c5e4102e88ddc1ab20fa758b2b7d8586310f"
+    },
+    {
+      "path": "tests/test_segmented_reduce_goldens_v1.py",
+      "sha256": "1e6b33567b5f09eb652e829317959eef0afb4c951bce2175157d366886322648"
+    }
+  ],
+  "trust": {
+    "reviewed_canonical_evidence": true,
+    "closed_ordered_artifact_set": true,
+    "tool_bound_translation_artifacts": true,
+    "tool_independent_histogram_semantics": true,
+    "test_time_regeneration": false,
+    "mutable_evidence_accepted": false,
+    "unkeyed_sha256_authentication": false,
+    "provenance_established": false,
+    "external_review_required": true
+  },
+  "claims": {
+    "cooperative": false,
+    "barrier": false,
+    "atomic": false,
+    "native": false,
+    "runtime": false,
+    "performance": false,
+    "simplification": false,
+    "pipeline_migration": false,
+    "public": false,
+    "authentication": false,
+    "provenance": false
+  },
+  "msl": {
+    "translation_only": true,
+    "compiled": false,
+    "executed": false
+  }
+}

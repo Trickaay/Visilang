@@ -1,0 +1,14 @@
+{
+  "schema": "relativity.native-msl-integrity/v1",
+  "baseline_id": "native-msl-v1-helper",
+  "typed_ir_sha256": "4b17792cfa4387d2362c0cc2d691fb6fca902ae89d482ce5b3165473c2a98963",
+  "msl_sha256": "7c0229c729758205ce13a4e687d4cf257b6c3474b771638d3011f45a037224ec",
+  "metadata_sha256": "68f1c7fbb88dcad05c1e6ab1b43fec6a8e35436e6e3d6470b5e0d520801c13e0",
+  "inspection_sha256": "9f5eb33f965c226f6edbe0d6ad8bb717cd0c5e37d417e780a3177917468adfe6",
+  "emitter_source_identity": "relativity_kernel_dsl.native_msl_v1:source/v1",
+  "emitter_source_sha256": "fac5e9a2e6108d65cff18dc85595edcc31f61771dad2324da72b12e2ab65f4d9",
+  "inspector_source_identity": "relativity_kernel_dsl.native_msl_inspection_v1:source/v1",
+  "inspector_source_sha256": "05f03eadcc78d9ec46e3a467c9b4a4c69a6e0ec097593d4e3585841652e8e213",
+  "provenance_authenticated": false,
+  "sha256_is_authentication": false
+}

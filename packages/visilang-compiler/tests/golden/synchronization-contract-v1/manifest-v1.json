@@ -1,0 +1,209 @@
+{
+  "schema": "relativity.synchronization-reviewed-evidence-manifest/v1",
+  "status": "PASS_HEADLESS_COOPERATIVE_CONTRACT-candidate",
+  "review_state": "READY_FOR_INDEPENDENT_REVIEW",
+  "artifacts": [
+    {
+      "path": "canonical/synchronization_v1.comp.glsl",
+      "sha256": "cc07f633b6dd195d3ddf6a120fb78ea11c06a93b06072f23a7982cb307278cda",
+      "size": 958,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "canonical/synchronization_v1.metadata.json",
+      "sha256": "881b2e5187dbf61dfbc592be23cde1289c60100f6b5dc0b437a60806f420c25a",
+      "size": 1854,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/synchronization_v1.private-ir.json",
+      "sha256": "3e6a1b9a5e11771b4f81e80e81c4404cae09398bbab8dd5be374f2100a39ea66",
+      "size": 10349,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/synchronization_v1.rfrk",
+      "sha256": "3fedbd2d0ff050c176c1480b3bf4208f7b944c830d00d70215604029f4c3ebc4",
+      "size": 688,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "canonical/synchronization_v1.spirv-dis.txt",
+      "sha256": "be094db47ddcc4318ae0dedde5acb91cbdfcc1420faaa129bd4cc5900ec74ffe",
+      "size": 8230,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "canonical/synchronization_v1.spv",
+      "sha256": "b193cf893213ad27d7d3e6166330afe04076cbbe16d1565f89b0af706f627543",
+      "size": 2928,
+      "media_type": "application/vnd.khronos.spir-v"
+    },
+    {
+      "path": "canonical/synchronization_v1.static-proof.json",
+      "sha256": "d551d283d7ea00767a4dd7708e64a951c5efc0bca955bd2f12e34c362d399cb0",
+      "size": 190060,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/synchronization_v1.translated-only.msl",
+      "sha256": "05cac7f6e3dc569ca27e240c5a8cfc419334dd7acd0adf103fd171e65bcf4dd5",
+      "size": 2324,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "proof/abstract-machine-v1.json",
+      "sha256": "c002fced248d4cc009128f77f89253272063d75388b24760099493cd440b0259",
+      "size": 48456,
+      "media_type": "application/json"
+    },
+    {
+      "path": "proof/model-check-v1.json",
+      "sha256": "63940bb08407be7e698705dd47980750661cb1214beb78cab7ef0f7428c0b1fa",
+      "size": 36332,
+      "media_type": "application/json"
+    },
+    {
+      "path": "proof/weakened-counterexamples-v1.json",
+      "sha256": "f2f1ecb4446bd985a8d3170f913ced5f125c41535bba1d7144d8e14e298f72da",
+      "size": 40197,
+      "media_type": "application/json"
+    },
+    {
+      "path": "semantic/corrected-real-bvh-v1.json",
+      "sha256": "c4ae84d8eaa6b81e7d207b9b6185259a7db90bff884c5c1ce58512da5352cceb",
+      "size": 28130,
+      "media_type": "application/json"
+    },
+    {
+      "path": "semantic/histogram-vectors-v1.bin",
+      "sha256": "f992e2ef4f37494b29594633c5012e9f5f06a2110a68ebcb60b4c97e7698928a",
+      "size": 12288,
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "semantic/histogram-vectors-v1.json",
+      "sha256": "e0fa275293d7fa09198f4c3fb9138b02012f5079abeb572cde8921ef6b97ec52",
+      "size": 10418,
+      "media_type": "application/json"
+    },
+    {
+      "path": "semantic/scope-semantics-report-v1.json",
+      "sha256": "76ba8cd7dc12611f449e9387633629bded654c66085ee29bd134a0b757aa691a",
+      "size": 1483,
+      "media_type": "application/json"
+    }
+  ],
+  "tools": [
+    {
+      "name": "glslangValidator",
+      "version": "Glslang Version: 11:16.4.0",
+      "sha256": "82cbcb538fe8e9c5773fc13a35a41df3d22124754c4e3d2edad5d7e4a2602e12"
+    },
+    {
+      "name": "spirv-val",
+      "version": "SPIRV-Tools v2026.3 v2026.3.rc1-0-gb707790a",
+      "sha256": "55b0bde93c20d427a95d6deb95181ab6621d9bb18e6f1519d30ceba8d3f1de17"
+    },
+    {
+      "name": "spirv-dis",
+      "version": "SPIRV-Tools v2026.3 v2026.3.rc1-0-gb707790a",
+      "sha256": "decbe91bd0693eae5d1e7c4d41014ab27455412c0013a35d1b280ba368dc6c01"
+    },
+    {
+      "name": "spirv-cross",
+      "version": "Git commit: vulkan-sdk-1.4.350.0-32-g6c09849f Timestamp: 2026-07-27T16:38:29",
+      "sha256": "d78687cd0bfadec0734dc7b1688c4d3e971d6537f5fc1545ee3a4c44b1c9851e"
+    }
+  ],
+  "protected_sources": [
+    {
+      "path": "src/relativity_kernel_dsl/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_model.py",
+      "sha256": "4c297f923f89f49e77e5cc72d59408a1cd96c973355aab685867178ffa0eab85"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_validation.py",
+      "sha256": "63575f0d290da800cef5c71c0684becbe63a366aedbb87eb3f67075fcd17d0b0"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_dump.py",
+      "sha256": "49c8816c8601f61ac7d07eb1a883d755e95f5921e23950b7fabc9c5b1b8268b8"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_codegen_glsl.py",
+      "sha256": "229d0d1ba2b8705e6ba0b946181173df419ab4ef906157e64b33101d32b9f31d"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_poc0_adapter.py",
+      "sha256": "70848d378333083cbab5055af0355b5547c6ce28651e6ef9b5459d5113931cce"
+    },
+    {
+      "path": "tests/test_poc0_golden.py",
+      "sha256": "ab4f83ecf020f5acb6f28023a1baab35cd20795bd274c74321bcb2b30a0b97df"
+    },
+    {
+      "path": "tests/test_reduce_core_gate_v1.py",
+      "sha256": "e14520aa9585c2b471b44732daeb827620839e65cac987e32fbbb25c52df2a42"
+    },
+    {
+      "path": "tests/test_scan_core_gate_v1.py",
+      "sha256": "5c719fb827add56645387c5558083d264f738b7110c5293fabef592a197b6aa5"
+    },
+    {
+      "path": "tests/test_compact_core_gate_v1.py",
+      "sha256": "d3327d2a3efdc5c1597939a995f7c5e4102e88ddc1ab20fa758b2b7d8586310f"
+    },
+    {
+      "path": "tests/golden/segmented-reduce-contract-v1/manifest-v1.json",
+      "sha256": "b0b829108f38fb82f21434dc2d3144f4e98690a07599af3dbf363529ce9e533f"
+    },
+    {
+      "path": "tests/golden/scratch-contract-v1/manifest-v1.json",
+      "sha256": "dc76bdc9568ca97871fd66c1d777f4315279fa2fe9ec9b91bc397828913df516"
+    },
+    {
+      "path": "tests/golden/execution-scope-contract-v1/manifest-v1.json",
+      "sha256": "279280370039ff86d0d7de264985198208724d201350858e37b529c04e57a568"
+    }
+  ],
+  "trust": {
+    "reviewed_canonical_evidence": true,
+    "closed_ordered_artifact_set": true,
+    "tool_bound_headless_artifacts": true,
+    "tool_independent_oracle": true,
+    "bounded_model_check_only": true,
+    "test_time_regeneration": false,
+    "mutable_evidence_accepted": false,
+    "unkeyed_sha256_authentication": false,
+    "provenance_established": false,
+    "external_review_required": true
+  },
+  "claims": {
+    "native_compilation": false,
+    "native_execution": false,
+    "runtime_hardware_cooperative_verification": false,
+    "performance": false,
+    "public_cutover": false,
+    "authentication": false,
+    "provenance": false,
+    "full_size_exhaustive_checking": false,
+    "full_s4": false
+  },
+  "msl": {
+    "translation_only": true,
+    "compiled": false,
+    "executed": false,
+    "cast_risk": "ordinary_uint_to_atomic_uint_pointer_cast_unresolved"
+  },
+  "scope": {
+    "source_pointer_storage": "Workgroup",
+    "decoded_memory_barrier_scope": "Device",
+    "decoded_atomic_scope": "Device",
+    "mapping": "Device-scope conservative mapping over Workgroup storage",
+    "native_semantics_verified": false
+  }
+}

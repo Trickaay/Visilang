@@ -1,0 +1,16 @@
+{
+  "schema": "relativity.layout-future-gate-packet/v1",
+  "gate": "PASS_METAL_LAYOUT_COMPILE_LINK",
+  "predecessor_gate": "PASS_NATIVE_LAYOUT_SOURCE_AND_ABI",
+  "predecessor_packet_sha256": null,
+  "status": "NOT_RUN",
+  "claim_satisfied": false,
+  "evidence": {
+    "environment": null,
+    "tools": null,
+    "reviewed_inputs": null,
+    "command": null,
+    "raw_outputs": null,
+    "parity": null
+  }
+}

@@ -1,0 +1,80 @@
+#pragma clang diagnostic ignored "-Wunused-variable"
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+
+#include <metal_stdlib>
+#include <simd/simd.h>
+#include <metal_atomic>
+
+using namespace metal;
+
+struct UBO
+{
+    int n;
+};
+
+struct Positions
+{
+    float4 positions[1];
+};
+
+struct BoundsMinBits
+{
+    uint _relativity_reduce_bits_bounds_min[3];
+};
+
+struct BoundsMaxBits
+{
+    uint _relativity_reduce_bits_bounds_max[3];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(64u, 1u, 1u);
+
+static inline __attribute__((always_inline))
+uint _relativity_float_flip(thread const float& f)
+{
+    uint bits = as_type<uint>(f);
+    uint mask = uint(-int(bits >> uint(31))) | 2147483648u;
+    return bits ^ mask;
+}
+
+kernel void main0(constant UBO& ubo [[buffer(0)]], device Positions& _61 [[buffer(1)]], device BoundsMinBits& _83 [[buffer(2)]], device BoundsMaxBits& _138 [[buffer(3)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= uint(ubo.n))
+    {
+        return;
+    }
+    float3 _relativity_reduce_value_bounds_min = _61.positions[i].xyz - float3(((device float*)&_61.positions[i])[3u]);
+    if (!isnan(_relativity_reduce_value_bounds_min.x))
+    {
+        float param = _relativity_reduce_value_bounds_min.x;
+        uint _91 = atomic_fetch_min_explicit((device atomic_uint*)&_83._relativity_reduce_bits_bounds_min[0], _relativity_float_flip(param), memory_order_relaxed);
+    }
+    if (!isnan(_relativity_reduce_value_bounds_min.y))
+    {
+        float param_1 = _relativity_reduce_value_bounds_min.y;
+        uint _104 = atomic_fetch_min_explicit((device atomic_uint*)&_83._relativity_reduce_bits_bounds_min[1], _relativity_float_flip(param_1), memory_order_relaxed);
+    }
+    if (!isnan(_relativity_reduce_value_bounds_min.z))
+    {
+        float param_2 = _relativity_reduce_value_bounds_min.z;
+        uint _118 = atomic_fetch_min_explicit((device atomic_uint*)&_83._relativity_reduce_bits_bounds_min[2], _relativity_float_flip(param_2), memory_order_relaxed);
+    }
+    float3 _relativity_reduce_value_bounds_max = _61.positions[i].xyz + float3(((device float*)&_61.positions[i])[3u]);
+    if (!isnan(_relativity_reduce_value_bounds_max.x))
+    {
+        float param_3 = _relativity_reduce_value_bounds_max.x;
+        uint _144 = atomic_fetch_max_explicit((device atomic_uint*)&_138._relativity_reduce_bits_bounds_max[0], _relativity_float_flip(param_3), memory_order_relaxed);
+    }
+    if (!isnan(_relativity_reduce_value_bounds_max.y))
+    {
+        float param_4 = _relativity_reduce_value_bounds_max.y;
+        uint _156 = atomic_fetch_max_explicit((device atomic_uint*)&_138._relativity_reduce_bits_bounds_max[1], _relativity_float_flip(param_4), memory_order_relaxed);
+    }
+    if (!isnan(_relativity_reduce_value_bounds_max.z))
+    {
+        float param_5 = _relativity_reduce_value_bounds_max.z;
+        uint _168 = atomic_fetch_max_explicit((device atomic_uint*)&_138._relativity_reduce_bits_bounds_max[2], _relativity_float_flip(param_5), memory_order_relaxed);
+    }
+}
+

@@ -1,0 +1,99 @@
+{
+  "schema": "relativity.typedir-direct/v1",
+  "source_id": "folds.rfrk",
+  "shaders": [
+    {
+      "name": "folds",
+      "stage": "compute",
+      "dispatch_param": "n",
+      "local_size": 64,
+      "uniform_params": [
+        {
+          "name": "n",
+          "type": "i32"
+        }
+      ],
+      "bindings": [
+        {
+          "name": "scalar_min",
+          "kind": "fold",
+          "binding": 0,
+          "mode": "readwrite",
+          "elem_type": "f32",
+          "struct_name": "ScalarMinBits",
+          "combine_op": "min",
+          "identity": 1e+30
+        },
+        {
+          "name": "scalar_max",
+          "kind": "fold",
+          "binding": 1,
+          "mode": "readwrite",
+          "elem_type": "f32",
+          "struct_name": "ScalarMaxBits",
+          "combine_op": "max",
+          "identity": -1e+30
+        },
+        {
+          "name": "scalar_sum",
+          "kind": "fold",
+          "binding": 2,
+          "mode": "readwrite",
+          "elem_type": "f32",
+          "struct_name": "ScalarSumBits",
+          "combine_op": "+",
+          "identity": 0.0
+        },
+        {
+          "name": "vector_min",
+          "kind": "fold",
+          "binding": 3,
+          "mode": "readwrite",
+          "elem_type": "vec3",
+          "struct_name": "VectorMinBits",
+          "combine_op": "min",
+          "identity": [
+            1e+30,
+            1e+30,
+            1e+30
+          ]
+        },
+        {
+          "name": "vector_sum",
+          "kind": "fold",
+          "binding": 4,
+          "mode": "readwrite",
+          "elem_type": "vec3",
+          "struct_name": "VectorSumBits",
+          "combine_op": "+",
+          "identity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "name": "scalar_values",
+          "kind": "field",
+          "binding": 5,
+          "mode": "readonly",
+          "elem_type": "f32",
+          "struct_name": "Scalar_values",
+          "combine_op": null,
+          "identity": null
+        },
+        {
+          "name": "vector_values",
+          "kind": "field",
+          "binding": 6,
+          "mode": "readonly",
+          "elem_type": "vec3",
+          "struct_name": "Vector_values",
+          "combine_op": null,
+          "identity": null
+        }
+      ],
+      "glsl_source": "#version 450\n\nlayout(local_size_x = 64) in;\n\nlayout(std430, binding = 0) buffer ScalarMinBits { uint scalar_min_bits[1]; };\nlayout(std430, binding = 1) buffer ScalarMaxBits { uint scalar_max_bits[1]; };\nlayout(std430, binding = 2) buffer ScalarSumBits { uint scalar_sum_bits[1]; };\nlayout(std430, binding = 3) buffer VectorMinBits { uint vector_min_bits[3]; };\nlayout(std430, binding = 4) buffer VectorSumBits { uint vector_sum_bits[3]; };\nlayout(std430, binding = 5) readonly buffer Scalar_values { float scalar_values[]; };\nlayout(std430, binding = 6) readonly buffer Vector_values { vec3 vector_values[]; };\n\nlayout(binding = 7) uniform UBO {\n    int n;\n} ubo;\n\nuint _relativity_float_flip(float f) {\n    uint bits = floatBitsToUint(f);\n    uint mask = -int(bits >> 31) | 0x80000000u;\n    return bits ^ mask;\n}\nfloat _relativity_float_unflip(uint bits) {\n    uint mask = ((bits >> 31) - 1u) | 0x80000000u;\n    return uintBitsToFloat(bits ^ mask);\n}\n\nvoid main() {\n    uint i = gl_GlobalInvocationID.x;\n    if (i >= uint(ubo.n)) return;\n    atomicMin(scalar_min_bits[0], _relativity_float_flip(scalar_values[i]));\n    atomicMax(scalar_max_bits[0], _relativity_float_flip(scalar_values[i]));\n    {\n        uint _relativity_assumed, _relativity_old;\n        float _relativity_val = scalar_values[i];\n        do {\n            _relativity_assumed = scalar_sum_bits[0];\n            _relativity_old = atomicCompSwap(scalar_sum_bits[0], _relativity_assumed, floatBitsToUint(uintBitsToFloat(_relativity_assumed) + _relativity_val));\n        } while (_relativity_assumed != _relativity_old);\n    }\n    vec3 _relativity_fold_val_vector_min = vector_values[i];\n    atomicMin(vector_min_bits[0], _relativity_float_flip(_relativity_fold_val_vector_min.x));\n    atomicMin(vector_min_bits[1], _relativity_float_flip(_relativity_fold_val_vector_min.y));\n    atomicMin(vector_min_bits[2], _relativity_float_flip(_relativity_fold_val_vector_min.z));\n    vec3 _relativity_fold_val_vector_sum = vector_values[i];\n    {\n        uint _relativity_assumed, _relativity_old;\n        float _relativity_val = _relativity_fold_val_vector_sum.x;\n        do {\n            _relativity_assumed = vector_sum_bits[0];\n            _relativity_old = atomicCompSwap(vector_sum_bits[0], _relativity_assumed, floatBitsToUint(uintBitsToFloat(_relativity_assumed) + _relativity_val));\n        } while (_relativity_assumed != _relativity_old);\n    }\n    {\n        uint _relativity_assumed, _relativity_old;\n        float _relativity_val = _relativity_fold_val_vector_sum.y;\n        do {\n            _relativity_assumed = vector_sum_bits[1];\n            _relativity_old = atomicCompSwap(vector_sum_bits[1], _relativity_assumed, floatBitsToUint(uintBitsToFloat(_relativity_assumed) + _relativity_val));\n        } while (_relativity_assumed != _relativity_old);\n    }\n    {\n        uint _relativity_assumed, _relativity_old;\n        float _relativity_val = _relativity_fold_val_vector_sum.z;\n        do {\n            _relativity_assumed = vector_sum_bits[2];\n            _relativity_old = atomicCompSwap(vector_sum_bits[2], _relativity_assumed, floatBitsToUint(uintBitsToFloat(_relativity_assumed) + _relativity_val));\n        } while (_relativity_assumed != _relativity_old);\n    }\n}"
+    }
+  ]
+}

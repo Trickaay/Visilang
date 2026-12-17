@@ -1,0 +1,1 @@
+{"canonical_dump_sha256":"985d61b40975d9b043b732403e879344f5ab461e774367873efd7f15ae3d2788","immutable":true,"module_sha256":"985d61b40975d9b043b732403e879344f5ab461e774367873efd7f15ae3d2788","records":["module","symbol","type","parameter","constant","operation","result","origin"],"schema":"relativity.tensor-ir/v1","single_result_ssa":true}

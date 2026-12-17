@@ -1,0 +1,922 @@
+; SPIR-V
+; Version: 1.3
+; Generator: Khronos Glslang Reference Front End; 11
+; Bound: 597
+; Schema: 0
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gl_LocalInvocationIndex
+               OpExecutionMode %main LocalSize 64 1 1
+               OpSource GLSL 450
+               OpName %main "main"
+               OpName %gl_LocalInvocationIndex "gl_LocalInvocationIndex"
+               OpName %_relativity_scratch_t0 "_relativity_scratch_t0"
+               OpName %i "i"
+               OpName %UBO "UBO"
+               OpMemberName %UBO 0 "one"
+               OpMemberName %UBO 1 "n"
+               OpMemberName %UBO 2 "shift"
+               OpName %ubo "ubo"
+               OpName %key "key"
+               OpName %Morton "Morton"
+               OpMemberName %Morton 0 "morton"
+               OpName %_ ""
+               OpName %b "b"
+               OpName %Hist "Hist"
+               OpMemberName %Hist 0 "hist"
+               OpName %__0 ""
+               OpDecorate %gl_LocalInvocationIndex BuiltIn LocalInvocationIndex
+               OpDecorate %UBO Block
+               OpMemberDecorate %UBO 0 Offset 0
+               OpMemberDecorate %UBO 1 Offset 4
+               OpMemberDecorate %UBO 2 Offset 8
+               OpDecorate %ubo Binding 2
+               OpDecorate %ubo DescriptorSet 0
+               OpDecorate %_runtimearr_uint ArrayStride 4
+               OpDecorate %Morton Block
+               OpMemberDecorate %Morton 0 NonWritable
+               OpMemberDecorate %Morton 0 Offset 0
+               OpDecorate %_ NonWritable
+               OpDecorate %_ Binding 1
+               OpDecorate %_ DescriptorSet 0
+               OpDecorate %_runtimearr_uint_0 ArrayStride 4
+               OpDecorate %Hist Block
+               OpMemberDecorate %Hist 0 Offset 0
+               OpDecorate %__0 Binding 0
+               OpDecorate %__0 DescriptorSet 0
+               OpDecorate %gl_WorkGroupSize BuiltIn WorkgroupSize
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+%_ptr_Input_uint = OpTypePointer Input %uint
+%gl_LocalInvocationIndex = OpVariable %_ptr_Input_uint Input
+     %uint_0 = OpConstant %uint 0
+       %bool = OpTypeBool
+   %uint_256 = OpConstant %uint 256
+%_arr_uint_uint_256 = OpTypeArray %uint %uint_256
+%_ptr_Workgroup__arr_uint_uint_256 = OpTypePointer Workgroup %_arr_uint_uint_256
+%_relativity_scratch_t0 = OpVariable %_ptr_Workgroup__arr_uint_uint_256 Workgroup
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+%_ptr_Workgroup_uint = OpTypePointer Workgroup %uint
+      %int_1 = OpConstant %int 1
+      %int_2 = OpConstant %int 2
+      %int_3 = OpConstant %int 3
+      %int_4 = OpConstant %int 4
+      %int_5 = OpConstant %int 5
+      %int_6 = OpConstant %int 6
+      %int_7 = OpConstant %int 7
+      %int_8 = OpConstant %int 8
+      %int_9 = OpConstant %int 9
+     %int_10 = OpConstant %int 10
+     %int_11 = OpConstant %int 11
+     %int_12 = OpConstant %int 12
+     %int_13 = OpConstant %int 13
+     %int_14 = OpConstant %int 14
+     %int_15 = OpConstant %int 15
+     %int_16 = OpConstant %int 16
+     %int_17 = OpConstant %int 17
+     %int_18 = OpConstant %int 18
+     %int_19 = OpConstant %int 19
+     %int_20 = OpConstant %int 20
+     %int_21 = OpConstant %int 21
+     %int_22 = OpConstant %int 22
+     %int_23 = OpConstant %int 23
+     %int_24 = OpConstant %int 24
+     %int_25 = OpConstant %int 25
+     %int_26 = OpConstant %int 26
+     %int_27 = OpConstant %int 27
+     %int_28 = OpConstant %int 28
+     %int_29 = OpConstant %int 29
+     %int_30 = OpConstant %int 30
+     %int_31 = OpConstant %int 31
+     %int_32 = OpConstant %int 32
+     %int_33 = OpConstant %int 33
+     %int_34 = OpConstant %int 34
+     %int_35 = OpConstant %int 35
+     %int_36 = OpConstant %int 36
+     %int_37 = OpConstant %int 37
+     %int_38 = OpConstant %int 38
+     %int_39 = OpConstant %int 39
+     %int_40 = OpConstant %int 40
+     %int_41 = OpConstant %int 41
+     %int_42 = OpConstant %int 42
+     %int_43 = OpConstant %int 43
+     %int_44 = OpConstant %int 44
+     %int_45 = OpConstant %int 45
+     %int_46 = OpConstant %int 46
+     %int_47 = OpConstant %int 47
+     %int_48 = OpConstant %int 48
+     %int_49 = OpConstant %int 49
+     %int_50 = OpConstant %int 50
+     %int_51 = OpConstant %int 51
+     %int_52 = OpConstant %int 52
+     %int_53 = OpConstant %int 53
+     %int_54 = OpConstant %int 54
+     %int_55 = OpConstant %int 55
+     %int_56 = OpConstant %int 56
+     %int_57 = OpConstant %int 57
+     %int_58 = OpConstant %int 58
+     %int_59 = OpConstant %int 59
+     %int_60 = OpConstant %int 60
+     %int_61 = OpConstant %int 61
+     %int_62 = OpConstant %int 62
+     %int_63 = OpConstant %int 63
+     %int_64 = OpConstant %int 64
+     %int_65 = OpConstant %int 65
+     %int_66 = OpConstant %int 66
+     %int_67 = OpConstant %int 67
+     %int_68 = OpConstant %int 68
+     %int_69 = OpConstant %int 69
+     %int_70 = OpConstant %int 70
+     %int_71 = OpConstant %int 71
+     %int_72 = OpConstant %int 72
+     %int_73 = OpConstant %int 73
+     %int_74 = OpConstant %int 74
+     %int_75 = OpConstant %int 75
+     %int_76 = OpConstant %int 76
+     %int_77 = OpConstant %int 77
+     %int_78 = OpConstant %int 78
+     %int_79 = OpConstant %int 79
+     %int_80 = OpConstant %int 80
+     %int_81 = OpConstant %int 81
+     %int_82 = OpConstant %int 82
+     %int_83 = OpConstant %int 83
+     %int_84 = OpConstant %int 84
+     %int_85 = OpConstant %int 85
+     %int_86 = OpConstant %int 86
+     %int_87 = OpConstant %int 87
+     %int_88 = OpConstant %int 88
+     %int_89 = OpConstant %int 89
+     %int_90 = OpConstant %int 90
+     %int_91 = OpConstant %int 91
+     %int_92 = OpConstant %int 92
+     %int_93 = OpConstant %int 93
+     %int_94 = OpConstant %int 94
+     %int_95 = OpConstant %int 95
+     %int_96 = OpConstant %int 96
+     %int_97 = OpConstant %int 97
+     %int_98 = OpConstant %int 98
+     %int_99 = OpConstant %int 99
+    %int_100 = OpConstant %int 100
+    %int_101 = OpConstant %int 101
+    %int_102 = OpConstant %int 102
+    %int_103 = OpConstant %int 103
+    %int_104 = OpConstant %int 104
+    %int_105 = OpConstant %int 105
+    %int_106 = OpConstant %int 106
+    %int_107 = OpConstant %int 107
+    %int_108 = OpConstant %int 108
+    %int_109 = OpConstant %int 109
+    %int_110 = OpConstant %int 110
+    %int_111 = OpConstant %int 111
+    %int_112 = OpConstant %int 112
+    %int_113 = OpConstant %int 113
+    %int_114 = OpConstant %int 114
+    %int_115 = OpConstant %int 115
+    %int_116 = OpConstant %int 116
+    %int_117 = OpConstant %int 117
+    %int_118 = OpConstant %int 118
+    %int_119 = OpConstant %int 119
+    %int_120 = OpConstant %int 120
+    %int_121 = OpConstant %int 121
+    %int_122 = OpConstant %int 122
+    %int_123 = OpConstant %int 123
+    %int_124 = OpConstant %int 124
+    %int_125 = OpConstant %int 125
+    %int_126 = OpConstant %int 126
+    %int_127 = OpConstant %int 127
+    %int_128 = OpConstant %int 128
+    %int_129 = OpConstant %int 129
+    %int_130 = OpConstant %int 130
+    %int_131 = OpConstant %int 131
+    %int_132 = OpConstant %int 132
+    %int_133 = OpConstant %int 133
+    %int_134 = OpConstant %int 134
+    %int_135 = OpConstant %int 135
+    %int_136 = OpConstant %int 136
+    %int_137 = OpConstant %int 137
+    %int_138 = OpConstant %int 138
+    %int_139 = OpConstant %int 139
+    %int_140 = OpConstant %int 140
+    %int_141 = OpConstant %int 141
+    %int_142 = OpConstant %int 142
+    %int_143 = OpConstant %int 143
+    %int_144 = OpConstant %int 144
+    %int_145 = OpConstant %int 145
+    %int_146 = OpConstant %int 146
+    %int_147 = OpConstant %int 147
+    %int_148 = OpConstant %int 148
+    %int_149 = OpConstant %int 149
+    %int_150 = OpConstant %int 150
+    %int_151 = OpConstant %int 151
+    %int_152 = OpConstant %int 152
+    %int_153 = OpConstant %int 153
+    %int_154 = OpConstant %int 154
+    %int_155 = OpConstant %int 155
+    %int_156 = OpConstant %int 156
+    %int_157 = OpConstant %int 157
+    %int_158 = OpConstant %int 158
+    %int_159 = OpConstant %int 159
+    %int_160 = OpConstant %int 160
+    %int_161 = OpConstant %int 161
+    %int_162 = OpConstant %int 162
+    %int_163 = OpConstant %int 163
+    %int_164 = OpConstant %int 164
+    %int_165 = OpConstant %int 165
+    %int_166 = OpConstant %int 166
+    %int_167 = OpConstant %int 167
+    %int_168 = OpConstant %int 168
+    %int_169 = OpConstant %int 169
+    %int_170 = OpConstant %int 170
+    %int_171 = OpConstant %int 171
+    %int_172 = OpConstant %int 172
+    %int_173 = OpConstant %int 173
+    %int_174 = OpConstant %int 174
+    %int_175 = OpConstant %int 175
+    %int_176 = OpConstant %int 176
+    %int_177 = OpConstant %int 177
+    %int_178 = OpConstant %int 178
+    %int_179 = OpConstant %int 179
+    %int_180 = OpConstant %int 180
+    %int_181 = OpConstant %int 181
+    %int_182 = OpConstant %int 182
+    %int_183 = OpConstant %int 183
+    %int_184 = OpConstant %int 184
+    %int_185 = OpConstant %int 185
+    %int_186 = OpConstant %int 186
+    %int_187 = OpConstant %int 187
+    %int_188 = OpConstant %int 188
+    %int_189 = OpConstant %int 189
+    %int_190 = OpConstant %int 190
+    %int_191 = OpConstant %int 191
+    %int_192 = OpConstant %int 192
+    %int_193 = OpConstant %int 193
+    %int_194 = OpConstant %int 194
+    %int_195 = OpConstant %int 195
+    %int_196 = OpConstant %int 196
+    %int_197 = OpConstant %int 197
+    %int_198 = OpConstant %int 198
+    %int_199 = OpConstant %int 199
+    %int_200 = OpConstant %int 200
+    %int_201 = OpConstant %int 201
+    %int_202 = OpConstant %int 202
+    %int_203 = OpConstant %int 203
+    %int_204 = OpConstant %int 204
+    %int_205 = OpConstant %int 205
+    %int_206 = OpConstant %int 206
+    %int_207 = OpConstant %int 207
+    %int_208 = OpConstant %int 208
+    %int_209 = OpConstant %int 209
+    %int_210 = OpConstant %int 210
+    %int_211 = OpConstant %int 211
+    %int_212 = OpConstant %int 212
+    %int_213 = OpConstant %int 213
+    %int_214 = OpConstant %int 214
+    %int_215 = OpConstant %int 215
+    %int_216 = OpConstant %int 216
+    %int_217 = OpConstant %int 217
+    %int_218 = OpConstant %int 218
+    %int_219 = OpConstant %int 219
+    %int_220 = OpConstant %int 220
+    %int_221 = OpConstant %int 221
+    %int_222 = OpConstant %int 222
+    %int_223 = OpConstant %int 223
+    %int_224 = OpConstant %int 224
+    %int_225 = OpConstant %int 225
+    %int_226 = OpConstant %int 226
+    %int_227 = OpConstant %int 227
+    %int_228 = OpConstant %int 228
+    %int_229 = OpConstant %int 229
+    %int_230 = OpConstant %int 230
+    %int_231 = OpConstant %int 231
+    %int_232 = OpConstant %int 232
+    %int_233 = OpConstant %int 233
+    %int_234 = OpConstant %int 234
+    %int_235 = OpConstant %int 235
+    %int_236 = OpConstant %int 236
+    %int_237 = OpConstant %int 237
+    %int_238 = OpConstant %int 238
+    %int_239 = OpConstant %int 239
+    %int_240 = OpConstant %int 240
+    %int_241 = OpConstant %int 241
+    %int_242 = OpConstant %int 242
+    %int_243 = OpConstant %int 243
+    %int_244 = OpConstant %int 244
+    %int_245 = OpConstant %int 245
+    %int_246 = OpConstant %int 246
+    %int_247 = OpConstant %int 247
+    %int_248 = OpConstant %int 248
+    %int_249 = OpConstant %int 249
+    %int_250 = OpConstant %int 250
+    %int_251 = OpConstant %int 251
+    %int_252 = OpConstant %int 252
+    %int_253 = OpConstant %int 253
+    %int_254 = OpConstant %int 254
+    %int_255 = OpConstant %int 255
+%_ptr_Function_int = OpTypePointer Function %int
+        %UBO = OpTypeStruct %int %int %int
+%_ptr_Uniform_UBO = OpTypePointer Uniform %UBO
+        %ubo = OpVariable %_ptr_Uniform_UBO Uniform
+%_ptr_Uniform_int = OpTypePointer Uniform %int
+%_ptr_Function_uint = OpTypePointer Function %uint
+%_runtimearr_uint = OpTypeRuntimeArray %uint
+     %Morton = OpTypeStruct %_runtimearr_uint
+%_ptr_StorageBuffer_Morton = OpTypePointer StorageBuffer %Morton
+          %_ = OpVariable %_ptr_StorageBuffer_Morton StorageBuffer
+%_ptr_StorageBuffer_uint = OpTypePointer StorageBuffer %uint
+   %uint_255 = OpConstant %uint 255
+     %uint_1 = OpConstant %uint 1
+    %int_256 = OpConstant %int 256
+%_runtimearr_uint_0 = OpTypeRuntimeArray %uint
+       %Hist = OpTypeStruct %_runtimearr_uint_0
+%_ptr_StorageBuffer_Hist = OpTypePointer StorageBuffer %Hist
+        %__0 = OpVariable %_ptr_StorageBuffer_Hist StorageBuffer
+     %v3uint = OpTypeVector %uint 3
+    %uint_64 = OpConstant %uint 64
+%gl_WorkGroupSize = OpConstantComposite %v3uint %uint_64 %uint_1 %uint_1
+       %main = OpFunction %void None %3
+          %5 = OpLabel
+          %i = OpVariable %_ptr_Function_int Function
+        %key = OpVariable %_ptr_Function_uint Function
+          %b = OpVariable %_ptr_Function_int Function
+          %9 = OpLoad %uint %gl_LocalInvocationIndex
+         %12 = OpINotEqual %bool %9 %uint_0
+               OpSelectionMerge %14 None
+               OpBranchConditional %12 %13 %14
+         %13 = OpLabel
+               OpReturn
+         %14 = OpLabel
+         %23 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_0
+               OpStore %23 %uint_0
+         %25 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_1
+               OpStore %25 %uint_0
+         %27 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_2
+               OpStore %27 %uint_0
+         %29 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_3
+               OpStore %29 %uint_0
+         %31 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_4
+               OpStore %31 %uint_0
+         %33 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_5
+               OpStore %33 %uint_0
+         %35 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_6
+               OpStore %35 %uint_0
+         %37 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_7
+               OpStore %37 %uint_0
+         %39 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_8
+               OpStore %39 %uint_0
+         %41 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_9
+               OpStore %41 %uint_0
+         %43 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_10
+               OpStore %43 %uint_0
+         %45 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_11
+               OpStore %45 %uint_0
+         %47 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_12
+               OpStore %47 %uint_0
+         %49 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_13
+               OpStore %49 %uint_0
+         %51 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_14
+               OpStore %51 %uint_0
+         %53 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_15
+               OpStore %53 %uint_0
+         %55 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_16
+               OpStore %55 %uint_0
+         %57 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_17
+               OpStore %57 %uint_0
+         %59 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_18
+               OpStore %59 %uint_0
+         %61 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_19
+               OpStore %61 %uint_0
+         %63 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_20
+               OpStore %63 %uint_0
+         %65 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_21
+               OpStore %65 %uint_0
+         %67 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_22
+               OpStore %67 %uint_0
+         %69 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_23
+               OpStore %69 %uint_0
+         %71 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_24
+               OpStore %71 %uint_0
+         %73 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_25
+               OpStore %73 %uint_0
+         %75 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_26
+               OpStore %75 %uint_0
+         %77 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_27
+               OpStore %77 %uint_0
+         %79 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_28
+               OpStore %79 %uint_0
+         %81 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_29
+               OpStore %81 %uint_0
+         %83 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_30
+               OpStore %83 %uint_0
+         %85 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_31
+               OpStore %85 %uint_0
+         %87 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_32
+               OpStore %87 %uint_0
+         %89 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_33
+               OpStore %89 %uint_0
+         %91 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_34
+               OpStore %91 %uint_0
+         %93 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_35
+               OpStore %93 %uint_0
+         %95 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_36
+               OpStore %95 %uint_0
+         %97 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_37
+               OpStore %97 %uint_0
+         %99 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_38
+               OpStore %99 %uint_0
+        %101 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_39
+               OpStore %101 %uint_0
+        %103 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_40
+               OpStore %103 %uint_0
+        %105 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_41
+               OpStore %105 %uint_0
+        %107 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_42
+               OpStore %107 %uint_0
+        %109 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_43
+               OpStore %109 %uint_0
+        %111 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_44
+               OpStore %111 %uint_0
+        %113 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_45
+               OpStore %113 %uint_0
+        %115 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_46
+               OpStore %115 %uint_0
+        %117 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_47
+               OpStore %117 %uint_0
+        %119 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_48
+               OpStore %119 %uint_0
+        %121 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_49
+               OpStore %121 %uint_0
+        %123 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_50
+               OpStore %123 %uint_0
+        %125 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_51
+               OpStore %125 %uint_0
+        %127 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_52
+               OpStore %127 %uint_0
+        %129 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_53
+               OpStore %129 %uint_0
+        %131 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_54
+               OpStore %131 %uint_0
+        %133 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_55
+               OpStore %133 %uint_0
+        %135 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_56
+               OpStore %135 %uint_0
+        %137 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_57
+               OpStore %137 %uint_0
+        %139 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_58
+               OpStore %139 %uint_0
+        %141 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_59
+               OpStore %141 %uint_0
+        %143 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_60
+               OpStore %143 %uint_0
+        %145 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_61
+               OpStore %145 %uint_0
+        %147 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_62
+               OpStore %147 %uint_0
+        %149 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_63
+               OpStore %149 %uint_0
+        %151 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_64
+               OpStore %151 %uint_0
+        %153 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_65
+               OpStore %153 %uint_0
+        %155 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_66
+               OpStore %155 %uint_0
+        %157 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_67
+               OpStore %157 %uint_0
+        %159 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_68
+               OpStore %159 %uint_0
+        %161 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_69
+               OpStore %161 %uint_0
+        %163 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_70
+               OpStore %163 %uint_0
+        %165 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_71
+               OpStore %165 %uint_0
+        %167 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_72
+               OpStore %167 %uint_0
+        %169 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_73
+               OpStore %169 %uint_0
+        %171 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_74
+               OpStore %171 %uint_0
+        %173 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_75
+               OpStore %173 %uint_0
+        %175 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_76
+               OpStore %175 %uint_0
+        %177 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_77
+               OpStore %177 %uint_0
+        %179 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_78
+               OpStore %179 %uint_0
+        %181 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_79
+               OpStore %181 %uint_0
+        %183 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_80
+               OpStore %183 %uint_0
+        %185 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_81
+               OpStore %185 %uint_0
+        %187 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_82
+               OpStore %187 %uint_0
+        %189 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_83
+               OpStore %189 %uint_0
+        %191 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_84
+               OpStore %191 %uint_0
+        %193 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_85
+               OpStore %193 %uint_0
+        %195 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_86
+               OpStore %195 %uint_0
+        %197 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_87
+               OpStore %197 %uint_0
+        %199 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_88
+               OpStore %199 %uint_0
+        %201 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_89
+               OpStore %201 %uint_0
+        %203 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_90
+               OpStore %203 %uint_0
+        %205 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_91
+               OpStore %205 %uint_0
+        %207 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_92
+               OpStore %207 %uint_0
+        %209 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_93
+               OpStore %209 %uint_0
+        %211 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_94
+               OpStore %211 %uint_0
+        %213 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_95
+               OpStore %213 %uint_0
+        %215 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_96
+               OpStore %215 %uint_0
+        %217 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_97
+               OpStore %217 %uint_0
+        %219 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_98
+               OpStore %219 %uint_0
+        %221 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_99
+               OpStore %221 %uint_0
+        %223 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_100
+               OpStore %223 %uint_0
+        %225 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_101
+               OpStore %225 %uint_0
+        %227 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_102
+               OpStore %227 %uint_0
+        %229 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_103
+               OpStore %229 %uint_0
+        %231 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_104
+               OpStore %231 %uint_0
+        %233 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_105
+               OpStore %233 %uint_0
+        %235 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_106
+               OpStore %235 %uint_0
+        %237 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_107
+               OpStore %237 %uint_0
+        %239 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_108
+               OpStore %239 %uint_0
+        %241 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_109
+               OpStore %241 %uint_0
+        %243 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_110
+               OpStore %243 %uint_0
+        %245 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_111
+               OpStore %245 %uint_0
+        %247 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_112
+               OpStore %247 %uint_0
+        %249 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_113
+               OpStore %249 %uint_0
+        %251 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_114
+               OpStore %251 %uint_0
+        %253 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_115
+               OpStore %253 %uint_0
+        %255 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_116
+               OpStore %255 %uint_0
+        %257 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_117
+               OpStore %257 %uint_0
+        %259 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_118
+               OpStore %259 %uint_0
+        %261 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_119
+               OpStore %261 %uint_0
+        %263 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_120
+               OpStore %263 %uint_0
+        %265 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_121
+               OpStore %265 %uint_0
+        %267 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_122
+               OpStore %267 %uint_0
+        %269 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_123
+               OpStore %269 %uint_0
+        %271 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_124
+               OpStore %271 %uint_0
+        %273 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_125
+               OpStore %273 %uint_0
+        %275 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_126
+               OpStore %275 %uint_0
+        %277 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_127
+               OpStore %277 %uint_0
+        %279 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_128
+               OpStore %279 %uint_0
+        %281 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_129
+               OpStore %281 %uint_0
+        %283 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_130
+               OpStore %283 %uint_0
+        %285 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_131
+               OpStore %285 %uint_0
+        %287 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_132
+               OpStore %287 %uint_0
+        %289 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_133
+               OpStore %289 %uint_0
+        %291 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_134
+               OpStore %291 %uint_0
+        %293 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_135
+               OpStore %293 %uint_0
+        %295 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_136
+               OpStore %295 %uint_0
+        %297 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_137
+               OpStore %297 %uint_0
+        %299 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_138
+               OpStore %299 %uint_0
+        %301 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_139
+               OpStore %301 %uint_0
+        %303 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_140
+               OpStore %303 %uint_0
+        %305 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_141
+               OpStore %305 %uint_0
+        %307 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_142
+               OpStore %307 %uint_0
+        %309 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_143
+               OpStore %309 %uint_0
+        %311 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_144
+               OpStore %311 %uint_0
+        %313 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_145
+               OpStore %313 %uint_0
+        %315 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_146
+               OpStore %315 %uint_0
+        %317 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_147
+               OpStore %317 %uint_0
+        %319 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_148
+               OpStore %319 %uint_0
+        %321 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_149
+               OpStore %321 %uint_0
+        %323 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_150
+               OpStore %323 %uint_0
+        %325 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_151
+               OpStore %325 %uint_0
+        %327 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_152
+               OpStore %327 %uint_0
+        %329 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_153
+               OpStore %329 %uint_0
+        %331 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_154
+               OpStore %331 %uint_0
+        %333 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_155
+               OpStore %333 %uint_0
+        %335 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_156
+               OpStore %335 %uint_0
+        %337 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_157
+               OpStore %337 %uint_0
+        %339 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_158
+               OpStore %339 %uint_0
+        %341 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_159
+               OpStore %341 %uint_0
+        %343 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_160
+               OpStore %343 %uint_0
+        %345 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_161
+               OpStore %345 %uint_0
+        %347 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_162
+               OpStore %347 %uint_0
+        %349 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_163
+               OpStore %349 %uint_0
+        %351 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_164
+               OpStore %351 %uint_0
+        %353 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_165
+               OpStore %353 %uint_0
+        %355 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_166
+               OpStore %355 %uint_0
+        %357 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_167
+               OpStore %357 %uint_0
+        %359 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_168
+               OpStore %359 %uint_0
+        %361 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_169
+               OpStore %361 %uint_0
+        %363 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_170
+               OpStore %363 %uint_0
+        %365 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_171
+               OpStore %365 %uint_0
+        %367 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_172
+               OpStore %367 %uint_0
+        %369 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_173
+               OpStore %369 %uint_0
+        %371 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_174
+               OpStore %371 %uint_0
+        %373 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_175
+               OpStore %373 %uint_0
+        %375 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_176
+               OpStore %375 %uint_0
+        %377 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_177
+               OpStore %377 %uint_0
+        %379 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_178
+               OpStore %379 %uint_0
+        %381 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_179
+               OpStore %381 %uint_0
+        %383 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_180
+               OpStore %383 %uint_0
+        %385 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_181
+               OpStore %385 %uint_0
+        %387 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_182
+               OpStore %387 %uint_0
+        %389 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_183
+               OpStore %389 %uint_0
+        %391 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_184
+               OpStore %391 %uint_0
+        %393 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_185
+               OpStore %393 %uint_0
+        %395 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_186
+               OpStore %395 %uint_0
+        %397 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_187
+               OpStore %397 %uint_0
+        %399 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_188
+               OpStore %399 %uint_0
+        %401 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_189
+               OpStore %401 %uint_0
+        %403 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_190
+               OpStore %403 %uint_0
+        %405 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_191
+               OpStore %405 %uint_0
+        %407 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_192
+               OpStore %407 %uint_0
+        %409 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_193
+               OpStore %409 %uint_0
+        %411 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_194
+               OpStore %411 %uint_0
+        %413 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_195
+               OpStore %413 %uint_0
+        %415 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_196
+               OpStore %415 %uint_0
+        %417 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_197
+               OpStore %417 %uint_0
+        %419 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_198
+               OpStore %419 %uint_0
+        %421 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_199
+               OpStore %421 %uint_0
+        %423 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_200
+               OpStore %423 %uint_0
+        %425 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_201
+               OpStore %425 %uint_0
+        %427 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_202
+               OpStore %427 %uint_0
+        %429 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_203
+               OpStore %429 %uint_0
+        %431 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_204
+               OpStore %431 %uint_0
+        %433 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_205
+               OpStore %433 %uint_0
+        %435 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_206
+               OpStore %435 %uint_0
+        %437 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_207
+               OpStore %437 %uint_0
+        %439 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_208
+               OpStore %439 %uint_0
+        %441 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_209
+               OpStore %441 %uint_0
+        %443 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_210
+               OpStore %443 %uint_0
+        %445 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_211
+               OpStore %445 %uint_0
+        %447 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_212
+               OpStore %447 %uint_0
+        %449 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_213
+               OpStore %449 %uint_0
+        %451 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_214
+               OpStore %451 %uint_0
+        %453 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_215
+               OpStore %453 %uint_0
+        %455 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_216
+               OpStore %455 %uint_0
+        %457 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_217
+               OpStore %457 %uint_0
+        %459 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_218
+               OpStore %459 %uint_0
+        %461 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_219
+               OpStore %461 %uint_0
+        %463 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_220
+               OpStore %463 %uint_0
+        %465 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_221
+               OpStore %465 %uint_0
+        %467 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_222
+               OpStore %467 %uint_0
+        %469 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_223
+               OpStore %469 %uint_0
+        %471 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_224
+               OpStore %471 %uint_0
+        %473 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_225
+               OpStore %473 %uint_0
+        %475 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_226
+               OpStore %475 %uint_0
+        %477 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_227
+               OpStore %477 %uint_0
+        %479 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_228
+               OpStore %479 %uint_0
+        %481 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_229
+               OpStore %481 %uint_0
+        %483 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_230
+               OpStore %483 %uint_0
+        %485 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_231
+               OpStore %485 %uint_0
+        %487 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_232
+               OpStore %487 %uint_0
+        %489 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_233
+               OpStore %489 %uint_0
+        %491 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_234
+               OpStore %491 %uint_0
+        %493 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_235
+               OpStore %493 %uint_0
+        %495 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_236
+               OpStore %495 %uint_0
+        %497 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_237
+               OpStore %497 %uint_0
+        %499 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_238
+               OpStore %499 %uint_0
+        %501 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_239
+               OpStore %501 %uint_0
+        %503 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_240
+               OpStore %503 %uint_0
+        %505 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_241
+               OpStore %505 %uint_0
+        %507 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_242
+               OpStore %507 %uint_0
+        %509 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_243
+               OpStore %509 %uint_0
+        %511 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_244
+               OpStore %511 %uint_0
+        %513 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_245
+               OpStore %513 %uint_0
+        %515 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_246
+               OpStore %515 %uint_0
+        %517 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_247
+               OpStore %517 %uint_0
+        %519 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_248
+               OpStore %519 %uint_0
+        %521 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_249
+               OpStore %521 %uint_0
+        %523 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_250
+               OpStore %523 %uint_0
+        %525 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_251
+               OpStore %525 %uint_0
+        %527 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_252
+               OpStore %527 %uint_0
+        %529 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_253
+               OpStore %529 %uint_0
+        %531 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_254
+               OpStore %531 %uint_0
+        %533 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %int_255
+               OpStore %533 %uint_0
+               OpStore %i %int_0
+               OpBranch %536
+        %536 = OpLabel
+               OpLoopMerge %538 %539 None
+               OpBranch %540
+        %540 = OpLabel
+        %541 = OpLoad %int %i
+        %546 = OpAccessChain %_ptr_Uniform_int %ubo %int_1
+        %547 = OpLoad %int %546
+        %548 = OpSLessThan %bool %541 %547
+               OpBranchConditional %548 %537 %538
+        %537 = OpLabel
+        %555 = OpLoad %int %i
+        %557 = OpAccessChain %_ptr_StorageBuffer_uint %_ %int_0 %555
+        %558 = OpLoad %uint %557
+        %559 = OpAccessChain %_ptr_Uniform_int %ubo %int_2
+        %560 = OpLoad %int %559
+        %561 = OpBitcast %uint %560
+        %562 = OpShiftRightLogical %uint %558 %561
+        %564 = OpBitwiseAnd %uint %562 %uint_255
+               OpStore %key %564
+        %565 = OpLoad %uint %key
+        %566 = OpLoad %uint %key
+        %567 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %566
+        %568 = OpLoad %uint %567
+        %570 = OpIAdd %uint %568 %uint_1
+        %571 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %565
+               OpStore %571 %570
+               OpBranch %539
+        %539 = OpLabel
+        %572 = OpLoad %int %i
+        %573 = OpIAdd %int %572 %int_1
+               OpStore %i %573
+               OpBranch %536
+        %538 = OpLabel
+               OpStore %b %int_0
+               OpBranch %575
+        %575 = OpLabel
+               OpLoopMerge %577 %578 None
+               OpBranch %579
+        %579 = OpLabel
+        %580 = OpLoad %int %b
+        %582 = OpSLessThan %bool %580 %int_256
+               OpBranchConditional %582 %576 %577
+        %576 = OpLabel
+        %587 = OpLoad %int %b
+        %588 = OpLoad %int %b
+        %589 = OpAccessChain %_ptr_Workgroup_uint %_relativity_scratch_t0 %588
+        %590 = OpLoad %uint %589
+        %591 = OpAccessChain %_ptr_StorageBuffer_uint %__0 %int_0 %587
+               OpStore %591 %590
+               OpBranch %578
+        %578 = OpLabel
+        %592 = OpLoad %int %b
+        %593 = OpIAdd %int %592 %int_1
+               OpStore %b %593
+               OpBranch %575
+        %577 = OpLabel
+               OpReturn
+               OpFunctionEnd

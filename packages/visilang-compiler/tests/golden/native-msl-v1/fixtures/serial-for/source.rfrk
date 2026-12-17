@@ -1,0 +1,6 @@
+field counts: i32[]
+field out: i32[]
+kernel serial(n: i32):
+    for i in range(n):
+        for j in range(counts[i]):
+            out[i] += j

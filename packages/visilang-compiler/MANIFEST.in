@@ -1,0 +1,8 @@
+include README.md requirements.txt pytest.ini
+recursive-include src *.py *.rfrk *.frag *.vert *.msl *.spv
+recursive-include src/relativity_kernel_dsl/_experimental_v1 *.json *.lean
+recursive-include examples *.py
+graft tests
+graft docs
+global-exclude __pycache__ *.py[cod] .DS_Store
+prune .pytest_cache

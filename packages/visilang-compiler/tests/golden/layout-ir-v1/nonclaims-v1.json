@@ -1,0 +1,25 @@
+{
+  "schema": "relativity.layout-headless-nonclaims/v1",
+  "claims": {
+    "authentication": false,
+    "automatic_layout_selection": false,
+    "backend_layout_dispatch": false,
+    "compiled_layout_awareness": false,
+    "dynamic_sparse_allocation": false,
+    "full_fmm_solve": false,
+    "full_solver_migration": false,
+    "native_execution": false,
+    "overlap": false,
+    "performance": false,
+    "provenance": false,
+    "residency": false,
+    "uma": false,
+    "zero_copy": false
+  },
+  "explicit": [
+    "HEADLESS bytes-backed representation evidence only",
+    "SHA-256 provides substitution integrity relative to trusted inputs, not authentication",
+    "no backend dispatch, runtime allocation, native execution, or performance result",
+    "future native/performance packets are NOT_RUN and cannot promote this candidate"
+  ]
+}

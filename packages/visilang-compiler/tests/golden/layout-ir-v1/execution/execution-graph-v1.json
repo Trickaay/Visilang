@@ -1,0 +1,4815 @@
+{
+  "schema": "relativity.layout-physical-execution-graphs/v1",
+  "cases": [
+    {
+      "layout": "DENSE",
+      "n": 0,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r0:dense"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r1:dense"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:resource:r0:dense"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:resource:r1:dense"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:resource:r0:dense",
+              "id": "physical:resource:r0:dense",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:resource:r1:dense",
+              "id": "physical:resource:r1:dense",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": true
+          }
+        ],
+        "physical_plan_identity": "baf8ff3b327529b73663422f0df681a8d020e3670b611f5f762c893ca8159361:4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r0:dense"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 1,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r0:dense"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r1:dense"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:resource:r0:dense"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:resource:r1:dense"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:resource:r0:dense",
+              "id": "physical:resource:r0:dense",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:resource:r1:dense",
+              "id": "physical:resource:r1:dense",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "ed73c8837b4ad79014812f9b75fb89fd0c1ea4c79ec56b017cf32a6796f731df:4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r0:dense"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 3,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r0:dense"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r1:dense"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:resource:r0:dense"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:resource:r1:dense"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:resource:r0:dense",
+              "id": "physical:resource:r0:dense",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:resource:r1:dense",
+              "id": "physical:resource:r1:dense",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "a875d871c828744194fac3b3a5fee559d6d5aea42fe2f0e6bb7de9c885cbe865:4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r0:dense"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "DENSE",
+      "n": 65,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r0:dense"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:resource:r1:dense"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:resource:r0:dense"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:resource:r1:dense"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:resource:r0:dense",
+              "id": "physical:resource:r0:dense",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:resource:r1:dense",
+              "id": "physical:resource:r1:dense",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "42811d11beadf4dd33b32014cd5434d74c119b6b8f132d6b20dc5158c8bb030b:4717cdd50ec2fefd6028ef3cc2644be32c204806296cf61ffe4048fbaa23b4c2",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r0:dense"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:resource:r1:dense"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 0,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r0:soa",
+              "id": "physical:bundle:particles:member:r0:soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r1:soa",
+              "id": "physical:bundle:particles:member:r1:soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": true
+          }
+        ],
+        "physical_plan_identity": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31:29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 1,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r0:soa",
+              "id": "physical:bundle:particles:member:r0:soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r1:soa",
+              "id": "physical:bundle:particles:member:r1:soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900:29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 3,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r0:soa",
+              "id": "physical:bundle:particles:member:r0:soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r1:soa",
+              "id": "physical:bundle:particles:member:r1:soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60:29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "SOA",
+      "n": 65,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r0:soa",
+              "id": "physical:bundle:particles:member:r0:soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r1:soa",
+              "id": "physical:bundle:particles:member:r1:soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d:29fa80973a5e3d647997dfbb5c307678c3d16c0e39f7ff8c33b8af74c34f5371",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r0:soa"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:soa"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 0,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ_WRITE",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:aos"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:aos",
+              "id": "physical:bundle:particles:aos",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": true
+          }
+        ],
+        "physical_plan_identity": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31:3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 1,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ_WRITE",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:aos"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:aos",
+              "id": "physical:bundle:particles:aos",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900:3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 3,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ_WRITE",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:aos"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:aos",
+              "id": "physical:bundle:particles:aos",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60:3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "AOS",
+      "n": 65,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ_WRITE",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:aos"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:aos",
+              "id": "physical:bundle:particles:aos",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d:3b18c67b5be2bebcc25cd73b3dcea4dd852797bee03b1b298d54c7b0ff93a960",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:aos"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 0,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r0:morton_soa",
+              "id": "physical:bundle:particles:member:r0:morton_soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r1:morton_soa",
+              "id": "physical:bundle:particles:member:r1:morton_soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": true
+          }
+        ],
+        "physical_plan_identity": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31:d65382e5462a1e3d3fe59bd66d075739a3e94176f1c07a3a7e0ecda9947f7abc",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 1,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r0:morton_soa",
+              "id": "physical:bundle:particles:member:r0:morton_soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r1:morton_soa",
+              "id": "physical:bundle:particles:member:r1:morton_soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900:1a64c2aeb0b41b7dc74fe3576b511abf29595e0f26e777fdcd0b9d2df8af43bd",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 3,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r0:morton_soa",
+              "id": "physical:bundle:particles:member:r0:morton_soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r1:morton_soa",
+              "id": "physical:bundle:particles:member:r1:morton_soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60:3cf3ec8f4e28f9d8e42e071db36ad28568ac052729a3c158c3c805b241b08edd",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_SOA",
+      "n": 65,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r0:morton_soa",
+              "id": "physical:bundle:particles:member:r0:morton_soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:member:r1:morton_soa",
+              "id": "physical:bundle:particles:member:r1:morton_soa",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d:fbe0fff446d0a0ad0bf5ba03cd0294b336bf704f8034ee9899e96a14a1ebc92f",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r0:morton_soa"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:member:r1:morton_soa"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 0,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "READ_WRITE",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:morton_aos",
+              "id": "physical:bundle:particles:morton_aos",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": true
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": true
+          }
+        ],
+        "physical_plan_identity": "6bdd270d6b7e0799f0b6f069d880b098d74686583f5f8fbaaf38b97d84a89a31:d31512a1271ef9ab47c1ed8923ec182c580244dae71f87ae414ae63b7b80dd6f",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 1,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "READ_WRITE",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:morton_aos",
+              "id": "physical:bundle:particles:morton_aos",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "164b336a1a8d5cccbeea9aaeb41b779decd266e51707a80bb046d9b89d67a900:56bd65494f2745423e5e35d8dc9d205186859ae9f92db143ccd7e49095bd37ca",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 3,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "READ_WRITE",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:morton_aos",
+              "id": "physical:bundle:particles:morton_aos",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60:6c6f1f09c2843460f34313a390b17e08097f18a09552a21d38c9731be1fac540",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    },
+    {
+      "layout": "MORTON_AOS",
+      "n": 65,
+      "graph": {
+        "entry_id": "e0",
+        "graph": {
+          "nodes": [
+            {
+              "depends_on": [],
+              "display_name": "Layout Pack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r0:v0"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "logical-host:r1:v0"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "id": "layout_pack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/pack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_pack"
+              ],
+              "display_name": "Layout Compute",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "mode": "READ_WRITE",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "id": "layout_compute",
+              "kind": "COMPUTE",
+              "operation_ref": "layout/v1/compute/e0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_COMPUTE",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            },
+            {
+              "depends_on": [
+                "layout_compute"
+              ],
+              "display_name": "Layout Unpack",
+              "effects": [
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                },
+                {
+                  "mode": "READ",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "mode": "WRITE",
+                  "resource_id": "logical-host:r1:v1"
+                }
+              ],
+              "id": "layout_unpack",
+              "kind": "HOST",
+              "operation_ref": "layout/v1/unpack",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_UNPACK",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              },
+              "target_resource": null
+            }
+          ],
+          "resources": [
+            {
+              "display_name": "logical-host:r0:v0",
+              "id": "logical-host:r0:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v0",
+              "id": "logical-host:r1:v0",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "logical-host:r1:v1",
+              "id": "logical-host:r1:v1",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_CANONICAL_HOST",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            },
+            {
+              "display_name": "physical:bundle:particles:morton_aos",
+              "id": "physical:bundle:particles:morton_aos",
+              "origin": {
+                "column": null,
+                "kind": "LAYOUT_PHYSICAL_BUFFER",
+                "line": 1,
+                "source_id": "native-msl/vector-fixture.rfrk"
+              }
+            }
+          ],
+          "schema": "relativity.execution-graph/v1"
+        },
+        "node_evidence": [
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_pack",
+            "role": "PACK",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_compute",
+            "role": "COMPUTE",
+            "zero_runtime_operation": false
+          },
+          {
+            "capability_status": "HEADLESS_CONTRACT_ONLY",
+            "node_id": "layout_unpack",
+            "role": "UNPACK",
+            "zero_runtime_operation": false
+          }
+        ],
+        "physical_plan_identity": "e61577681baed60f34f29632f3784cf858b1eea59f4314d0a4528f511f191c5d:86ff33e65ba6ebe533e511f9723280b03b739635121a3a0e9bef54a8e72fc10e",
+        "resolution": {
+          "capability_statuses": [],
+          "edges": [
+            {
+              "destination_id": "layout_compute",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:logical_to_physical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                },
+                {
+                  "kind": "WAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:permutation:physical_to_logical:u32"
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_pack"
+            },
+            {
+              "destination_id": "layout_unpack",
+              "reasons": [
+                {
+                  "kind": "EXPLICIT",
+                  "resource_id": null
+                },
+                {
+                  "kind": "RAW",
+                  "resource_id": "physical:bundle:particles:morton_aos"
+                }
+              ],
+              "source_id": "layout_compute"
+            }
+          ],
+          "resident_candidates": [],
+          "stages": [
+            [
+              "layout_pack"
+            ],
+            [
+              "layout_compute"
+            ],
+            [
+              "layout_unpack"
+            ]
+          ]
+        },
+        "schema": "relativity.derived-layout-graph/v1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622"
+      }
+    }
+  ],
+  "runtime_execution": false,
+  "headless_contract_only": true
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "relativity.execution-graph-edges/v1",
+  "edges": [
+    {
+      "source_id": "load",
+      "destination_id": "reduce",
+      "reasons": [
+        {
+          "kind": "EXPLICIT",
+          "resource_id": null
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "input"
+        }
+      ]
+    },
+    {
+      "source_id": "reduce",
+      "destination_id": "scan",
+      "reasons": [
+        {
+          "kind": "EXPLICIT",
+          "resource_id": null
+        },
+        {
+          "kind": "RAW",
+          "resource_id": "scratch"
+        }
+      ]
+    },
+    {
+      "source_id": "scan",
+      "destination_id": "inspect",
+      "reasons": [
+        {
+          "kind": "RAW",
+          "resource_id": "output"
+        }
+      ]
+    }
+  ]
+}

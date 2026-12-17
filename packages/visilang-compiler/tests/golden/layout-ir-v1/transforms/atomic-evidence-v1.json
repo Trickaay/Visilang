@@ -1,0 +1,1080 @@
+{
+  "schema": "relativity.layout-transform-atomic-evidence/v1",
+  "rows": [
+    {
+      "kind": "PACK",
+      "layout": "DENSE",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "PACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "resolution_sha256": "a875d871c828744194fac3b3a5fee559d6d5aea42fe2f0e6bb7de9c885cbe865",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "f0d6503b5c7f904555c0f7178b708a537851053574a8e3f348d0b49db5b11825",
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:resource:r0:dense",
+          "physical:resource:r1:dense"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": []
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "02128b7e2ce42e319acd6947b17e253260a0b294a90390425e8dd789db629f7c",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "resolution_sha256": "a875d871c828744194fac3b3a5fee559d6d5aea42fe2f0e6bb7de9c885cbe865",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "f0d6503b5c7f904555c0f7178b708a537851053574a8e3f348d0b49db5b11825",
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [],
+        "target_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "eb35525ba99094f495b3faf155451d80166a2550255beb31a13f39b8c96632db"
+          ]
+        ],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:resource:r0:dense",
+          "physical:resource:r1:dense"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:resource:r0:dense",
+            "bytes_count": 48
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:resource:r1:dense",
+            "bytes_count": 48
+          }
+        ],
+        "runtime_operation_count": 2,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "UNPACK",
+      "layout": "DENSE",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "UNPACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "resolution_sha256": "a875d871c828744194fac3b3a5fee559d6d5aea42fe2f0e6bb7de9c885cbe865",
+        "source_plan_sha256": "f0d6503b5c7f904555c0f7178b708a537851053574a8e3f348d0b49db5b11825",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "physical:resource:r0:dense",
+          "physical:resource:r1:dense"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": []
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "e977314f34a4c770698a62607ecb2dbda9b0afa9098c395b67da4c293bb2829f",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "0c65d871f7f70dad3dea93c6cbd3342c9f941c047d5d6c0e377d73c33ea25d73",
+        "resolution_sha256": "a875d871c828744194fac3b3a5fee559d6d5aea42fe2f0e6bb7de9c885cbe865",
+        "source_plan_sha256": "f0d6503b5c7f904555c0f7178b708a537851053574a8e3f348d0b49db5b11825",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [
+          [
+            "physical:resource:r0:dense",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:resource:r1:dense",
+            "eb35525ba99094f495b3faf155451d80166a2550255beb31a13f39b8c96632db"
+          ]
+        ],
+        "target_buffer_sha256": [],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [],
+        "read_buffer_ids": [
+          "physical:resource:r0:dense",
+          "physical:resource:r1:dense"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:resource:r0:dense",
+            "target_buffer_id": null,
+            "bytes_count": 48
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:resource:r1:dense",
+            "target_buffer_id": null,
+            "bytes_count": 48
+          }
+        ],
+        "runtime_operation_count": 2,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "PACK",
+      "layout": "SOA",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "PACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "df5169ceec820de7261c600551113fbd4fa32e4bdf710acea9cd68f8a452d82a",
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:bundle:particles:member:r0:soa",
+          "physical:bundle:particles:member:r1:soa"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": []
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "37a95cdf7db279a4376b3d14dfd699efd4363a86c9db6528f06babddd13c6bb7",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "df5169ceec820de7261c600551113fbd4fa32e4bdf710acea9cd68f8a452d82a",
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [],
+        "target_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "eb35525ba99094f495b3faf155451d80166a2550255beb31a13f39b8c96632db"
+          ]
+        ],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:bundle:particles:member:r0:soa",
+          "physical:bundle:particles:member:r1:soa"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:member:r0:soa",
+            "bytes_count": 48
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:member:r1:soa",
+            "bytes_count": 48
+          }
+        ],
+        "runtime_operation_count": 2,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "UNPACK",
+      "layout": "SOA",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "UNPACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "df5169ceec820de7261c600551113fbd4fa32e4bdf710acea9cd68f8a452d82a",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "physical:bundle:particles:member:r0:soa",
+          "physical:bundle:particles:member:r1:soa"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": []
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "d40811956830ee6a9460f88df1e1934a93906408cc7ac1edb708d9d1c34e9e82",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "df5169ceec820de7261c600551113fbd4fa32e4bdf710acea9cd68f8a452d82a",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "eb35525ba99094f495b3faf155451d80166a2550255beb31a13f39b8c96632db"
+          ]
+        ],
+        "target_buffer_sha256": [],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [],
+        "read_buffer_ids": [
+          "physical:bundle:particles:member:r0:soa",
+          "physical:bundle:particles:member:r1:soa"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:member:r0:soa",
+            "target_buffer_id": null,
+            "bytes_count": 48
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:member:r1:soa",
+            "target_buffer_id": null,
+            "bytes_count": 48
+          }
+        ],
+        "runtime_operation_count": 2,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "PACK",
+      "layout": "AOS",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "PACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "176061acb7d7b69d105b7fbbe0ce63a85dff68c489a2361c947fd9138e3ecfa9",
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:bundle:particles:aos"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": []
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "3c62a5564ccddd151ddb4efba7957de87bebfd7a6f334740d218885c37ec28f1",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "176061acb7d7b69d105b7fbbe0ce63a85dff68c489a2361c947fd9138e3ecfa9",
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [],
+        "target_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "5c653cdfc64f722ae65ab10c3a48a0327cc21cedd4f65befb127b3a34e7aa388"
+          ]
+        ],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:bundle:particles:aos"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:aos",
+            "bytes_count": 96
+          }
+        ],
+        "runtime_operation_count": 1,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "UNPACK",
+      "layout": "AOS",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "UNPACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "176061acb7d7b69d105b7fbbe0ce63a85dff68c489a2361c947fd9138e3ecfa9",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "physical:bundle:particles:aos"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": []
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "79ffa2b3c594f185cac918add036d095d01ef6782dd10ce5f950a1bde97858a2",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "176061acb7d7b69d105b7fbbe0ce63a85dff68c489a2361c947fd9138e3ecfa9",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [
+          [
+            "physical:bundle:particles:aos",
+            "5c653cdfc64f722ae65ab10c3a48a0327cc21cedd4f65befb127b3a34e7aa388"
+          ]
+        ],
+        "target_buffer_sha256": [],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [],
+        "read_buffer_ids": [
+          "physical:bundle:particles:aos"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:aos",
+            "target_buffer_id": null,
+            "bytes_count": 96
+          }
+        ],
+        "runtime_operation_count": 1,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "PACK",
+      "layout": "MORTON_SOA",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "PACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "f8d4debc8a6e4fe9a77b93cac2e3caab1ae550400abf06387e21dbb5ae990e73",
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:bundle:particles:permutation:logical_to_physical:u32",
+          "physical:bundle:particles:permutation:physical_to_logical:u32",
+          "physical:bundle:particles:member:r0:morton_soa",
+          "physical:bundle:particles:member:r1:morton_soa"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ]
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "0d578329fac910b4d79c58f88569283f1fd1b3a88514c2383d91564c98da594b",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "f8d4debc8a6e4fe9a77b93cac2e3caab1ae550400abf06387e21dbb5ae990e73",
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [],
+        "target_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "3370a3113e10e492aad3ce7ee60d4864928c329d2f97f6bcc6e98b58baf87065"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "34b04f5686930695ff72da5a345c3e85b6c0776437b260567f6a0fa22ed661cf"
+          ]
+        ],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:bundle:particles:permutation:logical_to_physical:u32",
+          "physical:bundle:particles:permutation:physical_to_logical:u32",
+          "physical:bundle:particles:member:r0:morton_soa",
+          "physical:bundle:particles:member:r1:morton_soa"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 2,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "bytes_count": 48
+          },
+          {
+            "ordinal": 3,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "bytes_count": 48
+          }
+        ],
+        "runtime_operation_count": 4,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "UNPACK",
+      "layout": "MORTON_SOA",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "UNPACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "f8d4debc8a6e4fe9a77b93cac2e3caab1ae550400abf06387e21dbb5ae990e73",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "physical:bundle:particles:permutation:logical_to_physical:u32",
+          "physical:bundle:particles:permutation:physical_to_logical:u32",
+          "physical:bundle:particles:member:r0:morton_soa",
+          "physical:bundle:particles:member:r1:morton_soa"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "source_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ],
+        "target_permutation_sha256": []
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "3e41eb40e45db7f4ecad1cb7b2b42d876b49ef9854a7537473465d5580e4ea61",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "f8d4debc8a6e4fe9a77b93cac2e3caab1ae550400abf06387e21dbb5ae990e73",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:member:r0:morton_soa",
+            "3370a3113e10e492aad3ce7ee60d4864928c329d2f97f6bcc6e98b58baf87065"
+          ],
+          [
+            "physical:bundle:particles:member:r1:morton_soa",
+            "34b04f5686930695ff72da5a345c3e85b6c0776437b260567f6a0fa22ed661cf"
+          ]
+        ],
+        "target_buffer_sha256": [],
+        "source_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ],
+        "target_permutation_sha256": [],
+        "read_buffer_ids": [
+          "physical:bundle:particles:permutation:logical_to_physical:u32",
+          "physical:bundle:particles:permutation:physical_to_logical:u32",
+          "physical:bundle:particles:member:r0:morton_soa",
+          "physical:bundle:particles:member:r1:morton_soa"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "target_buffer_id": null,
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "target_buffer_id": null,
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 2,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:member:r0:morton_soa",
+            "target_buffer_id": null,
+            "bytes_count": 48
+          },
+          {
+            "ordinal": 3,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:member:r1:morton_soa",
+            "target_buffer_id": null,
+            "bytes_count": 48
+          }
+        ],
+        "runtime_operation_count": 4,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "PACK",
+      "layout": "MORTON_AOS",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "PACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2",
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:bundle:particles:permutation:logical_to_physical:u32",
+          "physical:bundle:particles:permutation:physical_to_logical:u32",
+          "physical:bundle:particles:morton_aos"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ]
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "a578df57465de295a7cc468faeea091dc1267341ffe0a8d8556d95671562dc15",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": null,
+        "target_plan_sha256": "39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2",
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [],
+        "target_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "2724f2880fedf349b51f72866a8d6f63331c2ef46b451bbb6b9af1979910077a"
+          ]
+        ],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ],
+        "read_buffer_ids": [
+          "logical-host:r1:v0",
+          "logical-host:r0:v0"
+        ],
+        "write_buffer_ids": [
+          "physical:bundle:particles:permutation:logical_to_physical:u32",
+          "physical:bundle:particles:permutation:physical_to_logical:u32",
+          "physical:bundle:particles:morton_aos"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_pack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 2,
+            "graph_node_id": "layout_pack",
+            "source_buffer_id": null,
+            "target_buffer_id": "physical:bundle:particles:morton_aos",
+            "bytes_count": 96
+          }
+        ],
+        "runtime_operation_count": 3,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "UNPACK",
+      "layout": "MORTON_AOS",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "UNPACK",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "physical:bundle:particles:permutation:logical_to_physical:u32",
+          "physical:bundle:particles:permutation:physical_to_logical:u32",
+          "physical:bundle:particles:morton_aos"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "source_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ],
+        "target_permutation_sha256": []
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "710f39110dd369e29c8934e4ecfaa3089a9e952fe9f66ab15959fe8a870c3984",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2",
+        "target_plan_sha256": null,
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "2724f2880fedf349b51f72866a8d6f63331c2ef46b451bbb6b9af1979910077a"
+          ]
+        ],
+        "target_buffer_sha256": [],
+        "source_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ],
+        "target_permutation_sha256": [],
+        "read_buffer_ids": [
+          "physical:bundle:particles:permutation:logical_to_physical:u32",
+          "physical:bundle:particles:permutation:physical_to_logical:u32",
+          "physical:bundle:particles:morton_aos"
+        ],
+        "write_buffer_ids": [
+          "logical-host:r1:v1",
+          "logical-host:r0:v1"
+        ],
+        "scratch_policy": "NONE",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_unpack",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "target_buffer_id": null,
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "target_buffer_id": null,
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 2,
+            "graph_node_id": "layout_unpack",
+            "source_buffer_id": "physical:bundle:particles:morton_aos",
+            "target_buffer_id": null,
+            "bytes_count": 96
+          }
+        ],
+        "runtime_operation_count": 3,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    },
+    {
+      "kind": "REORDER",
+      "layout": "SOA->MORTON_AOS",
+      "plan": {
+        "schema": "relativity.layout-transform/v1",
+        "kind": "REORDER",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "df5169ceec820de7261c600551113fbd4fa32e4bdf710acea9cd68f8a452d82a",
+        "target_plan_sha256": "39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2",
+        "domain_extents": [
+          3
+        ],
+        "read_buffer_ids": [
+          "physical:bundle:particles:member:r0:soa",
+          "physical:bundle:particles:member:r1:soa"
+        ],
+        "write_buffer_ids": [
+          "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:permutation:logical_to_physical:u32",
+          "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:permutation:physical_to_logical:u32",
+          "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:morton_aos"
+        ],
+        "scratch_policy": "DISTINCT_TARGET",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_reorder",
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ]
+      },
+      "evidence": {
+        "schema": "relativity.layout-transform-evidence/v1",
+        "transform_sha256": "233c9c37a8176f9ef5a5fb2ee1f558fcd2f063ae0a086decf7bd7b36ff5d6b40",
+        "typed_ir_sha256": "a94f83c0cb9667b0784b05f9fd3e9977c4432ea2a8abe4871677558291fc6622",
+        "layout_ir_sha256": "e0c992e4a74c9b81350c077376393c6ea88809f1badc8307ab124b74e53d72b5",
+        "resolution_sha256": "68ad8ac49e4d57f5335bcdbef6cfcc5bc31ca7baceab48659fa968e42f2d4e60",
+        "source_plan_sha256": "df5169ceec820de7261c600551113fbd4fa32e4bdf710acea9cd68f8a452d82a",
+        "target_plan_sha256": "39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2",
+        "domain_extents": [
+          3
+        ],
+        "canonical_input_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "canonical_output_sha256": "835e073ff52720d813e2984144b74abd65eb557a9435cc848c8d7f9ce878497b",
+        "source_buffer_sha256": [
+          [
+            "physical:bundle:particles:member:r0:soa",
+            "c4ccfca017b44b963a697f5dc4c665832132ae42c37b4f5b0bd045ac1ab381fd"
+          ],
+          [
+            "physical:bundle:particles:member:r1:soa",
+            "eb35525ba99094f495b3faf155451d80166a2550255beb31a13f39b8c96632db"
+          ]
+        ],
+        "target_buffer_sha256": [
+          [
+            "physical:bundle:particles:permutation:logical_to_physical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:permutation:physical_to_logical:u32",
+            "a890adf674b36ba6672153a29917fca03c90d99f9788cd5764a1c59a66821124"
+          ],
+          [
+            "physical:bundle:particles:morton_aos",
+            "2724f2880fedf349b51f72866a8d6f63331c2ef46b451bbb6b9af1979910077a"
+          ]
+        ],
+        "source_permutation_sha256": [],
+        "target_permutation_sha256": [
+          "0094a828a2d2b9562fa5a57637c6f03530c67fc8e03a307c4a3398104957162d"
+        ],
+        "read_buffer_ids": [
+          "physical:bundle:particles:member:r0:soa",
+          "physical:bundle:particles:member:r1:soa"
+        ],
+        "write_buffer_ids": [
+          "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:permutation:logical_to_physical:u32",
+          "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:permutation:physical_to_logical:u32",
+          "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:morton_aos"
+        ],
+        "scratch_policy": "DISTINCT_TARGET",
+        "adapter": "RECORDING_BYTES",
+        "graph_node_id": "layout_reorder",
+        "operation_facts": [
+          {
+            "ordinal": 0,
+            "graph_node_id": "layout_reorder",
+            "source_buffer_id": "physical:bundle:particles:member:r0:soa",
+            "target_buffer_id": "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:permutation:logical_to_physical:u32",
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 1,
+            "graph_node_id": "layout_reorder",
+            "source_buffer_id": "physical:bundle:particles:member:r1:soa",
+            "target_buffer_id": "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:permutation:physical_to_logical:u32",
+            "bytes_count": 12
+          },
+          {
+            "ordinal": 2,
+            "graph_node_id": "layout_reorder",
+            "source_buffer_id": null,
+            "target_buffer_id": "transform-target:39267b621ca0ebabfd0b8a962bdb9cdd73019ba1dd4e2e20d48cc66a21ccf2d2:physical:bundle:particles:morton_aos",
+            "bytes_count": 96
+          }
+        ],
+        "runtime_operation_count": 3,
+        "completion": "SUCCEEDED",
+        "native_claim": false,
+        "performance_claim": false,
+        "overlap_claim": false,
+        "provenance_authentication_claim": false
+      }
+    }
+  ],
+  "partial_publication": false,
+  "adapter": "RECORDING_BYTES"
+}

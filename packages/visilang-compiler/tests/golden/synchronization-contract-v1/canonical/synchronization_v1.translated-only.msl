@@ -1,0 +1,93 @@
+#pragma clang diagnostic ignored "-Wunused-variable"
+#pragma clang diagnostic ignored "-Wmissing-prototypes"
+#pragma clang diagnostic ignored "-Wmissing-braces"
+
+#include <metal_stdlib>
+#include <simd/simd.h>
+#include <metal_atomic>
+
+using namespace metal;
+
+template<typename T, size_t Num>
+struct spvUnsafeArray
+{
+    T elements[Num ? Num : 1];
+    
+    thread T& operator [] (size_t pos) thread
+    {
+        return elements[pos];
+    }
+    constexpr const thread T& operator [] (size_t pos) const thread
+    {
+        return elements[pos];
+    }
+    
+    device T& operator [] (size_t pos) device
+    {
+        return elements[pos];
+    }
+    constexpr const device T& operator [] (size_t pos) const device
+    {
+        return elements[pos];
+    }
+    
+    constexpr const constant T& operator [] (size_t pos) const constant
+    {
+        return elements[pos];
+    }
+    
+    threadgroup T& operator [] (size_t pos) threadgroup
+    {
+        return elements[pos];
+    }
+    constexpr const threadgroup T& operator [] (size_t pos) const threadgroup
+    {
+        return elements[pos];
+    }
+};
+
+struct Parameters
+{
+    uint n;
+    uint shift;
+};
+
+struct Morton
+{
+    uint morton[1];
+};
+
+struct Hist
+{
+    uint hist[1];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(64u, 1u, 1u);
+
+kernel void main0(constant Parameters& parameters [[buffer(0)]], device Morton& _71 [[buffer(1)]], device Hist& _102 [[buffer(2)]], uint gl_LocalInvocationIndex [[thread_index_in_threadgroup]])
+{
+    threadgroup spvUnsafeArray<uint, 256> bins;
+    uint lane = gl_LocalInvocationIndex;
+    for (uint stripe = 0u; stripe < 4u; stripe++)
+    {
+        uint bin = lane + (stripe * 64u);
+        bins[bin] = 0u;
+    }
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+    for (uint stripe_1 = 0u; stripe_1 < 4u; stripe_1++)
+    {
+        uint item = lane + (stripe_1 * 64u);
+        if (item < parameters.n)
+        {
+            uint key = (_71.morton[item] >> parameters.shift) & 255u;
+            uint _83 = atomic_fetch_add_explicit((threadgroup atomic_uint*)&bins[key], 1u, memory_order_relaxed);
+        }
+    }
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+    for (uint stripe_2 = 0u; stripe_2 < 4u; stripe_2++)
+    {
+        uint bin_1 = lane + (stripe_2 * 64u);
+        _102.hist[bin_1] = bins[bin_1];
+    }
+}
+

@@ -1,0 +1,9 @@
+field source_values: f32[]
+field output_values: f32[]
+
+kernel nested_serial(n: i32, width: i32):
+    for i in range(n):
+        total = 0.0
+        for j in range(width):
+            total = total + source_values[i * width + j]
+        output_values[i] = total

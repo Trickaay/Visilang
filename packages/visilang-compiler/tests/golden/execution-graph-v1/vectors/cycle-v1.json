@@ -1,0 +1,43 @@
+{
+  "schema": "relativity.execution-graph-cycle-vectors/v1",
+  "diagnostics": [
+    {
+      "code": "EG012",
+      "path": "graph.nodes",
+      "message": "cycle detected: a -> b -> a"
+    }
+  ],
+  "residual_node_ids": [
+    "a",
+    "b"
+  ],
+  "witness": {
+    "node_ids": [
+      "a",
+      "b",
+      "a"
+    ],
+    "edges": [
+      {
+        "source_id": "a",
+        "destination_id": "b",
+        "reasons": [
+          {
+            "kind": "WAW",
+            "resource_id": "r"
+          }
+        ]
+      },
+      {
+        "source_id": "b",
+        "destination_id": "a",
+        "reasons": [
+          {
+            "kind": "EXPLICIT",
+            "resource_id": null
+          }
+        ]
+      }
+    ]
+  }
+}

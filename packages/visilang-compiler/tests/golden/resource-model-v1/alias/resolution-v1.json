@@ -1,0 +1,1 @@
+{"capability_statuses":[],"edges":[{"destination_id":"read-right","reasons":[{"allocation_id":"alias-allocation","earlier_resource_id":"left","generation":1,"kind":"ALIAS_RAW","later_resource_id":"right","overlap_length_bytes":16,"overlap_offset_bytes":16}],"source_id":"write-left"}],"resident_candidates":[],"stages":[["write-left"],["read-right"]]}

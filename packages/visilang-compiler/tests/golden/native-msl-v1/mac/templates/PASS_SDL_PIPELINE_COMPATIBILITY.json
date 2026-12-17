@@ -1,0 +1,24 @@
+{
+  "schema": "relativity.native-msl-mac-packet/v1",
+  "phase": "PASS_SDL_PIPELINE_COMPATIBILITY",
+  "status": "NOT_RUN",
+  "claim_satisfied": false,
+  "route": null,
+  "evidence": {
+    "environment": null,
+    "tool": null,
+    "input": null,
+    "command": null,
+    "stdout": null,
+    "stderr": null,
+    "status": null,
+    "predecessor": null,
+    "binding": null,
+    "fresh": null,
+    "readonly": null,
+    "canary": null,
+    "output": null,
+    "interpreter": null,
+    "cleanup": null
+  }
+}

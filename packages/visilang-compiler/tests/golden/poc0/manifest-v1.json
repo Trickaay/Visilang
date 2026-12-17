@@ -1,0 +1,3082 @@
+{
+  "schema": "relativity.poc0.freeze/v1",
+  "task": "POC0-FREEZE-001",
+  "baseline_commit": "ea513fb8a334a463074fdc0390bf0c0ae941aa8f",
+  "compiler_sources": [
+    {
+      "path": "src/relativity_kernel_dsl/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "accepted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/ast_nodes.py",
+      "sha256": "c4e6e9036e473eb778f767e90e15d1a64e9693a487b7e1581b0825970b0a286c",
+      "accepted_sha256": "c4e6e9036e473eb778f767e90e15d1a64e9693a487b7e1581b0825970b0a286c"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/lexer.py",
+      "sha256": "c64bbcfa6e488fa8e1e0a15344fca4c12aa3766a47d9a86b4b63ad620c8d7a6a",
+      "accepted_sha256": "c64bbcfa6e488fa8e1e0a15344fca4c12aa3766a47d9a86b4b63ad620c8d7a6a"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/parser.py",
+      "sha256": "d55837abffcad7f6cb0a885f1f753ffa487e52d32521c6ae9616e3fc98605aff",
+      "accepted_sha256": "d55837abffcad7f6cb0a885f1f753ffa487e52d32521c6ae9616e3fc98605aff"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/codegen_glsl.py",
+      "sha256": "f9b766801674bba8b68a9b5fde14848c7fa62cef7059aff0ebcb586a47404681",
+      "accepted_sha256": "f9b766801674bba8b68a9b5fde14848c7fa62cef7059aff0ebcb586a47404681"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/compiler.py",
+      "sha256": "70fb358bd53e1664c9c7830f6bdda8c1dea21ae54a33d1029d5c0652ee5cfe56",
+      "accepted_sha256": "70fb358bd53e1664c9c7830f6bdda8c1dea21ae54a33d1029d5c0652ee5cfe56"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/gpu_bvh_pipeline.py",
+      "sha256": "a09a2179eb6a076942663edcdcf0e4ae760b9334db5b30a9892d2a721faa3c32",
+      "accepted_sha256": "a09a2179eb6a076942663edcdcf0e4ae760b9334db5b30a9892d2a721faa3c32"
+    }
+  ],
+  "protected_sources": [
+    {
+      "path": "src/relativity_kernel_dsl/kernels/bvh_pipeline.rfrk",
+      "sha256": "fe636e42075e2612760525b16575a254cbbe150f8e7acff3c4d9fb0374bcfa51",
+      "accepted_sha256": "fe636e42075e2612760525b16575a254cbbe150f8e7acff3c4d9fb0374bcfa51"
+    },
+    {
+      "path": "tests/test_kernel_dsl.py",
+      "sha256": "9ab879a1fc7eac414a26feca33e50de2041d9e176a124d390d56d1d367dc524b",
+      "accepted_sha256": "9ab879a1fc7eac414a26feca33e50de2041d9e176a124d390d56d1d367dc524b"
+    }
+  ],
+  "programs": [
+    {
+      "name": "parallel_for.rfrk",
+      "source_path": "tests/golden/poc0/parallel_for.rfrk",
+      "source_sha256": "fd89e3856ba5efa0a9b7398ffbb61f7d7ad6f0e4a30de1c0c05442edf7369733",
+      "ast_summary": {
+        "node_counts": [
+          {
+            "node": "Assign",
+            "count": 1
+          },
+          {
+            "node": "BinOp",
+            "count": 1
+          },
+          {
+            "node": "FieldDecl",
+            "count": 2
+          },
+          {
+            "node": "ForRange",
+            "count": 1
+          },
+          {
+            "node": "Index",
+            "count": 2
+          },
+          {
+            "node": "KernelDecl",
+            "count": 1
+          },
+          {
+            "node": "Module",
+            "count": 1
+          },
+          {
+            "node": "Name",
+            "count": 6
+          },
+          {
+            "node": "Param",
+            "count": 2
+          }
+        ],
+        "fields": [
+          {
+            "name": "source_values",
+            "element_type": "f32"
+          },
+          {
+            "name": "output_values",
+            "element_type": "f32"
+          }
+        ],
+        "functions": [],
+        "shaders": [
+          {
+            "name": "parallel_for",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n",
+                "type": "i32"
+              },
+              {
+                "name": "scale",
+                "type": "f32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          }
+        ]
+      },
+      "shaders": [
+        {
+          "name": "parallel_for",
+          "stage": "compute",
+          "dispatch_parameter": "n",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n",
+              "type": "i32"
+            },
+            {
+              "name": "scale",
+              "type": "f32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "output_values",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "f32",
+              "glsl_binding": 0,
+              "struct_name": "Output_values",
+              "fold": null
+            },
+            {
+              "name": "source_values",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "f32",
+              "glsl_binding": 1,
+              "struct_name": "Source_values",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "output_values",
+            "source_values"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n)) return;"
+            ],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) buffer Output_values { float output_values[]; };",
+              "layout(std430, binding = 1) readonly buffer Source_values { float source_values[]; };"
+            ],
+            "ubo_members": [
+              "int n;",
+              "float scale;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "output_values",
+                "struct_name": "Output_values",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "source_values",
+                "struct_name": "Source_values",
+                "address_space": "device",
+                "buffer_slot": 2
+              }
+            ],
+            "storage_semantic_order": [
+              "output_values",
+              "source_values"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "nested_serial.rfrk",
+      "source_path": "tests/golden/poc0/nested_serial.rfrk",
+      "source_sha256": "539504f55e5dd7a7320234c0fed20e968746d0eef189eeade2d0ed0d9d1fee64",
+      "ast_summary": {
+        "node_counts": [
+          {
+            "node": "Assign",
+            "count": 3
+          },
+          {
+            "node": "BinOp",
+            "count": 3
+          },
+          {
+            "node": "FieldDecl",
+            "count": 2
+          },
+          {
+            "node": "ForRange",
+            "count": 2
+          },
+          {
+            "node": "Index",
+            "count": 2
+          },
+          {
+            "node": "KernelDecl",
+            "count": 1
+          },
+          {
+            "node": "Literal",
+            "count": 1
+          },
+          {
+            "node": "Module",
+            "count": 1
+          },
+          {
+            "node": "Name",
+            "count": 12
+          },
+          {
+            "node": "Param",
+            "count": 2
+          }
+        ],
+        "fields": [
+          {
+            "name": "source_values",
+            "element_type": "f32"
+          },
+          {
+            "name": "output_values",
+            "element_type": "f32"
+          }
+        ],
+        "functions": [],
+        "shaders": [
+          {
+            "name": "nested_serial",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n",
+                "type": "i32"
+              },
+              {
+                "name": "width",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          }
+        ]
+      },
+      "shaders": [
+        {
+          "name": "nested_serial",
+          "stage": "compute",
+          "dispatch_parameter": "n",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n",
+              "type": "i32"
+            },
+            {
+              "name": "width",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "source_values",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "f32",
+              "glsl_binding": 0,
+              "struct_name": "Source_values",
+              "fold": null
+            },
+            {
+              "name": "output_values",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "f32",
+              "glsl_binding": 1,
+              "struct_name": "Output_values",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "source_values",
+            "output_values"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n)) return;"
+            ],
+            "serial_for_headers": [
+              "for (int j = 0; j < int(ubo.width); j++) {"
+            ],
+            "storage_declarations": [
+              "layout(std430, binding = 0) readonly buffer Source_values { float source_values[]; };",
+              "layout(std430, binding = 1) buffer Output_values { float output_values[]; };"
+            ],
+            "ubo_members": [
+              "int n;",
+              "int width;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "source_values",
+                "struct_name": "Source_values",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "output_values",
+                "struct_name": "Output_values",
+                "address_space": "device",
+                "buffer_slot": 2
+              }
+            ],
+            "storage_semantic_order": [
+              "source_values",
+              "output_values"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "folds.rfrk",
+      "source_path": "tests/golden/poc0/folds.rfrk",
+      "source_sha256": "4273b59979360c415c8408e6684cbd3fb58bd554e335d36fe42c358c3a14131c",
+      "ast_summary": {
+        "node_counts": [
+          {
+            "node": "Assign",
+            "count": 4
+          },
+          {
+            "node": "AugAssign",
+            "count": 1
+          },
+          {
+            "node": "BinOp",
+            "count": 1
+          },
+          {
+            "node": "Call",
+            "count": 5
+          },
+          {
+            "node": "FieldDecl",
+            "count": 2
+          },
+          {
+            "node": "FoldDecl",
+            "count": 5
+          },
+          {
+            "node": "ForRange",
+            "count": 1
+          },
+          {
+            "node": "Index",
+            "count": 5
+          },
+          {
+            "node": "KernelDecl",
+            "count": 1
+          },
+          {
+            "node": "Literal",
+            "count": 9
+          },
+          {
+            "node": "Module",
+            "count": 1
+          },
+          {
+            "node": "Name",
+            "count": 20
+          },
+          {
+            "node": "Param",
+            "count": 1
+          },
+          {
+            "node": "UnaryOp",
+            "count": 1
+          }
+        ],
+        "fields": [
+          {
+            "name": "scalar_values",
+            "element_type": "f32"
+          },
+          {
+            "name": "vector_values",
+            "element_type": "vec3"
+          }
+        ],
+        "functions": [],
+        "shaders": [
+          {
+            "name": "folds",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "FoldDecl",
+              "FoldDecl",
+              "FoldDecl",
+              "FoldDecl",
+              "FoldDecl",
+              "ForRange"
+            ]
+          }
+        ]
+      },
+      "shaders": [
+        {
+          "name": "folds",
+          "stage": "compute",
+          "dispatch_parameter": "n",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "scalar_min",
+              "kind": "fold",
+              "mode": "readwrite",
+              "element_type": "f32",
+              "glsl_binding": 0,
+              "struct_name": "ScalarMinBits",
+              "fold": {
+                "combine_operator": "min",
+                "identity": 1e+30,
+                "host_initialized": true,
+                "component_count": 1
+              }
+            },
+            {
+              "name": "scalar_max",
+              "kind": "fold",
+              "mode": "readwrite",
+              "element_type": "f32",
+              "glsl_binding": 1,
+              "struct_name": "ScalarMaxBits",
+              "fold": {
+                "combine_operator": "max",
+                "identity": -1e+30,
+                "host_initialized": true,
+                "component_count": 1
+              }
+            },
+            {
+              "name": "scalar_sum",
+              "kind": "fold",
+              "mode": "readwrite",
+              "element_type": "f32",
+              "glsl_binding": 2,
+              "struct_name": "ScalarSumBits",
+              "fold": {
+                "combine_operator": "+",
+                "identity": 0.0,
+                "host_initialized": true,
+                "component_count": 1
+              }
+            },
+            {
+              "name": "vector_min",
+              "kind": "fold",
+              "mode": "readwrite",
+              "element_type": "vec3",
+              "glsl_binding": 3,
+              "struct_name": "VectorMinBits",
+              "fold": {
+                "combine_operator": "min",
+                "identity": [
+                  1e+30,
+                  1e+30,
+                  1e+30
+                ],
+                "host_initialized": true,
+                "component_count": 3
+              }
+            },
+            {
+              "name": "vector_sum",
+              "kind": "fold",
+              "mode": "readwrite",
+              "element_type": "vec3",
+              "glsl_binding": 4,
+              "struct_name": "VectorSumBits",
+              "fold": {
+                "combine_operator": "+",
+                "identity": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "host_initialized": true,
+                "component_count": 3
+              }
+            },
+            {
+              "name": "scalar_values",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "f32",
+              "glsl_binding": 5,
+              "struct_name": "Scalar_values",
+              "fold": null
+            },
+            {
+              "name": "vector_values",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "vec3",
+              "glsl_binding": 6,
+              "struct_name": "Vector_values",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "scalar_min",
+            "scalar_values",
+            "scalar_max",
+            "scalar_sum",
+            "vector_values",
+            "vector_min",
+            "vector_sum"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n)) return;"
+            ],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) buffer ScalarMinBits { uint scalar_min_bits[1]; };",
+              "layout(std430, binding = 1) buffer ScalarMaxBits { uint scalar_max_bits[1]; };",
+              "layout(std430, binding = 2) buffer ScalarSumBits { uint scalar_sum_bits[1]; };",
+              "layout(std430, binding = 3) buffer VectorMinBits { uint vector_min_bits[3]; };",
+              "layout(std430, binding = 4) buffer VectorSumBits { uint vector_sum_bits[3]; };",
+              "layout(std430, binding = 5) readonly buffer Scalar_values { float scalar_values[]; };",
+              "layout(std430, binding = 6) readonly buffer Vector_values { vec3 vector_values[]; };"
+            ],
+            "ubo_members": [
+              "int n;",
+              "uint _relativity_assumed, _relativity_old;",
+              "uint _relativity_assumed, _relativity_old;",
+              "uint _relativity_assumed, _relativity_old;",
+              "uint _relativity_assumed, _relativity_old;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 4
+              },
+              {
+                "name": "atomicMax",
+                "count": 1
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 4
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": true,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "scalar_min",
+                "struct_name": "ScalarMinBits",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "scalar_values",
+                "struct_name": "Scalar_values",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "scalar_max",
+                "struct_name": "ScalarMaxBits",
+                "address_space": "device",
+                "buffer_slot": 3
+              },
+              {
+                "category": "storage",
+                "semantic_name": "scalar_sum",
+                "struct_name": "ScalarSumBits",
+                "address_space": "device",
+                "buffer_slot": 4
+              },
+              {
+                "category": "storage",
+                "semantic_name": "vector_values",
+                "struct_name": "Vector_values",
+                "address_space": "device",
+                "buffer_slot": 5
+              },
+              {
+                "category": "storage",
+                "semantic_name": "vector_min",
+                "struct_name": "VectorMinBits",
+                "address_space": "device",
+                "buffer_slot": 6
+              },
+              {
+                "category": "storage",
+                "semantic_name": "vector_sum",
+                "struct_name": "VectorSumBits",
+                "address_space": "device",
+                "buffer_slot": 7
+              }
+            ],
+            "storage_semantic_order": [
+              "scalar_min",
+              "scalar_values",
+              "scalar_max",
+              "scalar_sum",
+              "vector_values",
+              "vector_min",
+              "vector_sum"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "helper_binding.rfrk",
+      "source_path": "tests/golden/poc0/helper_binding.rfrk",
+      "source_sha256": "e504aa9e3d19e74fff861b711e67106404c3f445b7fd7177845f2687b30b987d",
+      "ast_summary": {
+        "node_counts": [
+          {
+            "node": "Assign",
+            "count": 1
+          },
+          {
+            "node": "BinOp",
+            "count": 2
+          },
+          {
+            "node": "Call",
+            "count": 3
+          },
+          {
+            "node": "FieldDecl",
+            "count": 3
+          },
+          {
+            "node": "ForRange",
+            "count": 1
+          },
+          {
+            "node": "FuncDecl",
+            "count": 2
+          },
+          {
+            "node": "Index",
+            "count": 3
+          },
+          {
+            "node": "KernelDecl",
+            "count": 1
+          },
+          {
+            "node": "Literal",
+            "count": 1
+          },
+          {
+            "node": "Module",
+            "count": 1
+          },
+          {
+            "node": "Name",
+            "count": 9
+          },
+          {
+            "node": "Param",
+            "count": 3
+          },
+          {
+            "node": "Return",
+            "count": 2
+          }
+        ],
+        "fields": [
+          {
+            "name": "output_data",
+            "element_type": "f32"
+          },
+          {
+            "name": "direct_data",
+            "element_type": "f32"
+          },
+          {
+            "name": "helper_data",
+            "element_type": "f32"
+          }
+        ],
+        "functions": [
+          {
+            "name": "leaf",
+            "parameters": [
+              {
+                "name": "index",
+                "type": "i32"
+              }
+            ],
+            "return_type": "f32"
+          },
+          {
+            "name": "middle",
+            "parameters": [
+              {
+                "name": "index",
+                "type": "i32"
+              }
+            ],
+            "return_type": "f32"
+          }
+        ],
+        "shaders": [
+          {
+            "name": "helper_kernel",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          }
+        ]
+      },
+      "shaders": [
+        {
+          "name": "helper_kernel",
+          "stage": "compute",
+          "dispatch_parameter": "n",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "output_data",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "f32",
+              "glsl_binding": 0,
+              "struct_name": "Output_data",
+              "fold": null
+            },
+            {
+              "name": "direct_data",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "f32",
+              "glsl_binding": 1,
+              "struct_name": "Direct_data",
+              "fold": null
+            },
+            {
+              "name": "helper_data",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "f32",
+              "glsl_binding": 2,
+              "struct_name": "Helper_data",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "helper_data",
+            "output_data",
+            "direct_data"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n)) return;"
+            ],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) buffer Output_data { float output_data[]; };",
+              "layout(std430, binding = 1) readonly buffer Direct_data { float direct_data[]; };",
+              "layout(std430, binding = 2) readonly buffer Helper_data { float helper_data[]; };"
+            ],
+            "ubo_members": [
+              "int n;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "helper_data",
+                "struct_name": "Helper_data",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "output_data",
+                "struct_name": "Output_data",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "direct_data",
+                "struct_name": "Direct_data",
+                "address_space": "device",
+                "buffer_slot": 3
+              }
+            ],
+            "storage_semantic_order": [
+              "helper_data",
+              "output_data",
+              "direct_data"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "fragment.rfrk",
+      "source_path": "tests/golden/poc0/fragment.rfrk",
+      "source_sha256": "338d035f0433b20d3f5cc1c5a2488fa8a947e227745086d4df97dbde9d1b07cd",
+      "ast_summary": {
+        "node_counts": [
+          {
+            "node": "Assign",
+            "count": 1
+          },
+          {
+            "node": "BinOp",
+            "count": 1
+          },
+          {
+            "node": "FieldDecl",
+            "count": 1
+          },
+          {
+            "node": "Index",
+            "count": 1
+          },
+          {
+            "node": "KernelDecl",
+            "count": 1
+          },
+          {
+            "node": "Module",
+            "count": 1
+          },
+          {
+            "node": "Name",
+            "count": 4
+          },
+          {
+            "node": "Param",
+            "count": 2
+          }
+        ],
+        "fields": [
+          {
+            "name": "colors",
+            "element_type": "vec3"
+          }
+        ],
+        "functions": [],
+        "shaders": [
+          {
+            "name": "fragment",
+            "stage": "fragment",
+            "parameters": [
+              {
+                "name": "index",
+                "type": "i32"
+              },
+              {
+                "name": "exposure",
+                "type": "f32"
+              }
+            ],
+            "top_level_statements": [
+              "Assign"
+            ]
+          }
+        ]
+      },
+      "shaders": [
+        {
+          "name": "fragment",
+          "stage": "fragment",
+          "dispatch_parameter": null,
+          "local_size": null,
+          "uniform_parameters": [
+            {
+              "name": "index",
+              "type": "i32"
+            },
+            {
+              "name": "exposure",
+              "type": "f32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "colors",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "vec3",
+              "glsl_binding": 0,
+              "struct_name": "Colors",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "colors"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [],
+            "global_invocation_declarations": [],
+            "dispatch_bounds_checks": [],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) readonly buffer Colors { vec3 colors[]; };"
+            ],
+            "ubo_members": [
+              "int index;",
+              "float exposure;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": true,
+            "fragment_output": true,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "fragment",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "storage",
+                "semantic_name": "colors",
+                "struct_name": "Colors",
+                "address_space": "device",
+                "buffer_slot": 0
+              },
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 1
+              }
+            ],
+            "storage_semantic_order": [
+              "colors"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "canonical_bvh.rfrk",
+      "source_path": "src/relativity_kernel_dsl/kernels/bvh_pipeline.rfrk",
+      "source_sha256": "fe636e42075e2612760525b16575a254cbbe150f8e7acff3c4d9fb0374bcfa51",
+      "ast_summary": {
+        "node_counts": [
+          {
+            "node": "Assign",
+            "count": 108
+          },
+          {
+            "node": "BinOp",
+            "count": 100
+          },
+          {
+            "node": "Call",
+            "count": 45
+          },
+          {
+            "node": "FieldDecl",
+            "count": 12
+          },
+          {
+            "node": "FoldDecl",
+            "count": 2
+          },
+          {
+            "node": "ForRange",
+            "count": 14
+          },
+          {
+            "node": "FuncDecl",
+            "count": 4
+          },
+          {
+            "node": "If",
+            "count": 20
+          },
+          {
+            "node": "Index",
+            "count": 54
+          },
+          {
+            "node": "KernelDecl",
+            "count": 8
+          },
+          {
+            "node": "Literal",
+            "count": 75
+          },
+          {
+            "node": "Member",
+            "count": 21
+          },
+          {
+            "node": "Module",
+            "count": 1
+          },
+          {
+            "node": "Name",
+            "count": 383
+          },
+          {
+            "node": "Param",
+            "count": 34
+          },
+          {
+            "node": "Return",
+            "count": 4
+          },
+          {
+            "node": "UnaryOp",
+            "count": 10
+          }
+        ],
+        "fields": [
+          {
+            "name": "positions",
+            "element_type": "vec4"
+          },
+          {
+            "name": "morton",
+            "element_type": "u32"
+          },
+          {
+            "name": "morton_tmp",
+            "element_type": "u32"
+          },
+          {
+            "name": "prim_index",
+            "element_type": "i32"
+          },
+          {
+            "name": "prim_index_tmp",
+            "element_type": "i32"
+          },
+          {
+            "name": "hist",
+            "element_type": "u32"
+          },
+          {
+            "name": "prefix",
+            "element_type": "u32"
+          },
+          {
+            "name": "bvh_bmin",
+            "element_type": "vec3"
+          },
+          {
+            "name": "bvh_bmax",
+            "element_type": "vec3"
+          },
+          {
+            "name": "bvh_left",
+            "element_type": "i32"
+          },
+          {
+            "name": "bvh_right",
+            "element_type": "i32"
+          },
+          {
+            "name": "bvh_escape",
+            "element_type": "i32"
+          }
+        ],
+        "functions": [
+          {
+            "name": "expand_bits",
+            "parameters": [
+              {
+                "name": "v",
+                "type": "u32"
+              }
+            ],
+            "return_type": "u32"
+          },
+          {
+            "name": "delta",
+            "parameters": [
+              {
+                "name": "a",
+                "type": "i32"
+              },
+              {
+                "name": "b",
+                "type": "i32"
+              },
+              {
+                "name": "n",
+                "type": "i32"
+              }
+            ],
+            "return_type": "i32"
+          },
+          {
+            "name": "hits_aabb",
+            "parameters": [
+              {
+                "name": "ro",
+                "type": "vec3"
+              },
+              {
+                "name": "rd",
+                "type": "vec3"
+              },
+              {
+                "name": "bmin",
+                "type": "vec3"
+              },
+              {
+                "name": "bmax",
+                "type": "vec3"
+              }
+            ],
+            "return_type": "i32"
+          },
+          {
+            "name": "ray_sphere_t",
+            "parameters": [
+              {
+                "name": "ro",
+                "type": "vec3"
+              },
+              {
+                "name": "rd",
+                "type": "vec3"
+              },
+              {
+                "name": "center",
+                "type": "vec3"
+              },
+              {
+                "name": "radius",
+                "type": "f32"
+              }
+            ],
+            "return_type": "f32"
+          }
+        ],
+        "shaders": [
+          {
+            "name": "scene_bounds",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "FoldDecl",
+              "FoldDecl",
+              "ForRange"
+            ]
+          },
+          {
+            "name": "morton_encode",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n",
+                "type": "i32"
+              },
+              {
+                "name": "scene_min",
+                "type": "vec3"
+              },
+              {
+                "name": "scene_scale",
+                "type": "f32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          },
+          {
+            "name": "radix_sort_pass",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "one",
+                "type": "i32"
+              },
+              {
+                "name": "n",
+                "type": "i32"
+              },
+              {
+                "name": "shift",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          },
+          {
+            "name": "karras_build",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n",
+                "type": "i32"
+              },
+              {
+                "name": "n_internal",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          },
+          {
+            "name": "init_leaves",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          },
+          {
+            "name": "bounds_build_iter",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n2",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          },
+          {
+            "name": "escape_index_iter",
+            "stage": "compute",
+            "parameters": [
+              {
+                "name": "n2",
+                "type": "i32"
+              }
+            ],
+            "top_level_statements": [
+              "ForRange"
+            ]
+          },
+          {
+            "name": "raytrace",
+            "stage": "fragment",
+            "parameters": [
+              {
+                "name": "n2",
+                "type": "i32"
+              },
+              {
+                "name": "root",
+                "type": "i32"
+              },
+              {
+                "name": "cam_pos",
+                "type": "vec3"
+              },
+              {
+                "name": "cam_forward",
+                "type": "vec3"
+              },
+              {
+                "name": "cam_right",
+                "type": "vec3"
+              },
+              {
+                "name": "cam_up",
+                "type": "vec3"
+              },
+              {
+                "name": "aspect",
+                "type": "f32"
+              },
+              {
+                "name": "tan_half_fov",
+                "type": "f32"
+              },
+              {
+                "name": "width",
+                "type": "f32"
+              },
+              {
+                "name": "height",
+                "type": "f32"
+              }
+            ],
+            "top_level_statements": [
+              "Assign",
+              "Assign",
+              "Assign",
+              "Assign",
+              "Assign",
+              "Assign",
+              "Assign",
+              "Assign",
+              "ForRange",
+              "Assign"
+            ]
+          }
+        ]
+      },
+      "shaders": [
+        {
+          "name": "scene_bounds",
+          "stage": "compute",
+          "dispatch_parameter": "n",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "bounds_min",
+              "kind": "fold",
+              "mode": "readwrite",
+              "element_type": "vec3",
+              "glsl_binding": 0,
+              "struct_name": "BoundsMinBits",
+              "fold": {
+                "combine_operator": "min",
+                "identity": [
+                  1e+30,
+                  1e+30,
+                  1e+30
+                ],
+                "host_initialized": true,
+                "component_count": 3
+              }
+            },
+            {
+              "name": "bounds_max",
+              "kind": "fold",
+              "mode": "readwrite",
+              "element_type": "vec3",
+              "glsl_binding": 1,
+              "struct_name": "BoundsMaxBits",
+              "fold": {
+                "combine_operator": "max",
+                "identity": [
+                  -1e+30,
+                  -1e+30,
+                  -1e+30
+                ],
+                "host_initialized": true,
+                "component_count": 3
+              }
+            },
+            {
+              "name": "positions",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "vec4",
+              "glsl_binding": 2,
+              "struct_name": "Positions",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "positions",
+            "bounds_min",
+            "bounds_max"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n)) return;"
+            ],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) buffer BoundsMinBits { uint bounds_min_bits[3]; };",
+              "layout(std430, binding = 1) buffer BoundsMaxBits { uint bounds_max_bits[3]; };",
+              "layout(std430, binding = 2) readonly buffer Positions { vec4 positions[]; };"
+            ],
+            "ubo_members": [
+              "int n;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 3
+              },
+              {
+                "name": "atomicMax",
+                "count": 3
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": true,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "positions",
+                "struct_name": "Positions",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bounds_min",
+                "struct_name": "BoundsMinBits",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bounds_max",
+                "struct_name": "BoundsMaxBits",
+                "address_space": "device",
+                "buffer_slot": 3
+              }
+            ],
+            "storage_semantic_order": [
+              "positions",
+              "bounds_min",
+              "bounds_max"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        },
+        {
+          "name": "morton_encode",
+          "stage": "compute",
+          "dispatch_parameter": "n",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n",
+              "type": "i32"
+            },
+            {
+              "name": "scene_min",
+              "type": "vec3"
+            },
+            {
+              "name": "scene_scale",
+              "type": "f32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "positions",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "vec4",
+              "glsl_binding": 0,
+              "struct_name": "Positions",
+              "fold": null
+            },
+            {
+              "name": "morton",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "u32",
+              "glsl_binding": 1,
+              "struct_name": "Morton",
+              "fold": null
+            },
+            {
+              "name": "prim_index",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "i32",
+              "glsl_binding": 2,
+              "struct_name": "Prim_index",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "positions",
+            "morton",
+            "prim_index"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n)) return;"
+            ],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) readonly buffer Positions { vec4 positions[]; };",
+              "layout(std430, binding = 1) buffer Morton { uint morton[]; };",
+              "layout(std430, binding = 2) buffer Prim_index { int prim_index[]; };"
+            ],
+            "ubo_members": [
+              "int n;",
+              "vec3 scene_min;",
+              "float scene_scale;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "positions",
+                "struct_name": "Positions",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "morton",
+                "struct_name": "Morton",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "prim_index",
+                "struct_name": "Prim_index",
+                "address_space": "device",
+                "buffer_slot": 3
+              }
+            ],
+            "storage_semantic_order": [
+              "positions",
+              "morton",
+              "prim_index"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        },
+        {
+          "name": "radix_sort_pass",
+          "stage": "compute",
+          "dispatch_parameter": "one",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "one",
+              "type": "i32"
+            },
+            {
+              "name": "n",
+              "type": "i32"
+            },
+            {
+              "name": "shift",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "hist",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "u32",
+              "glsl_binding": 0,
+              "struct_name": "Hist",
+              "fold": null
+            },
+            {
+              "name": "morton",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "u32",
+              "glsl_binding": 1,
+              "struct_name": "Morton",
+              "fold": null
+            },
+            {
+              "name": "prefix",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "u32",
+              "glsl_binding": 2,
+              "struct_name": "Prefix",
+              "fold": null
+            },
+            {
+              "name": "morton_tmp",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "u32",
+              "glsl_binding": 3,
+              "struct_name": "Morton_tmp",
+              "fold": null
+            },
+            {
+              "name": "prim_index_tmp",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "i32",
+              "glsl_binding": 4,
+              "struct_name": "Prim_index_tmp",
+              "fold": null
+            },
+            {
+              "name": "prim_index",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "i32",
+              "glsl_binding": 5,
+              "struct_name": "Prim_index",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "hist",
+            "morton",
+            "prefix",
+            "morton_tmp",
+            "prim_index_tmp",
+            "prim_index"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint t = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (t >= uint(ubo.one)) return;"
+            ],
+            "serial_for_headers": [
+              "for (int b = 0; b < int(256); b++) {",
+              "for (int i = 0; i < int(ubo.n); i++) {",
+              "for (int b = 0; b < int(256); b++) {",
+              "for (int i = 0; i < int(ubo.n); i++) {"
+            ],
+            "storage_declarations": [
+              "layout(std430, binding = 0) buffer Hist { uint hist[]; };",
+              "layout(std430, binding = 1) readonly buffer Morton { uint morton[]; };",
+              "layout(std430, binding = 2) buffer Prefix { uint prefix[]; };",
+              "layout(std430, binding = 3) buffer Morton_tmp { uint morton_tmp[]; };",
+              "layout(std430, binding = 4) buffer Prim_index_tmp { int prim_index_tmp[]; };",
+              "layout(std430, binding = 5) readonly buffer Prim_index { int prim_index[]; };"
+            ],
+            "ubo_members": [
+              "int one;",
+              "int n;",
+              "int shift;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "hist",
+                "struct_name": "Hist",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "morton",
+                "struct_name": "Morton",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "prefix",
+                "struct_name": "Prefix",
+                "address_space": "device",
+                "buffer_slot": 3
+              },
+              {
+                "category": "storage",
+                "semantic_name": "morton_tmp",
+                "struct_name": "Morton_tmp",
+                "address_space": "device",
+                "buffer_slot": 4
+              },
+              {
+                "category": "storage",
+                "semantic_name": "prim_index_tmp",
+                "struct_name": "Prim_index_tmp",
+                "address_space": "device",
+                "buffer_slot": 5
+              },
+              {
+                "category": "storage",
+                "semantic_name": "prim_index",
+                "struct_name": "Prim_index",
+                "address_space": "device",
+                "buffer_slot": 6
+              }
+            ],
+            "storage_semantic_order": [
+              "hist",
+              "morton",
+              "prefix",
+              "morton_tmp",
+              "prim_index_tmp",
+              "prim_index"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        },
+        {
+          "name": "karras_build",
+          "stage": "compute",
+          "dispatch_parameter": "n_internal",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n",
+              "type": "i32"
+            },
+            {
+              "name": "n_internal",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "morton",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "u32",
+              "glsl_binding": 0,
+              "struct_name": "Morton",
+              "fold": null
+            },
+            {
+              "name": "bvh_left",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "i32",
+              "glsl_binding": 1,
+              "struct_name": "Bvh_left",
+              "fold": null
+            },
+            {
+              "name": "bvh_right",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "i32",
+              "glsl_binding": 2,
+              "struct_name": "Bvh_right",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "morton",
+            "bvh_left",
+            "bvh_right"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n_internal)) return;"
+            ],
+            "serial_for_headers": [
+              "for (int k = 0; k < int(ubo.n); k++) {",
+              "for (int k = 0; k < int(l); k++) {"
+            ],
+            "storage_declarations": [
+              "layout(std430, binding = 0) readonly buffer Morton { uint morton[]; };",
+              "layout(std430, binding = 1) buffer Bvh_left { int bvh_left[]; };",
+              "layout(std430, binding = 2) buffer Bvh_right { int bvh_right[]; };"
+            ],
+            "ubo_members": [
+              "int n;",
+              "int n_internal;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "morton",
+                "struct_name": "Morton",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_left",
+                "struct_name": "Bvh_left",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_right",
+                "struct_name": "Bvh_right",
+                "address_space": "device",
+                "buffer_slot": 3
+              }
+            ],
+            "storage_semantic_order": [
+              "morton",
+              "bvh_left",
+              "bvh_right"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        },
+        {
+          "name": "init_leaves",
+          "stage": "compute",
+          "dispatch_parameter": "n",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "bvh_left",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "i32",
+              "glsl_binding": 0,
+              "struct_name": "Bvh_left",
+              "fold": null
+            },
+            {
+              "name": "bvh_right",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "i32",
+              "glsl_binding": 1,
+              "struct_name": "Bvh_right",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "bvh_left",
+            "bvh_right"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n)) return;"
+            ],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) buffer Bvh_left { int bvh_left[]; };",
+              "layout(std430, binding = 1) buffer Bvh_right { int bvh_right[]; };"
+            ],
+            "ubo_members": [
+              "int n;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_left",
+                "struct_name": "Bvh_left",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_right",
+                "struct_name": "Bvh_right",
+                "address_space": "device",
+                "buffer_slot": 2
+              }
+            ],
+            "storage_semantic_order": [
+              "bvh_left",
+              "bvh_right"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        },
+        {
+          "name": "bounds_build_iter",
+          "stage": "compute",
+          "dispatch_parameter": "n2",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n2",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "bvh_left",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "i32",
+              "glsl_binding": 0,
+              "struct_name": "Bvh_left",
+              "fold": null
+            },
+            {
+              "name": "positions",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "vec4",
+              "glsl_binding": 1,
+              "struct_name": "Positions",
+              "fold": null
+            },
+            {
+              "name": "bvh_bmin",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "vec3",
+              "glsl_binding": 2,
+              "struct_name": "Bvh_bmin",
+              "fold": null
+            },
+            {
+              "name": "bvh_bmax",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "vec3",
+              "glsl_binding": 3,
+              "struct_name": "Bvh_bmax",
+              "fold": null
+            },
+            {
+              "name": "bvh_right",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "i32",
+              "glsl_binding": 4,
+              "struct_name": "Bvh_right",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "bvh_left",
+            "positions",
+            "bvh_bmin",
+            "bvh_bmax",
+            "bvh_right"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n2)) return;"
+            ],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) readonly buffer Bvh_left { int bvh_left[]; };",
+              "layout(std430, binding = 1) readonly buffer Positions { vec4 positions[]; };",
+              "layout(std430, binding = 2) buffer Bvh_bmin { vec3 bvh_bmin[]; };",
+              "layout(std430, binding = 3) buffer Bvh_bmax { vec3 bvh_bmax[]; };",
+              "layout(std430, binding = 4) readonly buffer Bvh_right { int bvh_right[]; };"
+            ],
+            "ubo_members": [
+              "int n2;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_left",
+                "struct_name": "Bvh_left",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "positions",
+                "struct_name": "Positions",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_bmin",
+                "struct_name": "Bvh_bmin",
+                "address_space": "device",
+                "buffer_slot": 3
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_bmax",
+                "struct_name": "Bvh_bmax",
+                "address_space": "device",
+                "buffer_slot": 4
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_right",
+                "struct_name": "Bvh_right",
+                "address_space": "device",
+                "buffer_slot": 5
+              }
+            ],
+            "storage_semantic_order": [
+              "bvh_left",
+              "positions",
+              "bvh_bmin",
+              "bvh_bmax",
+              "bvh_right"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        },
+        {
+          "name": "escape_index_iter",
+          "stage": "compute",
+          "dispatch_parameter": "n2",
+          "local_size": [
+            64,
+            1,
+            1
+          ],
+          "uniform_parameters": [
+            {
+              "name": "n2",
+              "type": "i32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "bvh_left",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "i32",
+              "glsl_binding": 0,
+              "struct_name": "Bvh_left",
+              "fold": null
+            },
+            {
+              "name": "bvh_right",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "i32",
+              "glsl_binding": 1,
+              "struct_name": "Bvh_right",
+              "fold": null
+            },
+            {
+              "name": "bvh_escape",
+              "kind": "field",
+              "mode": "readwrite",
+              "element_type": "i32",
+              "glsl_binding": 2,
+              "struct_name": "Bvh_escape",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "bvh_left",
+            "bvh_right",
+            "bvh_escape"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [
+              "layout(local_size_x = 64) in;"
+            ],
+            "global_invocation_declarations": [
+              "uint i = gl_GlobalInvocationID.x;"
+            ],
+            "dispatch_bounds_checks": [
+              "if (i >= uint(ubo.n2)) return;"
+            ],
+            "serial_for_headers": [],
+            "storage_declarations": [
+              "layout(std430, binding = 0) readonly buffer Bvh_left { int bvh_left[]; };",
+              "layout(std430, binding = 1) readonly buffer Bvh_right { int bvh_right[]; };",
+              "layout(std430, binding = 2) buffer Bvh_escape { int bvh_escape[]; };"
+            ],
+            "ubo_members": [
+              "int n2;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": false,
+            "fragment_output": false,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "compute",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_left",
+                "struct_name": "Bvh_left",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_right",
+                "struct_name": "Bvh_right",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_escape",
+                "struct_name": "Bvh_escape",
+                "address_space": "device",
+                "buffer_slot": 3
+              }
+            ],
+            "storage_semantic_order": [
+              "bvh_left",
+              "bvh_right",
+              "bvh_escape"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": true
+          }
+        },
+        {
+          "name": "raytrace",
+          "stage": "fragment",
+          "dispatch_parameter": null,
+          "local_size": null,
+          "uniform_parameters": [
+            {
+              "name": "n2",
+              "type": "i32"
+            },
+            {
+              "name": "root",
+              "type": "i32"
+            },
+            {
+              "name": "cam_pos",
+              "type": "vec3"
+            },
+            {
+              "name": "cam_forward",
+              "type": "vec3"
+            },
+            {
+              "name": "cam_right",
+              "type": "vec3"
+            },
+            {
+              "name": "cam_up",
+              "type": "vec3"
+            },
+            {
+              "name": "aspect",
+              "type": "f32"
+            },
+            {
+              "name": "tan_half_fov",
+              "type": "f32"
+            },
+            {
+              "name": "width",
+              "type": "f32"
+            },
+            {
+              "name": "height",
+              "type": "f32"
+            }
+          ],
+          "semantic_bindings_in_first_reference_order": [
+            {
+              "name": "bvh_bmin",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "vec3",
+              "glsl_binding": 0,
+              "struct_name": "Bvh_bmin",
+              "fold": null
+            },
+            {
+              "name": "bvh_bmax",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "vec3",
+              "glsl_binding": 1,
+              "struct_name": "Bvh_bmax",
+              "fold": null
+            },
+            {
+              "name": "bvh_left",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "i32",
+              "glsl_binding": 2,
+              "struct_name": "Bvh_left",
+              "fold": null
+            },
+            {
+              "name": "positions",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "vec4",
+              "glsl_binding": 3,
+              "struct_name": "Positions",
+              "fold": null
+            },
+            {
+              "name": "bvh_escape",
+              "kind": "field",
+              "mode": "readonly",
+              "element_type": "i32",
+              "glsl_binding": 4,
+              "struct_name": "Bvh_escape",
+              "fold": null
+            }
+          ],
+          "msl_storage_binding_order": [
+            "bvh_bmin",
+            "bvh_bmax",
+            "bvh_left",
+            "positions",
+            "bvh_escape"
+          ],
+          "normalized_glsl": {
+            "version": [
+              "#version 450"
+            ],
+            "entry_point_count": 1,
+            "local_size_declarations": [],
+            "global_invocation_declarations": [],
+            "dispatch_bounds_checks": [],
+            "serial_for_headers": [
+              "for (int k = 0; k < int(ubo.n2); k++) {"
+            ],
+            "storage_declarations": [
+              "layout(std430, binding = 0) readonly buffer Bvh_bmin { vec3 bvh_bmin[]; };",
+              "layout(std430, binding = 1) readonly buffer Bvh_bmax { vec3 bvh_bmax[]; };",
+              "layout(std430, binding = 2) readonly buffer Bvh_left { int bvh_left[]; };",
+              "layout(std430, binding = 3) readonly buffer Positions { vec4 positions[]; };",
+              "layout(std430, binding = 4) readonly buffer Bvh_escape { int bvh_escape[]; };"
+            ],
+            "ubo_members": [
+              "int n2;",
+              "int root;",
+              "vec3 cam_pos;",
+              "vec3 cam_forward;",
+              "vec3 cam_right;",
+              "vec3 cam_up;",
+              "float aspect;",
+              "float tan_half_fov;",
+              "float width;",
+              "float height;"
+            ],
+            "atomic_call_counts": [
+              {
+                "name": "atomicMin",
+                "count": 0
+              },
+              {
+                "name": "atomicMax",
+                "count": 0
+              },
+              {
+                "name": "atomicCompSwap",
+                "count": 0
+              },
+              {
+                "name": "atomicAdd",
+                "count": 0
+              }
+            ],
+            "float_flip_helpers": false,
+            "fragment_coordinate": true,
+            "fragment_output": true,
+            "unresolved_helper_calls": []
+          },
+          "normalized_msl": {
+            "entry_stage": "fragment",
+            "entry_name": "main0",
+            "buffer_arguments_in_slot_order": [
+              {
+                "category": "ubo",
+                "semantic_name": "UBO",
+                "struct_name": "UBO",
+                "address_space": "constant",
+                "buffer_slot": 0
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_bmin",
+                "struct_name": "Bvh_bmin",
+                "address_space": "device",
+                "buffer_slot": 1
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_bmax",
+                "struct_name": "Bvh_bmax",
+                "address_space": "device",
+                "buffer_slot": 2
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_left",
+                "struct_name": "Bvh_left",
+                "address_space": "device",
+                "buffer_slot": 3
+              },
+              {
+                "category": "storage",
+                "semantic_name": "positions",
+                "struct_name": "Positions",
+                "address_space": "device",
+                "buffer_slot": 4
+              },
+              {
+                "category": "storage",
+                "semantic_name": "bvh_escape",
+                "struct_name": "Bvh_escape",
+                "address_space": "device",
+                "buffer_slot": 5
+              }
+            ],
+            "storage_semantic_order": [
+              "bvh_bmin",
+              "bvh_bmax",
+              "bvh_left",
+              "positions",
+              "bvh_escape"
+            ],
+            "ubo_is_separate_buffer_category": true,
+            "thread_position_in_grid": false
+          }
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "case": "inconsistent_indentation",
+      "exception_type": "LexError",
+      "normalized_text": "line 4: inconsistent indentation"
+    },
+    {
+      "case": "unexpected_top_level_token",
+      "exception_type": "ParseError",
+      "normalized_text": "line 1: unexpected top-level token 'wat'"
+    },
+    {
+      "case": "malformed_block_missing_colon",
+      "exception_type": "ParseError",
+      "normalized_text": "line 1: expected PUNCT=:, got NEWLINE ''"
+    },
+    {
+      "case": "unsupported_fold_update",
+      "exception_type": "CodegenError",
+      "normalized_text": "fold 'acc': reassignment must be min(...)/max(...)/+ combine, got BinOp(op='-', left=Name(id='acc'), right=Index(base=Name(id='x'), index=Name(id='i')))"
+    },
+    {
+      "case": "nonliteral_vec3_fold_identity",
+      "exception_type": "CodegenError",
+      "normalized_text": "fold identity must be a literal constant, got Name(id='n')"
+    },
+    {
+      "case": "malformed_vec3_fold_identity",
+      "exception_type": "CodegenError",
+      "normalized_text": "vec3 fold identity must be a literal vec3(a, b, c)"
+    },
+    {
+      "case": "missing_msl_signature",
+      "exception_type": "CompileError",
+      "normalized_text": "could not locate main0 signature in compiled MSL"
+    },
+    {
+      "case": "missing_msl_binding_structure",
+      "exception_type": "CompileError",
+      "normalized_text": "binding 'x' (struct X) not found in compiled MSL signature"
+    }
+  ],
+  "local_observations": {
+    "tools": [
+      {
+        "name": "glslangValidator",
+        "version_observation": "Glslang Version: 11:16.4.0",
+        "executable_sha256": "82cbcb538fe8e9c5773fc13a35a41df3d22124754c4e3d2edad5d7e4a2602e12",
+        "portable_semantic_requirement": false
+      },
+      {
+        "name": "spirv-cross",
+        "version_observation": "no-simple-version-flag",
+        "executable_sha256": "d78687cd0bfadec0734dc7b1688c4d3e971d6537f5fc1545ee3a4c44b1c9851e",
+        "portable_semantic_requirement": false
+      }
+    ],
+    "raw_shader_hashes": [
+      {
+        "program": "parallel_for.rfrk",
+        "shader": "parallel_for",
+        "stage": "compute",
+        "glsl_sha256": "9b7893055113886af840e1700e2a5c1f7b50c35b5b729957508abc46b3c465ba",
+        "spirv_sha256": "919f1c3ea84eff15aa4ca9161fe25da86a503a6cbf8c30ec0a951fc89dacf20d",
+        "msl_sha256": "a0492ac12cfaeb5af4b65e71292ef2d4c8c1aee598c4e2b9909de2c58d6e3da5",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "nested_serial.rfrk",
+        "shader": "nested_serial",
+        "stage": "compute",
+        "glsl_sha256": "be9bf7412ba607aa2175b48aea71fdcd7b2af605cc66f0ed47d333fc84bc9291",
+        "spirv_sha256": "8eeeaea64307b0f13a0ed6b34ad1f577e022c5c9266b523e09906aef4dbd1383",
+        "msl_sha256": "dacf059bbee016a4c6746bd12b4bdc5e4fc97ca93303b1a95475d677426c9953",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "folds.rfrk",
+        "shader": "folds",
+        "stage": "compute",
+        "glsl_sha256": "0381808765ed2d03538da0d26277bd2182c675880e78d01f2a66b0ecbcd5d636",
+        "spirv_sha256": "86367da2c02ab34d0b7605f831fd90c18d64e74ce3784676839b63d4dae23052",
+        "msl_sha256": "68b7d3b5b4806b9da44f8a55ac404461279606e3380f5a9b1c6f3fc8ab6b5967",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "helper_binding.rfrk",
+        "shader": "helper_kernel",
+        "stage": "compute",
+        "glsl_sha256": "8fd96e6b64adf626da9f34d7d78d1fdbf3d0866873a622bd804e124fcb6aef9e",
+        "spirv_sha256": "4a30161379c5d6cb2cecada0d5e5915567dadd4440fd422dfd8ac81eb9545943",
+        "msl_sha256": "ce9062db24208bec3a7b8c6a004821c40be188a65b367f63b5ba9dca034cb2f3",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "fragment.rfrk",
+        "shader": "fragment",
+        "stage": "fragment",
+        "glsl_sha256": "814a9c11202ba915756c0093641989615c42e9b06810985ddd2c9d224cd308ff",
+        "spirv_sha256": "d5945611d1658a432daf757c977e553764e2269dcbe5fad45240453df9388a45",
+        "msl_sha256": "5649bf4380e53562f8850f50b42aa75c4515af670df09327dae270d9a85d44d0",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "canonical_bvh.rfrk",
+        "shader": "scene_bounds",
+        "stage": "compute",
+        "glsl_sha256": "d28b92c2832057d586b94663b2355fc60e30dd40adf4a529babb1768c9e8924d",
+        "spirv_sha256": "40e87820001cd43da9c53b90297e80ed18868c074e7afde8f48987a239824f2d",
+        "msl_sha256": "664ae7c44c413f7b7816a48c2e5b7985a15960ad0bfb76998ccfc263f1b24422",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "canonical_bvh.rfrk",
+        "shader": "morton_encode",
+        "stage": "compute",
+        "glsl_sha256": "d6012c0fa83702b98800e99ab3f7bb895967146bb2b77b8b8a5da02446d978ab",
+        "spirv_sha256": "c6e7b12e881618ba5a27a27cf4adda43aa37011c5b4bce1ca114ba2f25940187",
+        "msl_sha256": "2129f4139614d37a4ab43f15cd37557b2953da108a3b267263bf6b6e8fed0088",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "canonical_bvh.rfrk",
+        "shader": "radix_sort_pass",
+        "stage": "compute",
+        "glsl_sha256": "1d55f5c8cb7fe15a9949248a537f9506369c16307efa5c14a63a96fed5410553",
+        "spirv_sha256": "d3cd995afb05b93f0b80c7b6752cb24aec11aba8b5dfde17fc85edd0c8beddd0",
+        "msl_sha256": "14a7ab83745070801c2218f42676fefaf405cf8d96ed3b9c9630604d3a3bb569",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "canonical_bvh.rfrk",
+        "shader": "karras_build",
+        "stage": "compute",
+        "glsl_sha256": "9bd71652ecbf53e3764360b9f6cf846a6b31c368f664ebf4b8ccbf98727bebfa",
+        "spirv_sha256": "b88b8c82610b8ba89c23472afe926ba0eb6130751e291bfda09d2baf4f687485",
+        "msl_sha256": "b135492c2beb11fdfb3704ac42caf2804bd1270e52ef7f4785b14fa41e00fe37",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "canonical_bvh.rfrk",
+        "shader": "init_leaves",
+        "stage": "compute",
+        "glsl_sha256": "cc3909ee3779790ebd681b38c466c330e9435135eb680a1691fbf94e2599fa54",
+        "spirv_sha256": "ae48a39e663f09744a5088a37672aa7dc38e43aa4ad6be86075cac508bdd2183",
+        "msl_sha256": "9d0d5aff6a2a5c73a6795969ca00436e3389df73a40be5f79ffa7260aa12241a",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "canonical_bvh.rfrk",
+        "shader": "bounds_build_iter",
+        "stage": "compute",
+        "glsl_sha256": "dc83d578205913e3d2cfc45bf72129b419d5f7c654ced4e20617cc1015e9f8ef",
+        "spirv_sha256": "90d745e0b2c4af752f5436876985a90f154b1bfc736ea7c22ce84c2e9d08fec6",
+        "msl_sha256": "3c6975e7bd961be03c636821bb6e0382670b6a82fb80215faf35e409b97e2aad",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "canonical_bvh.rfrk",
+        "shader": "escape_index_iter",
+        "stage": "compute",
+        "glsl_sha256": "a6de2a114f56874dc18a3fcc44a3911703618c19880c834c94683442ecde93d6",
+        "spirv_sha256": "5247b22ae7f2349fae65112c940bb13a43b6459f33a1df5c346017928a914725",
+        "msl_sha256": "0ee1ff20909480bb48cf3cd533bacd3959e45a4f5438274cfe849153e2d8221e",
+        "portable_semantic_requirement": false
+      },
+      {
+        "program": "canonical_bvh.rfrk",
+        "shader": "raytrace",
+        "stage": "fragment",
+        "glsl_sha256": "eebba098de3c5bdbcde3be38f1b264f43eeb5b31f5335ba8b1b2e3878b562d5c",
+        "spirv_sha256": "6cf88f11ba642fec28a5bca7f595a783648d7ffc7ab78c2e1dba34019185aab4",
+        "msl_sha256": "879e50396d1b31c632af0a1e7f11a1d833f3f9f91a1f1cc2d425f1196356657b",
+        "portable_semantic_requirement": false
+      }
+    ],
+    "raw_bytes_are_portable_semantics": false
+  },
+  "trust_boundary": {
+    "typed_ir_claim": false,
+    "performance_claim": false,
+    "gpu_runtime_verified": false,
+    "headless_glsl_spirv_msl_verified": true
+  }
+}

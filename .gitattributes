@@ -1,0 +1,4 @@
+# Keep every file's bytes exactly as committed, on every OS and checkout.
+# The release identities (component digests, SHA256SUMS) are computed over exact bytes,
+# so Git must never convert line endings.
+* -text

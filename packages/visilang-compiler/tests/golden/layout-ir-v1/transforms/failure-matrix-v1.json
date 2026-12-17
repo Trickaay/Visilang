@@ -1,0 +1,26 @@
+{
+  "schema": "relativity.layout-transform-failure-matrix/v1",
+  "rows": [
+    {
+      "failure": "invalid-or-stale-plan",
+      "diagnostic": "LAY018",
+      "publication": "NONE"
+    },
+    {
+      "failure": "source-target-alias",
+      "diagnostic": "LAY012",
+      "publication": "NONE"
+    },
+    {
+      "failure": "phase-injection",
+      "diagnostic": "LAY018",
+      "publication": "NONE"
+    },
+    {
+      "failure": "forged-native-or-performance-claim",
+      "diagnostic": "LAY999",
+      "publication": "NONE"
+    }
+  ],
+  "atomic": true
+}

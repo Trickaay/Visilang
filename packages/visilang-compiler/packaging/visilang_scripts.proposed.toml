@@ -1,0 +1,21 @@
+# PROPOSED additions to base/pyproject.toml (candidate, finding R-3).
+#
+# The owner applies these at integration; pyproject.toml is kept BYTE-EXACT until
+# then. This file is a machine-checkable fragment (see tests/test_packaging_proposal_v1.py),
+# not a drop-in file: merge its tables into the existing pyproject as noted below.
+#
+# [project.scripts]: ADD both lines to the existing table (the inherited 10
+#   relativity-* entries are unchanged). Names are intentionally unprefixed - the
+#   general-purpose VisiLang front-end is distinct from the relativity-* numerical
+#   DSL tools, and `relativity-visilang` is already taken by the workbench CLI.
+# [tool.setuptools.package-data]: the `relativity_kernel_dsl` line REPLACES the
+#   existing `relativity_kernel_dsl = ["kernels/*.rfrk"]` entry - it extends it with
+#   the .vl app sources so they ship in a wheel (needed only for a built wheel; in
+#   an editable/source install the .vl files already resolve on disk).
+
+[project.scripts]
+visilang = "relativity_kernel_dsl.visilang_tool:main"
+visilang-summarise = "relativity_kernel_dsl.program_cli:main"
+
+[tool.setuptools.package-data]
+relativity_kernel_dsl = ["kernels/*.rfrk", "apps/summariser/*.vl"]

@@ -1,0 +1,5 @@
+field src: vec3[]
+field dst: vec4[]
+kernel vector(n: i32, offset: vec3):
+    for i in range(n):
+        dst[i] = vec4(src[i] + offset, 1.0)

@@ -1,0 +1,98 @@
+{
+  "schema": "relativity.segmented-reduce-reviewed-evidence-manifest/v1",
+  "status": "PASS_HEADLESS_CONTRACT-candidate",
+  "review_state": "awaiting-independent-review-final-gate",
+  "artifacts": [
+    {
+      "path": "canonical/segmented_reduce_v1.private-ir.json",
+      "sha256": "7bb3486d5cba4b95405db31f760b8a140a752fddfc167426ab99f6455a4d9e74",
+      "size": 4615,
+      "media_type": "application/json"
+    },
+    {
+      "path": "canonical/segmented_reduce_v1.rfrk",
+      "sha256": "a4b2c6e6fe6085b0a254c8799669064ed52ef18837c98df2071f97f71669daa9",
+      "size": 384,
+      "media_type": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "fmm/p2m-m2m-extraction-v1.json",
+      "sha256": "3acdc5105bb97fee8d45c48657df64c0a981969b67099a6c314c3da2152f60d6",
+      "size": 133572,
+      "media_type": "application/json"
+    },
+    {
+      "path": "semantic/oracle-vectors-v1.bin",
+      "sha256": "e8a3c414609829b069434552fdae4960ef5adc4247b5262b05f32e473294e238",
+      "size": 120,
+      "media_type": "application/octet-stream"
+    },
+    {
+      "path": "semantic/oracle-vectors-v1.json",
+      "sha256": "a2aea6b86d3e17aa4659f3e74a73ca9ef2e3ea9fe30fc96e5ff69dc8ab7687fc",
+      "size": 2651,
+      "media_type": "application/json"
+    }
+  ],
+  "protected_sources": [
+    {
+      "path": "src/relativity_kernel_dsl/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_model.py",
+      "sha256": "4c297f923f89f49e77e5cc72d59408a1cd96c973355aab685867178ffa0eab85"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_validation.py",
+      "sha256": "63575f0d290da800cef5c71c0684becbe63a366aedbb87eb3f67075fcd17d0b0"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_dump.py",
+      "sha256": "49c8816c8601f61ac7d07eb1a883d755e95f5921e23950b7fabc9c5b1b8268b8"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_codegen_glsl.py",
+      "sha256": "229d0d1ba2b8705e6ba0b946181173df419ab4ef906157e64b33101d32b9f31d"
+    },
+    {
+      "path": "src/relativity_kernel_dsl/_ir_poc0_adapter.py",
+      "sha256": "70848d378333083cbab5055af0355b5547c6ce28651e6ef9b5459d5113931cce"
+    },
+    {
+      "path": "tests/test_poc0_golden.py",
+      "sha256": "ab4f83ecf020f5acb6f28023a1baab35cd20795bd274c74321bcb2b30a0b97df"
+    },
+    {
+      "path": "tests/test_reduce_core_gate_v1.py",
+      "sha256": "e14520aa9585c2b471b44732daeb827620839e65cac987e32fbbb25c52df2a42"
+    },
+    {
+      "path": "tests/test_scan_core_gate_v1.py",
+      "sha256": "5c719fb827add56645387c5558083d264f738b7110c5293fabef592a197b6aa5"
+    },
+    {
+      "path": "tests/test_compact_core_gate_v1.py",
+      "sha256": "d3327d2a3efdc5c1597939a995f7c5e4102e88ddc1ab20fa758b2b7d8586310f"
+    }
+  ],
+  "trust": {
+    "reviewed_canonical_evidence": true,
+    "closed_ordered_artifact_set": true,
+    "tool_independent_semantic_contract": true,
+    "test_time_regeneration": false,
+    "mutable_evidence_accepted": false,
+    "unkeyed_sha256_authentication_claim": false,
+    "external_review_required": true
+  },
+  "claims": {
+    "backend": false,
+    "runtime": false,
+    "native": false,
+    "metal_f64": false,
+    "f32_substitution": false,
+    "public_api": false,
+    "production_fmm_migration": false,
+    "performance": false
+  }
+}

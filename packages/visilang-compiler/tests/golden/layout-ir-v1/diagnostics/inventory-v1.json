@@ -1,0 +1,103 @@
+{
+  "schema": "relativity.layout-diagnostics-inventory/v1",
+  "codes": [
+    "LAY001",
+    "LAY002",
+    "LAY003",
+    "LAY004",
+    "LAY005",
+    "LAY006",
+    "LAY007",
+    "LAY008",
+    "LAY009",
+    "LAY010",
+    "LAY011",
+    "LAY012",
+    "LAY013",
+    "LAY014",
+    "LAY015",
+    "LAY016",
+    "LAY017",
+    "LAY018",
+    "LAY999"
+  ],
+  "diagnostics": [
+    {
+      "code": "LAY001",
+      "meaning": "invalid immutable sidecar shape"
+    },
+    {
+      "code": "LAY002",
+      "meaning": "TypedIR identity mismatch"
+    },
+    {
+      "code": "LAY003",
+      "meaning": "field assignment mismatch"
+    },
+    {
+      "code": "LAY004",
+      "meaning": "domain or logical type mismatch"
+    },
+    {
+      "code": "LAY005",
+      "meaning": "extent or checked-u64 failure"
+    },
+    {
+      "code": "LAY006",
+      "meaning": "stale resolution"
+    },
+    {
+      "code": "LAY007",
+      "meaning": "invalid physical plan or ABI"
+    },
+    {
+      "code": "LAY008",
+      "meaning": "invalid physical mapping/padding"
+    },
+    {
+      "code": "LAY009",
+      "meaning": "pack failure"
+    },
+    {
+      "code": "LAY010",
+      "meaning": "decode/permutation failure"
+    },
+    {
+      "code": "LAY011",
+      "meaning": "stale physical projection/interpreter input"
+    },
+    {
+      "code": "LAY012",
+      "meaning": "transform alias or atomicity failure"
+    },
+    {
+      "code": "LAY013",
+      "meaning": "FMM source/hierarchy mismatch"
+    },
+    {
+      "code": "LAY014",
+      "meaning": "FMM resource bound failure"
+    },
+    {
+      "code": "LAY015",
+      "meaning": "FMM invariant/oracle mismatch"
+    },
+    {
+      "code": "LAY016",
+      "meaning": "ResourceModel projection failure"
+    },
+    {
+      "code": "LAY017",
+      "meaning": "physical ExecutionGraph failure"
+    },
+    {
+      "code": "LAY018",
+      "meaning": "transform evidence mismatch"
+    },
+    {
+      "code": "LAY999",
+      "meaning": "unexpected fail-closed error"
+    }
+  ],
+  "closed": true
+}

@@ -1,0 +1,4 @@
+field colors: vec3[]
+
+shader fragment(index: i32, exposure: f32):
+    out_color = colors[index] * exposure

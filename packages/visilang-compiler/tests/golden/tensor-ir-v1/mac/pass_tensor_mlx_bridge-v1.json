@@ -1,0 +1,1 @@
+{"claim_satisfied":false,"environment":null,"errors":null,"gate":"PASS_TENSOR_MLX_BRIDGE","observations":null,"predecessor":"PASS_MLX_STDLIB_PARITY","predecessor_packet_sha256":null,"schema":"relativity.tensor-mac-gate/v1","status":"NOT_RUN"}

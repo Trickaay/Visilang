@@ -1,0 +1,1 @@
+{"claim_satisfied":false,"environment":null,"errors":null,"gate":"PASS_TENSOR_MLX_BRIDGE","observations":null,"predecessor":"PASS_MODEL_TENSOR_V2_WINDOWS","predecessor_packet_sha256":"cf547f2a1df65e966d6c09a35a44b285763068e01e86046e4708f51111241aab","schema":"relativity.model-runtime-future-gate/v1","status":"NOT_RUN"}

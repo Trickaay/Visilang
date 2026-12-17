@@ -1,0 +1,6 @@
+field source_values: f32[]
+field output_values: f32[]
+
+kernel parallel_for(n: i32, scale: f32):
+    for i in range(n):
+        output_values[i] = source_values[i] * scale

@@ -1,0 +1,145 @@
+#include <metal_stdlib>
+#include <simd/simd.h>
+
+using namespace metal;
+
+struct UBO
+{
+    uint one;
+    uint n;
+    uint shift;
+};
+
+struct Hist
+{
+    uint hist[1];
+};
+
+struct Morton
+{
+    uint morton[1];
+};
+
+struct Prefix
+{
+    uint prefix[1];
+};
+
+struct MortonTmp
+{
+    uint morton_tmp[1];
+};
+
+struct PrimIndexTmp
+{
+    uint prim_index_tmp[1];
+};
+
+struct PrimIndex
+{
+    uint prim_index[1];
+};
+
+constant uint3 gl_WorkGroupSize [[maybe_unused]] = uint3(64u, 1u, 1u);
+
+kernel void main0(constant UBO& ubo [[buffer(0)]], device Hist& _42 [[buffer(1)]], device Morton& _63 [[buffer(2)]], device Prefix& _91 [[buffer(3)]], device MortonTmp& _129 [[buffer(4)]], device PrimIndexTmp& _138 [[buffer(5)]], device PrimIndex& _143 [[buffer(6)]], uint3 gl_GlobalInvocationID [[thread_position_in_grid]])
+{
+    uint invocation = gl_GlobalInvocationID.x;
+    if (invocation >= ubo.one)
+    {
+        return;
+    }
+    for (uint clear_bin = 0u; clear_bin < 256u; clear_bin++)
+    {
+        _42.hist[clear_bin] = 0u;
+    }
+    for (uint item = 0u; item < ubo.n; item++)
+    {
+        uint key_0 = (_63.morton[item] >> 0u) & 255u;
+        _42.hist[key_0]++;
+    }
+    uint sum_0 = 0u;
+    for (uint prefix_bin = 0u; prefix_bin < 256u; prefix_bin++)
+    {
+        _91.prefix[prefix_bin] = sum_0;
+        sum_0 += _42.hist[prefix_bin];
+    }
+    for (uint scatter_item = 0u; scatter_item < ubo.n; scatter_item++)
+    {
+        uint digit_0 = (_63.morton[scatter_item] >> 0u) & 255u;
+        uint rank_0 = _91.prefix[digit_0];
+        _91.prefix[digit_0] = rank_0 + 1u;
+        _129.morton_tmp[rank_0] = _63.morton[scatter_item];
+        _138.prim_index_tmp[rank_0] = _143.prim_index[scatter_item];
+    }
+    for (uint clear_bin_1 = 0u; clear_bin_1 < 256u; clear_bin_1++)
+    {
+        _42.hist[clear_bin_1] = 0u;
+    }
+    for (uint item_1 = 0u; item_1 < ubo.n; item_1++)
+    {
+        uint key_1 = (_129.morton_tmp[item_1] >> 8u) & 255u;
+        _42.hist[key_1]++;
+    }
+    uint sum_1 = 0u;
+    for (uint prefix_bin_1 = 0u; prefix_bin_1 < 256u; prefix_bin_1++)
+    {
+        _91.prefix[prefix_bin_1] = sum_1;
+        sum_1 += _42.hist[prefix_bin_1];
+    }
+    for (uint scatter_item_1 = 0u; scatter_item_1 < ubo.n; scatter_item_1++)
+    {
+        uint digit_1 = (_129.morton_tmp[scatter_item_1] >> 8u) & 255u;
+        uint rank_1 = _91.prefix[digit_1];
+        _91.prefix[digit_1] = rank_1 + 1u;
+        _63.morton[rank_1] = _129.morton_tmp[scatter_item_1];
+        _143.prim_index[rank_1] = _138.prim_index_tmp[scatter_item_1];
+    }
+    for (uint clear_bin_2 = 0u; clear_bin_2 < 256u; clear_bin_2++)
+    {
+        _42.hist[clear_bin_2] = 0u;
+    }
+    for (uint item_2 = 0u; item_2 < ubo.n; item_2++)
+    {
+        uint key_2 = (_63.morton[item_2] >> 16u) & 255u;
+        _42.hist[key_2]++;
+    }
+    uint sum_2 = 0u;
+    for (uint prefix_bin_2 = 0u; prefix_bin_2 < 256u; prefix_bin_2++)
+    {
+        _91.prefix[prefix_bin_2] = sum_2;
+        sum_2 += _42.hist[prefix_bin_2];
+    }
+    for (uint scatter_item_2 = 0u; scatter_item_2 < ubo.n; scatter_item_2++)
+    {
+        uint digit_2 = (_63.morton[scatter_item_2] >> 16u) & 255u;
+        uint rank_2 = _91.prefix[digit_2];
+        _91.prefix[digit_2] = rank_2 + 1u;
+        _129.morton_tmp[rank_2] = _63.morton[scatter_item_2];
+        _138.prim_index_tmp[rank_2] = _143.prim_index[scatter_item_2];
+    }
+    for (uint clear_bin_3 = 0u; clear_bin_3 < 256u; clear_bin_3++)
+    {
+        _42.hist[clear_bin_3] = 0u;
+    }
+    for (uint item_3 = 0u; item_3 < ubo.n; item_3++)
+    {
+        uint key_3 = (_129.morton_tmp[item_3] >> 24u) & 255u;
+        _42.hist[key_3]++;
+    }
+    uint sum_3 = 0u;
+    for (uint prefix_bin_3 = 0u; prefix_bin_3 < 256u; prefix_bin_3++)
+    {
+        _91.prefix[prefix_bin_3] = sum_3;
+        sum_3 += _42.hist[prefix_bin_3];
+    }
+    for (uint scatter_item_3 = 0u; scatter_item_3 < ubo.n; scatter_item_3++)
+    {
+        uint digit_3 = (_129.morton_tmp[scatter_item_3] >> 24u) & 255u;
+        uint rank_3 = _91.prefix[digit_3];
+        _91.prefix[digit_3] = rank_3 + 1u;
+        _63.morton[rank_3] = _129.morton_tmp[scatter_item_3];
+        _143.prim_index[rank_3] = _138.prim_index_tmp[scatter_item_3];
+    }
+}
+

@@ -1,0 +1,6 @@
+field hist: u32[]
+field morton: u32[]
+
+kernel radix_histogram_scratch_v1(one: u32, n: u32, shift: u32):
+    scratch bins: u32[256]
+    serial_histogram scratch=bins hist=hist morton=morton one=one n=n shift=shift local_size=64 workgroups=1 invocation=0

@@ -1,0 +1,186 @@
+# calculator -- a space-separated arithmetic evaluator (L4.10 demo app).
+#
+# An end-to-end VisiLang program whose every fallible step returns a Result, so
+# the first failure's reason propagates to the output with no exceptions and no
+# hand-threaded error codes. It evaluates expressions like "3 + 4 * 2" with the
+# usual precedence (* and / before + and -), reporting a reason for bad tokens,
+# malformed input and division by zero.
+#
+#   calc(input) = and_then(tokenize(input), evaluate)
+#
+# Uses the `result` stdlib module (Ok/Err + combinators) and `text.format`.
+# Run it:  visilang run apps/calculator/calculator.vl
+
+from result import Result, ok, err, is_ok, unwrap_or, unwrap_err_or, result_map, and_then
+from text import format
+
+# A token is a tagged value: a number or an operator. The declared type lets the
+# extractors below `match` exhaustively.
+type Token = Num | Op
+
+fn tok_num(n):
+    return tagged("Num", n)
+
+fn tok_op(o):
+    return tagged("Op", o)
+
+fn num_of(t):
+    match t:
+        Num(v):
+            return v
+        Op(o):
+            return 0        # unreachable once check_shape has run
+
+fn op_of(t):
+    match t:
+        Op(o):
+            return o
+        Num(v):
+            return ""        # unreachable once check_shape has run
+
+# ---- parsing a single integer, with an optional leading minus ----
+# There is no string-to-int builtin, so we parse digit by digit: a digit's value
+# is its position in "0123456789" (index_of), and -1 there means "not a digit".
+fn parse_int(s):
+    if len(s) == 0:
+        return err("empty number")
+    let neg = false
+    let start = 0
+    if substr(s, 0, 1) == "-":
+        neg = true
+        start = 1
+    if start >= len(s):
+        return err("bad number: " + s)
+    let acc = 0
+    let i = start
+    while i < len(s):
+        let c = substr(s, i, 1)
+        let d = index_of("0123456789", c)
+        if d < 0:
+            return err("bad number: " + s)
+        acc = acc * 10 + d
+        i = i + 1
+    if neg:
+        return ok(0 - acc)
+    return ok(acc)
+
+# Classify one raw piece as an operator or a number (Result<Token>).
+fn classify(raw):
+    if raw == "+" or raw == "-" or raw == "*" or raw == "/":
+        return ok(tok_op(raw))
+    return result_map(parse_int(raw), tok_num)
+
+# ---- tokenize: split on spaces, classify each piece, bail on the first bad one ----
+fn tokenize(input):
+    let raw = split(trim(input), " ")
+    let toks = []
+    let i = 0
+    while i < len(raw):
+        let piece = raw[i]
+        if len(piece) > 0:
+            match classify(piece):
+                Ok(tok):
+                    push(toks, tok)
+                Err(e):
+                    return err(e)
+        i = i + 1
+    if len(toks) == 0:
+        return err("empty expression")
+    return ok(toks)
+
+# ---- shape check: tokens must read num, op, num, op, ... , num ----
+fn check_shape(toks):
+    if len(toks) % 2 == 0:
+        return err("expected num op num ... (an odd token count)")
+    let i = 0
+    while i < len(toks):
+        if i % 2 == 0:
+            if not is_tag(toks[i], "Num"):
+                return err("expected a number at position " + str(i))
+        else:
+            if not is_tag(toks[i], "Op"):
+                return err("expected an operator at position " + str(i))
+        i = i + 1
+    return ok(toks)
+
+# Separate a validated token list into parallel number and operator lists.
+fn split_nums_ops(toks):
+    let nums = []
+    let ops = []
+    let i = 0
+    while i < len(toks):
+        if i % 2 == 0:
+            push(nums, num_of(toks[i]))
+        else:
+            push(ops, op_of(toks[i]))
+        i = i + 1
+    return {nums: nums, ops: ops}
+
+# Pass 1: fold * and / left to right, leaving a reduced num/op list for pass 2.
+# Division by zero is the one failure here, so this pass returns a Result.
+fn apply_high(nums, ops):
+    let out_nums = []
+    let out_ops = []
+    let acc = nums[0]
+    let j = 0
+    while j < len(ops):
+        let o = ops[j]
+        let rhs = nums[j + 1]
+        if o == "*":
+            acc = acc * rhs
+        else:
+            if o == "/":
+                if rhs == 0:
+                    return err("divide by zero")
+                acc = acc / rhs
+            else:
+                push(out_nums, acc)
+                push(out_ops, o)
+                acc = rhs
+        j = j + 1
+    push(out_nums, acc)
+    return ok({nums: out_nums, ops: out_ops})
+
+# Pass 2: fold the remaining + and - left to right (cannot fail).
+fn apply_low(reduced):
+    let nums = reduced.nums
+    let ops = reduced.ops
+    let acc = nums[0]
+    let j = 0
+    while j < len(ops):
+        if ops[j] == "+":
+            acc = acc + nums[j + 1]
+        else:
+            acc = acc - nums[j + 1]
+        j = j + 1
+    return acc
+
+fn eval_checked(toks):
+    let parts = split_nums_ops(toks)
+    return result_map(apply_high(parts.nums, parts.ops), apply_low)
+
+fn evaluate(toks):
+    return and_then(check_shape(toks), eval_checked)
+
+# The whole pipeline: tokenize, then evaluate. The first Err wins.
+export fn calc(input):
+    return and_then(tokenize(input), evaluate)
+
+# Render one case as "input = value" or "input -> error: reason".
+fn show(input):
+    let r = calc(input)
+    if is_ok(r):
+        return format("{} = {}", [input, str(unwrap_or(r, 0))])
+    return format("{} -> error: {}", [input, unwrap_err_or(r, "?")])
+
+fn sample():
+    return ["3 + 4 * 2", "10 - 2 - 3", "100 / 5 / 2", "2 * 2 * 2 + 1",
+            "-6 + 10", "7 / 0", "3 + ", "3 x 4", ""]
+
+fn main():
+    let out = []
+    for c in sample():
+        let line = show(c)
+        print(line)
+        push(out, line)
+    return out

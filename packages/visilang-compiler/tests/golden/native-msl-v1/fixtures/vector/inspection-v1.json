@@ -1,0 +1,1813 @@
+{
+  "schema": "relativity.native-msl-inspection/v1",
+  "source_sha256": "74405e2fb432aea41d0c68a3d67f5c5f752519d1e458308828a827c217bb41ac",
+  "tokens": [
+    {
+      "kind": "PUNCT",
+      "text": "#",
+      "start": 0,
+      "end": 1
+    },
+    {
+      "kind": "IDENT",
+      "text": "include",
+      "start": 1,
+      "end": 8
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 8,
+      "end": 9
+    },
+    {
+      "kind": "PUNCT",
+      "text": "<",
+      "start": 9,
+      "end": 10
+    },
+    {
+      "kind": "IDENT",
+      "text": "metal_stdlib",
+      "start": 10,
+      "end": 22
+    },
+    {
+      "kind": "PUNCT",
+      "text": ">",
+      "start": 22,
+      "end": 23
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 23,
+      "end": 24
+    },
+    {
+      "kind": "IDENT",
+      "text": "using",
+      "start": 24,
+      "end": 29
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 29,
+      "end": 30
+    },
+    {
+      "kind": "IDENT",
+      "text": "namespace",
+      "start": 30,
+      "end": 39
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 39,
+      "end": 40
+    },
+    {
+      "kind": "IDENT",
+      "text": "metal",
+      "start": 40,
+      "end": 45
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 45,
+      "end": 46
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 46,
+      "end": 48
+    },
+    {
+      "kind": "IDENT",
+      "text": "struct",
+      "start": 48,
+      "end": 54
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 54,
+      "end": 55
+    },
+    {
+      "kind": "IDENT",
+      "text": "UBO",
+      "start": 55,
+      "end": 58
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 58,
+      "end": 59
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 59,
+      "end": 60
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 60,
+      "end": 65
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 65,
+      "end": 68
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 68,
+      "end": 69
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_7330",
+      "start": 69,
+      "end": 75
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 75,
+      "end": 76
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 76,
+      "end": 81
+    },
+    {
+      "kind": "IDENT",
+      "text": "uchar",
+      "start": 81,
+      "end": 86
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 86,
+      "end": 87
+    },
+    {
+      "kind": "IDENT",
+      "text": "_pad0",
+      "start": 87,
+      "end": 92
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 92,
+      "end": 93
+    },
+    {
+      "kind": "NUMBER",
+      "text": "12",
+      "start": 93,
+      "end": 95
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 95,
+      "end": 96
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 96,
+      "end": 97
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 97,
+      "end": 102
+    },
+    {
+      "kind": "IDENT",
+      "text": "packed_float3",
+      "start": 102,
+      "end": 115
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 115,
+      "end": 116
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_7331",
+      "start": 116,
+      "end": 122
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 122,
+      "end": 123
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 123,
+      "end": 128
+    },
+    {
+      "kind": "IDENT",
+      "text": "uchar",
+      "start": 128,
+      "end": 133
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 133,
+      "end": 134
+    },
+    {
+      "kind": "IDENT",
+      "text": "_pad1",
+      "start": 134,
+      "end": 139
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 139,
+      "end": 140
+    },
+    {
+      "kind": "NUMBER",
+      "text": "4",
+      "start": 140,
+      "end": 141
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 141,
+      "end": 142
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 142,
+      "end": 143
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 143,
+      "end": 144
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 144,
+      "end": 145
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 145,
+      "end": 146
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 146,
+      "end": 148
+    },
+    {
+      "kind": "IDENT",
+      "text": "struct",
+      "start": 148,
+      "end": 154
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 154,
+      "end": 155
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r0",
+      "start": 155,
+      "end": 159
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 159,
+      "end": 160
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 160,
+      "end": 161
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 161,
+      "end": 166
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 166,
+      "end": 172
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 172,
+      "end": 173
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 173,
+      "end": 177
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 177,
+      "end": 178
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1",
+      "start": 178,
+      "end": 179
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 179,
+      "end": 180
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 180,
+      "end": 181
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 181,
+      "end": 182
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 182,
+      "end": 183
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 183,
+      "end": 184
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 184,
+      "end": 186
+    },
+    {
+      "kind": "IDENT",
+      "text": "struct",
+      "start": 186,
+      "end": 192
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 192,
+      "end": 193
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r1",
+      "start": 193,
+      "end": 197
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 197,
+      "end": 198
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 198,
+      "end": 199
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 199,
+      "end": 204
+    },
+    {
+      "kind": "IDENT",
+      "text": "float4",
+      "start": 204,
+      "end": 210
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 210,
+      "end": 211
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 211,
+      "end": 215
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 215,
+      "end": 216
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1",
+      "start": 216,
+      "end": 217
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 217,
+      "end": 218
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 218,
+      "end": 219
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 219,
+      "end": 220
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 220,
+      "end": 221
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 221,
+      "end": 222
+    },
+    {
+      "kind": "WS",
+      "text": "\n\n",
+      "start": 222,
+      "end": 224
+    },
+    {
+      "kind": "IDENT",
+      "text": "kernel",
+      "start": 224,
+      "end": 230
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 230,
+      "end": 231
+    },
+    {
+      "kind": "IDENT",
+      "text": "void",
+      "start": 231,
+      "end": 235
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 235,
+      "end": 236
+    },
+    {
+      "kind": "IDENT",
+      "text": "main0",
+      "start": 236,
+      "end": 241
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 241,
+      "end": 242
+    },
+    {
+      "kind": "IDENT",
+      "text": "constant",
+      "start": 242,
+      "end": 250
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 250,
+      "end": 251
+    },
+    {
+      "kind": "IDENT",
+      "text": "UBO",
+      "start": 251,
+      "end": 254
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 254,
+      "end": 255
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 255,
+      "end": 256
+    },
+    {
+      "kind": "IDENT",
+      "text": "ubo",
+      "start": 256,
+      "end": 259
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 259,
+      "end": 260
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 260,
+      "end": 262
+    },
+    {
+      "kind": "IDENT",
+      "text": "buffer",
+      "start": 262,
+      "end": 268
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 268,
+      "end": 269
+    },
+    {
+      "kind": "NUMBER",
+      "text": "0",
+      "start": 269,
+      "end": 270
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 270,
+      "end": 271
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 271,
+      "end": 273
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 273,
+      "end": 274
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 274,
+      "end": 275
+    },
+    {
+      "kind": "IDENT",
+      "text": "const",
+      "start": 275,
+      "end": 280
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 280,
+      "end": 281
+    },
+    {
+      "kind": "IDENT",
+      "text": "device",
+      "start": 281,
+      "end": 287
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 287,
+      "end": 288
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r0",
+      "start": 288,
+      "end": 292
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 292,
+      "end": 293
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 293,
+      "end": 294
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r0",
+      "start": 294,
+      "end": 300
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 300,
+      "end": 301
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 301,
+      "end": 303
+    },
+    {
+      "kind": "IDENT",
+      "text": "buffer",
+      "start": 303,
+      "end": 309
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 309,
+      "end": 310
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1",
+      "start": 310,
+      "end": 311
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 311,
+      "end": 312
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 312,
+      "end": 314
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 314,
+      "end": 315
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 315,
+      "end": 316
+    },
+    {
+      "kind": "IDENT",
+      "text": "device",
+      "start": 316,
+      "end": 322
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 322,
+      "end": 323
+    },
+    {
+      "kind": "IDENT",
+      "text": "B_r1",
+      "start": 323,
+      "end": 327
+    },
+    {
+      "kind": "PUNCT",
+      "text": "&",
+      "start": 327,
+      "end": 328
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 328,
+      "end": 329
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r1",
+      "start": 329,
+      "end": 335
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 335,
+      "end": 336
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 336,
+      "end": 338
+    },
+    {
+      "kind": "IDENT",
+      "text": "buffer",
+      "start": 338,
+      "end": 344
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 344,
+      "end": 345
+    },
+    {
+      "kind": "NUMBER",
+      "text": "2",
+      "start": 345,
+      "end": 346
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 346,
+      "end": 347
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 347,
+      "end": 349
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 349,
+      "end": 350
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 350,
+      "end": 351
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint3",
+      "start": 351,
+      "end": 356
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 356,
+      "end": 357
+    },
+    {
+      "kind": "IDENT",
+      "text": "gid",
+      "start": 357,
+      "end": 360
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 360,
+      "end": 361
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[[",
+      "start": 361,
+      "end": 363
+    },
+    {
+      "kind": "IDENT",
+      "text": "thread_position_in_grid",
+      "start": 363,
+      "end": 386
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]]",
+      "start": 386,
+      "end": 388
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 388,
+      "end": 389
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 389,
+      "end": 390
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 390,
+      "end": 391
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 391,
+      "end": 396
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 396,
+      "end": 399
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 399,
+      "end": 400
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_7332",
+      "start": 400,
+      "end": 406
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 406,
+      "end": 407
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 407,
+      "end": 408
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 408,
+      "end": 409
+    },
+    {
+      "kind": "IDENT",
+      "text": "int",
+      "start": 409,
+      "end": 412
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 412,
+      "end": 413
+    },
+    {
+      "kind": "IDENT",
+      "text": "gid",
+      "start": 413,
+      "end": 416
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 416,
+      "end": 417
+    },
+    {
+      "kind": "IDENT",
+      "text": "x",
+      "start": 417,
+      "end": 418
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 418,
+      "end": 419
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 419,
+      "end": 420
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 420,
+      "end": 425
+    },
+    {
+      "kind": "IDENT",
+      "text": "if",
+      "start": 425,
+      "end": 427
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 427,
+      "end": 428
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 428,
+      "end": 429
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_7332",
+      "start": 429,
+      "end": 435
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 435,
+      "end": 436
+    },
+    {
+      "kind": "PUNCT",
+      "text": "<",
+      "start": 436,
+      "end": 437
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 437,
+      "end": 438
+    },
+    {
+      "kind": "NUMBER",
+      "text": "0",
+      "start": 438,
+      "end": 439
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 439,
+      "end": 440
+    },
+    {
+      "kind": "PUNCT",
+      "text": "||",
+      "start": 440,
+      "end": 442
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 442,
+      "end": 443
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_7332",
+      "start": 443,
+      "end": 449
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 449,
+      "end": 450
+    },
+    {
+      "kind": "PUNCT",
+      "text": ">=",
+      "start": 450,
+      "end": 452
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 452,
+      "end": 453
+    },
+    {
+      "kind": "IDENT",
+      "text": "ubo",
+      "start": 453,
+      "end": 456
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 456,
+      "end": 457
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_7330",
+      "start": 457,
+      "end": 463
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 463,
+      "end": 464
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 464,
+      "end": 465
+    },
+    {
+      "kind": "PUNCT",
+      "text": "{",
+      "start": 465,
+      "end": 466
+    },
+    {
+      "kind": "WS",
+      "text": "\n        ",
+      "start": 466,
+      "end": 475
+    },
+    {
+      "kind": "IDENT",
+      "text": "return",
+      "start": 475,
+      "end": 481
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 481,
+      "end": 482
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 482,
+      "end": 487
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 487,
+      "end": 488
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 488,
+      "end": 493
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 493,
+      "end": 497
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 497,
+      "end": 498
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e36",
+      "start": 498,
+      "end": 504
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 504,
+      "end": 505
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 505,
+      "end": 506
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 506,
+      "end": 507
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_7332",
+      "start": 507,
+      "end": 513
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 513,
+      "end": 514
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 514,
+      "end": 519
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 519,
+      "end": 525
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 525,
+      "end": 526
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e35",
+      "start": 526,
+      "end": 532
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 532,
+      "end": 533
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 533,
+      "end": 534
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 534,
+      "end": 535
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r0",
+      "start": 535,
+      "end": 541
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 541,
+      "end": 542
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 542,
+      "end": 546
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 546,
+      "end": 547
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e36",
+      "start": 547,
+      "end": 553
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 553,
+      "end": 554
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 554,
+      "end": 555
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 555,
+      "end": 560
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 560,
+      "end": 566
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 566,
+      "end": 567
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e37",
+      "start": 567,
+      "end": 573
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 573,
+      "end": 574
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 574,
+      "end": 575
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 575,
+      "end": 576
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 576,
+      "end": 582
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 582,
+      "end": 583
+    },
+    {
+      "kind": "IDENT",
+      "text": "ubo",
+      "start": 583,
+      "end": 586
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 586,
+      "end": 587
+    },
+    {
+      "kind": "IDENT",
+      "text": "p_7331",
+      "start": 587,
+      "end": 593
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 593,
+      "end": 594
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 594,
+      "end": 595
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 595,
+      "end": 600
+    },
+    {
+      "kind": "IDENT",
+      "text": "float3",
+      "start": 600,
+      "end": 606
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 606,
+      "end": 607
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e34",
+      "start": 607,
+      "end": 613
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 613,
+      "end": 614
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 614,
+      "end": 615
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 615,
+      "end": 616
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e35",
+      "start": 616,
+      "end": 622
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 622,
+      "end": 623
+    },
+    {
+      "kind": "PUNCT",
+      "text": "+",
+      "start": 623,
+      "end": 624
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 624,
+      "end": 625
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e37",
+      "start": 625,
+      "end": 631
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 631,
+      "end": 632
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 632,
+      "end": 637
+    },
+    {
+      "kind": "IDENT",
+      "text": "float",
+      "start": 637,
+      "end": 642
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 642,
+      "end": 643
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e38",
+      "start": 643,
+      "end": 649
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 649,
+      "end": 650
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 650,
+      "end": 651
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 651,
+      "end": 652
+    },
+    {
+      "kind": "NUMBER",
+      "text": "1.0",
+      "start": 652,
+      "end": 655
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 655,
+      "end": 656
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 656,
+      "end": 661
+    },
+    {
+      "kind": "IDENT",
+      "text": "float4",
+      "start": 661,
+      "end": 667
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 667,
+      "end": 668
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e33",
+      "start": 668,
+      "end": 674
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 674,
+      "end": 675
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 675,
+      "end": 676
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 676,
+      "end": 677
+    },
+    {
+      "kind": "IDENT",
+      "text": "float4",
+      "start": 677,
+      "end": 683
+    },
+    {
+      "kind": "PUNCT",
+      "text": "(",
+      "start": 683,
+      "end": 684
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e34",
+      "start": 684,
+      "end": 690
+    },
+    {
+      "kind": "PUNCT",
+      "text": ",",
+      "start": 690,
+      "end": 691
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 691,
+      "end": 692
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e38",
+      "start": 692,
+      "end": 698
+    },
+    {
+      "kind": "PUNCT",
+      "text": ")",
+      "start": 698,
+      "end": 699
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 699,
+      "end": 700
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 700,
+      "end": 705
+    },
+    {
+      "kind": "IDENT",
+      "text": "uint",
+      "start": 705,
+      "end": 709
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 709,
+      "end": 710
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e39",
+      "start": 710,
+      "end": 716
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 716,
+      "end": 717
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 717,
+      "end": 718
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 718,
+      "end": 719
+    },
+    {
+      "kind": "IDENT",
+      "text": "s_7332",
+      "start": 719,
+      "end": 725
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 725,
+      "end": 726
+    },
+    {
+      "kind": "WS",
+      "text": "\n    ",
+      "start": 726,
+      "end": 731
+    },
+    {
+      "kind": "IDENT",
+      "text": "buf_r1",
+      "start": 731,
+      "end": 737
+    },
+    {
+      "kind": "PUNCT",
+      "text": ".",
+      "start": 737,
+      "end": 738
+    },
+    {
+      "kind": "IDENT",
+      "text": "data",
+      "start": 738,
+      "end": 742
+    },
+    {
+      "kind": "PUNCT",
+      "text": "[",
+      "start": 742,
+      "end": 743
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e39",
+      "start": 743,
+      "end": 749
+    },
+    {
+      "kind": "PUNCT",
+      "text": "]",
+      "start": 749,
+      "end": 750
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 750,
+      "end": 751
+    },
+    {
+      "kind": "PUNCT",
+      "text": "=",
+      "start": 751,
+      "end": 752
+    },
+    {
+      "kind": "WS",
+      "text": " ",
+      "start": 752,
+      "end": 753
+    },
+    {
+      "kind": "IDENT",
+      "text": "t_6e33",
+      "start": 753,
+      "end": 759
+    },
+    {
+      "kind": "PUNCT",
+      "text": ";",
+      "start": 759,
+      "end": 760
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 760,
+      "end": 761
+    },
+    {
+      "kind": "PUNCT",
+      "text": "}",
+      "start": 761,
+      "end": 762
+    },
+    {
+      "kind": "WS",
+      "text": "\n",
+      "start": 762,
+      "end": 763
+    }
+  ],
+  "uniform_members": [
+    {
+      "parameter_id": "s0",
+      "msl_type": "int",
+      "offset": 0,
+      "size": 4,
+      "alignment": 4
+    },
+    {
+      "parameter_id": "s1",
+      "msl_type": "packed_float3",
+      "offset": 16,
+      "size": 12,
+      "alignment": 16
+    }
+  ],
+  "uniform_pads": [
+    {
+      "name": "_pad0",
+      "offset": 4,
+      "size": 12
+    },
+    {
+      "name": "_pad1",
+      "offset": 28,
+      "size": 4
+    }
+  ],
+  "uniform_total_size": 32,
+  "buffer_structs": [
+    {
+      "resource_id": "r0",
+      "element_type": "float3",
+      "element_stride": 16
+    },
+    {
+      "resource_id": "r1",
+      "element_type": "float4",
+      "element_stride": 16
+    }
+  ],
+  "logical_arguments": [
+    {
+      "resource_id": "r0",
+      "address_space": "device",
+      "is_const": true,
+      "msl_type": "float3",
+      "category": "readonly",
+      "metal_index": 1
+    },
+    {
+      "resource_id": "r1",
+      "address_space": "device",
+      "is_const": false,
+      "msl_type": "float4",
+      "category": "readwrite",
+      "metal_index": 2
+    }
+  ],
+  "helper_signatures": [],
+  "helper_graph": [],
+  "access_sites": [
+    {
+      "callable_name": "main0",
+      "resource_id": "r0",
+      "mode": "read",
+      "ordinal": 0
+    },
+    {
+      "callable_name": "main0",
+      "resource_id": "r1",
+      "mode": "write",
+      "ordinal": 1
+    }
+  ],
+  "emitted_temp_order": [
+    "t_6e36",
+    "t_6e35",
+    "t_6e37",
+    "t_6e34",
+    "t_6e38",
+    "t_6e33",
+    "t_6e39"
+  ],
+  "operation_order": [
+    "value_ref",
+    "load",
+    "value_ref",
+    "binary:+",
+    "constant",
+    "construct",
+    "value_ref",
+    "store_write"
+  ],
+  "dispatch_guard_before_first_access": true,
+  "entrypoint_count": 1,
+  "unsupported_features": []
+}

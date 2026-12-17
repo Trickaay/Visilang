@@ -1,0 +1,20 @@
+field positions: vec4[]
+field morton: u32[]
+field prim_index: u32[]
+
+func expand_bits(v: u32) -> u32:
+    v = (v * 0x00010001) & 0xFF0000FF
+    v = (v * 0x00000101) & 0x0F00F00F
+    v = (v * 0x00000011) & 0xC30C30C3
+    v = (v * 0x00000005) & 0x49249249
+    return v
+
+kernel morton_encode(n: u32, scene_min: vec3, scene_scale: f32):
+    @dispatch
+    for i in range(n):
+        p = (positions[i].xyz - scene_min) * scene_scale
+        x = u32(clamp(p.x, 0.0, 1023.0))
+        y = u32(clamp(p.y, 0.0, 1023.0))
+        z = u32(clamp(p.z, 0.0, 1023.0))
+        morton[i] = (expand_bits(x) << 2) | (expand_bits(y) << 1) | expand_bits(z)
+        prim_index[i] = i

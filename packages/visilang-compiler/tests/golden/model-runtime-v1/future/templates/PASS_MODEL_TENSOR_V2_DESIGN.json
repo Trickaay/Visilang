@@ -1,0 +1,1 @@
+{"claim_satisfied":false,"environment":null,"errors":null,"gate":"PASS_MODEL_TENSOR_V2_DESIGN","observations":null,"predecessor":"PASS_MODELRUNTIME_V1_WINDOWS_TINY_FIXTURE_REFERENCE_SESSION_JOIN","predecessor_packet_sha256":"e6aa4f21ebd8977e030c5261e572072e0ac0099752bb7dc7c3de14c0683e7063","schema":"relativity.model-runtime-future-gate/v1","status":"NOT_RUN"}

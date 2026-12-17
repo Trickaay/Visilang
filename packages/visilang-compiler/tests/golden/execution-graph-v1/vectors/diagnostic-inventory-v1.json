@@ -1,0 +1,24 @@
+{
+  "schema": "relativity.execution-graph-diagnostic-inventory/v1",
+  "codes": [
+    "EG001",
+    "EG002",
+    "EG003",
+    "EG004",
+    "EG005",
+    "EG006",
+    "EG007",
+    "EG008",
+    "EG009",
+    "EG010",
+    "EG011",
+    "EG012",
+    "EG013",
+    "EG014"
+  ],
+  "legacy_malformed": {
+    "code": "EG013",
+    "path": "legacy",
+    "message": "malformed legacy snapshot"
+  }
+}

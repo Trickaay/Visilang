@@ -1,0 +1,29 @@
+{
+  "schema": "relativity.native-msl-fallback-matrix/v1",
+  "allowed": [
+    {
+      "code": "NMSL100",
+      "policy": "DIRECT_THEN_TRANSLATED",
+      "decision": "FALLBACK"
+    }
+  ],
+  "forbidden_codes": [
+    "NMSL001",
+    "NMSL002",
+    "NMSL101",
+    "NMSL102",
+    "NMSL103",
+    "NMSL104",
+    "NMSL105",
+    "NMSL106",
+    "NMSL107",
+    "NMSL108",
+    "NMSL109",
+    "NMSL110",
+    "NMSL200",
+    "NMSL201",
+    "NMSL202",
+    "NMSL900"
+  ],
+  "fallback_used_in_windows_packet": false
+}

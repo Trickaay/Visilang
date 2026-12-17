@@ -1,0 +1,35 @@
+# textstats - text statistics over a list of lines.
+# A VisiLang module (L1.4): only the exported functions are importable; this
+# module uses the profile's own builtins (len / trim / split) - no host code.
+
+export fn line_count(lines):
+    return len(lines)
+
+export fn nonempty_count(lines):
+    let n = 0
+    for ln in lines:
+        if len(trim(ln)) > 0:
+            n = n + 1
+    return n
+
+export fn char_count(lines):
+    let n = 0
+    for ln in lines:
+        n = n + len(ln)
+    return n
+
+export fn word_count(lines):
+    let n = 0
+    for ln in lines:
+        let tokens = split(ln, " ")
+        for t in tokens:
+            if len(trim(t)) > 0:
+                n = n + 1
+    return n
+
+export fn longest_line(lines):
+    let m = 0
+    for ln in lines:
+        if len(ln) > m:
+            m = len(ln)
+    return m

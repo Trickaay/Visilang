@@ -1,0 +1,6 @@
+field rhs: i32[]
+field indices: i32[]
+field out: i32[]
+kernel ordered(n: i32):
+    for i in range(n):
+        out[indices[i]] += rhs[i]

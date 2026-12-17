@@ -1,0 +1,119 @@
+{
+  "schema": "relativity.native-msl-source/v1",
+  "route": "typed-ir-direct-native-msl-v1",
+  "source_id": "native-msl/evidence-evaluation.rfrk",
+  "entry_id": "e0",
+  "typed_ir_dump": "{\"capabilities\":[\"poc0\",\"legacy_fold\"],\"entries\":[{\"body\":[{\"body\":[{\"effects\":[{\"kind\":\"Effect\",\"mode\":\"readwrite\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r2\"}},{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"}},{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"}}],\"id\":{\"kind\":\"NodeId\",\"value\":\"n2\"},\"index\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n5\"},\"index\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n6\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s1\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},\"kind\":\"Load\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"},\"type\":{\"element\":null,\"kind\":\"i32\",\"rank\":null}},\"kind\":\"Store\",\"operator\":\"+=\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r2\"},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"value\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n3\"},\"index\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n4\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s1\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},\"kind\":\"Load\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"},\"type\":{\"element\":null,\"kind\":\"i32\",\"rank\":null}}}],\"body_scope\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"count\":{\"id\":{\"kind\":\"NodeId\",\"value\":\"n1\"},\"kind\":\"ValueRef\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"symbol\":{\"kind\":\"SymbolId\",\"value\":\"s0\"},\"type\":{\"element\":null,\"kind\":\"i32\",\"rank\":null}},\"effects\":[{\"kind\":\"Effect\",\"mode\":\"readwrite\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r2\"}},{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"}},{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"}}],\"id\":{\"kind\":\"NodeId\",\"value\":\"n0\"},\"index\":{\"display_name\":\"i\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s1\"},\"kind\":\"loop_index\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"type\":{\"element\":null,\"kind\":\"u32\",\"rank\":null}},\"kind\":\"ParallelFor\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q0\"}}],\"display_name\":\"ordered\",\"effects\":[{\"kind\":\"Effect\",\"mode\":\"readwrite\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r2\"}},{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r1\"}},{\"kind\":\"Effect\",\"mode\":\"read\",\"resource\":{\"kind\":\"ResourceId\",\"value\":\"r0\"}}],\"id\":{\"kind\":\"EntryId\",\"value\":\"e0\"},\"kind\":\"Entry\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parameters\":[{\"display_name\":\"n\",\"id\":{\"kind\":\"SymbolId\",\"value\":\"s0\"},\"kind\":\"parameter\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q0\"},\"type\":{\"element\":null,\"kind\":\"i32\",\"rank\":null}}],\"protocol\":{\"dispatch_symbol\":{\"kind\":\"SymbolId\",\"value\":\"s0\"},\"kind\":\"ComputeProtocol\",\"local_size\":[64,1,1]},\"resource_order\":[{\"kind\":\"ResourceId\",\"value\":\"r2\"},{\"kind\":\"ResourceId\",\"value\":\"r1\"},{\"kind\":\"ResourceId\",\"value\":\"r0\"}],\"scope\":{\"kind\":\"ScopeId\",\"value\":\"q0\"},\"stage\":\"compute\"}],\"functions\":[],\"kind\":\"IRModule\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"resources\":[{\"combine_operator\":null,\"component_count\":null,\"display_name\":\"rhs\",\"host_initialized\":false,\"id\":{\"kind\":\"ResourceId\",\"value\":\"r0\"},\"identity\":null,\"kind\":\"field\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"type\":{\"element\":{\"element\":null,\"kind\":\"i32\",\"rank\":null},\"kind\":\"buffer\",\"rank\":1}},{\"combine_operator\":null,\"component_count\":null,\"display_name\":\"indices\",\"host_initialized\":false,\"id\":{\"kind\":\"ResourceId\",\"value\":\"r1\"},\"identity\":null,\"kind\":\"field\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"type\":{\"element\":{\"element\":null,\"kind\":\"i32\",\"rank\":null},\"kind\":\"buffer\",\"rank\":1}},{\"combine_operator\":null,\"component_count\":null,\"display_name\":\"out\",\"host_initialized\":false,\"id\":{\"kind\":\"ResourceId\",\"value\":\"r2\"},\"identity\":null,\"kind\":\"field\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"type\":{\"element\":{\"element\":null,\"kind\":\"i32\",\"rank\":null},\"kind\":\"buffer\",\"rank\":1}}],\"scopes\":[{\"id\":{\"kind\":\"ScopeId\",\"value\":\"q0\"},\"kind\":\"ScopeDecl\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parent\":null},{\"id\":{\"kind\":\"ScopeId\",\"value\":\"q1\"},\"kind\":\"ScopeDecl\",\"origin\":{\"column\":null,\"kind\":\"unknown\",\"line\":null,\"source_id\":null},\"parent\":{\"kind\":\"ScopeId\",\"value\":\"q0\"}}],\"source_id\":\"native-msl/evidence-evaluation.rfrk\"}\n",
+  "typed_ir_sha256": "63b8dfe4a44257a3dda7b9d9d14cbdf10cfe3ef8d18981d4d5fa056b9a9f3726",
+  "msl_source": "#include <metal_stdlib>\nusing namespace metal;\n\nstruct UBO {\n    int p_7330;\n    uchar _pad0[12];\n};\n\nstruct B_r0 {\n    int data[1];\n};\n\nstruct B_r1 {\n    int data[1];\n};\n\nstruct B_r2 {\n    int data[1];\n};\n\nkernel void main0(constant UBO& ubo [[buffer(0)]], const device B_r1& buf_r1 [[buffer(1)]], const device B_r0& buf_r0 [[buffer(2)]], device B_r2& buf_r2 [[buffer(3)]], uint3 gid [[thread_position_in_grid]]) {\n    int s_7331 = int(gid.x);\n    if (s_7331 < 0 || s_7331 >= ubo.p_7330) {\n        return;\n    }\n    uint t_6e34 = s_7331;\n    int t_6e33 = buf_r0.data[t_6e34];\n    uint t_6e36 = s_7331;\n    int t_6e35 = buf_r1.data[t_6e36];\n    int t_6e32_target = buf_r2.data[t_6e35];\n    buf_r2.data[t_6e35] = as_type<int>(as_type<uint>(t_6e32_target) + as_type<uint>(t_6e33));\n}\n",
+  "msl_utf8": {
+    "length": 782,
+    "sha256": "5654da9915679379aa155bde515ffa824f2dde1e3eb11ebc9299c04e13d077b3"
+  },
+  "logical_resource_order": [
+    "r2",
+    "r1",
+    "r0"
+  ],
+  "uniform_members": [
+    {
+      "parameter_id": "s0",
+      "type": "i32",
+      "offset": 0,
+      "size": 4,
+      "alignment": 4,
+      "msl_type": "int"
+    }
+  ],
+  "uniform_total_size": 16,
+  "resources": [
+    {
+      "resource_id": "r2",
+      "logical_index": 0,
+      "semantic_mode": "readwrite",
+      "element_type": "i32",
+      "element_stride": 4,
+      "metal_category": "readwrite",
+      "metal_index": 3,
+      "sdl_category": "readwrite",
+      "sdl_slot": 0,
+      "msl_element_type": "int"
+    },
+    {
+      "resource_id": "r1",
+      "logical_index": 1,
+      "semantic_mode": "read",
+      "element_type": "i32",
+      "element_stride": 4,
+      "metal_category": "readonly",
+      "metal_index": 1,
+      "sdl_category": "readonly",
+      "sdl_slot": 0,
+      "msl_element_type": "int"
+    },
+    {
+      "resource_id": "r0",
+      "logical_index": 2,
+      "semantic_mode": "read",
+      "element_type": "i32",
+      "element_stride": 4,
+      "metal_category": "readonly",
+      "metal_index": 2,
+      "sdl_category": "readonly",
+      "sdl_slot": 1,
+      "msl_element_type": "int"
+    }
+  ],
+  "dispatch": {
+    "count_parameter_id": "s0",
+    "local_size": [
+      64,
+      1,
+      1
+    ],
+    "host_plan": "plan_native_msl_dispatch_v1",
+    "zero_count_policy": "no-dispatch",
+    "padded_lane_guard": "signed-index-before-access"
+  },
+  "uniform_pads": [
+    {
+      "name": "_pad0",
+      "offset": 4,
+      "size": 12,
+      "alignment": 1,
+      "msl_type": "uchar"
+    }
+  ],
+  "emitted_operations": [
+    {
+      "node_id": "n4",
+      "operation": "value_ref",
+      "temporary": "t_6e34"
+    },
+    {
+      "node_id": "n3",
+      "operation": "load",
+      "temporary": "t_6e33"
+    },
+    {
+      "node_id": "n6",
+      "operation": "value_ref",
+      "temporary": "t_6e36"
+    },
+    {
+      "node_id": "n5",
+      "operation": "load",
+      "temporary": "t_6e35"
+    },
+    {
+      "node_id": "n2",
+      "operation": "store_read",
+      "temporary": "t_6e32_target"
+    },
+    {
+      "node_id": "n2",
+      "operation": "store_write",
+      "temporary": ""
+    }
+  ]
+}

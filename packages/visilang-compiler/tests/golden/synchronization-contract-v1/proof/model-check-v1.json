@@ -1,0 +1,1374 @@
+{
+  "schema": "relativity.synchronization-bounded-model-check-evidence/v1",
+  "canonical_reduced_models": [
+    {
+      "config": {
+        "lanes": 2,
+        "bins": 2,
+        "stripes": 1,
+        "items": 2,
+        "keys": [
+          0,
+          1
+        ],
+        "weakening": null,
+        "state_cap": 200000
+      },
+      "full": {
+        "config": {
+          "lanes": 2,
+          "bins": 2,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            1
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 20,
+        "transitions_explored": 28,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 6,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct"
+        ],
+        "counterexample": null,
+        "state_hash": "45202e7b19204bc8cebc45324112357e2e39905c128d496ea74f930c13dbd281",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      },
+      "por_calibration": {
+        "config": {
+          "lanes": 2,
+          "bins": 2,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            1
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "policy": "sound_v1",
+        "full": {
+          "config": {
+            "lanes": 2,
+            "bins": 2,
+            "stripes": 1,
+            "items": 2,
+            "keys": [
+              0,
+              1
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "full_unpruned",
+          "status": "complete",
+          "states_reached": 20,
+          "transitions_explored": 28,
+          "transitions_pruned": 0,
+          "dependent_pairs_seen": 6,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "45202e7b19204bc8cebc45324112357e2e39905c128d496ea74f930c13dbd281",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "reduced": {
+          "config": {
+            "lanes": 2,
+            "bins": 2,
+            "stripes": 1,
+            "items": 2,
+            "keys": [
+              0,
+              1
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "por:sound_v1",
+          "status": "complete",
+          "states_reached": 15,
+          "transitions_explored": 18,
+          "transitions_pruned": 3,
+          "dependent_pairs_seen": 4,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "42ab5326989477398623e73f1f4b5069484747e15ca42c267252d654efb94582",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "outcome_classes_equal": true,
+        "counterexample_presence_equal": true,
+        "calibrated": true,
+        "status": "complete",
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "config": {
+        "lanes": 2,
+        "bins": 4,
+        "stripes": 2,
+        "items": 4,
+        "keys": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "weakening": null,
+        "state_cap": 200000
+      },
+      "full": {
+        "config": {
+          "lanes": 2,
+          "bins": 4,
+          "stripes": 2,
+          "items": 4,
+          "keys": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 39,
+        "transitions_explored": 60,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 10,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct"
+        ],
+        "counterexample": null,
+        "state_hash": "55becdcbcd837044034de4b1a0a17f7146b6ddd53adf0b6d100432304df657bc",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      },
+      "por_calibration": {
+        "config": {
+          "lanes": 2,
+          "bins": 4,
+          "stripes": 2,
+          "items": 4,
+          "keys": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "policy": "sound_v1",
+        "full": {
+          "config": {
+            "lanes": 2,
+            "bins": 4,
+            "stripes": 2,
+            "items": 4,
+            "keys": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "full_unpruned",
+          "status": "complete",
+          "states_reached": 39,
+          "transitions_explored": 60,
+          "transitions_pruned": 0,
+          "dependent_pairs_seen": 10,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "55becdcbcd837044034de4b1a0a17f7146b6ddd53adf0b6d100432304df657bc",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "reduced": {
+          "config": {
+            "lanes": 2,
+            "bins": 4,
+            "stripes": 2,
+            "items": 4,
+            "keys": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "por:sound_v1",
+          "status": "complete",
+          "states_reached": 23,
+          "transitions_explored": 28,
+          "transitions_pruned": 6,
+          "dependent_pairs_seen": 6,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "13fd441079464e69912ecb16c9d7faf363ff7d3233ffe112d963e312bc4c338f",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "outcome_classes_equal": true,
+        "counterexample_presence_equal": true,
+        "calibrated": true,
+        "status": "complete",
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "config": {
+        "lanes": 3,
+        "bins": 3,
+        "stripes": 1,
+        "items": 2,
+        "keys": [
+          0,
+          1
+        ],
+        "weakening": null,
+        "state_cap": 200000
+      },
+      "full": {
+        "config": {
+          "lanes": 3,
+          "bins": 3,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            1
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 60,
+        "transitions_explored": 120,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 54,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct"
+        ],
+        "counterexample": null,
+        "state_hash": "1fe7df75771c4c1b62e6a4915c914fd83a7bb117315837d352e7efa112775167",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      },
+      "por_calibration": {
+        "config": {
+          "lanes": 3,
+          "bins": 3,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            1
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "policy": "sound_v1",
+        "full": {
+          "config": {
+            "lanes": 3,
+            "bins": 3,
+            "stripes": 1,
+            "items": 2,
+            "keys": [
+              0,
+              1
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "full_unpruned",
+          "status": "complete",
+          "states_reached": 60,
+          "transitions_explored": 120,
+          "transitions_pruned": 0,
+          "dependent_pairs_seen": 54,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "1fe7df75771c4c1b62e6a4915c914fd83a7bb117315837d352e7efa112775167",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "reduced": {
+          "config": {
+            "lanes": 3,
+            "bins": 3,
+            "stripes": 1,
+            "items": 2,
+            "keys": [
+              0,
+              1
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "por:sound_v1",
+          "status": "complete",
+          "states_reached": 40,
+          "transitions_explored": 69,
+          "transitions_pruned": 9,
+          "dependent_pairs_seen": 36,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "a9ab7b3067f7287c9e24e1a65d375b74d93257361e29b1e74c59d3633deacecc",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "outcome_classes_equal": true,
+        "counterexample_presence_equal": true,
+        "calibrated": true,
+        "status": "complete",
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "config": {
+        "lanes": 3,
+        "bins": 6,
+        "stripes": 2,
+        "items": 6,
+        "keys": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "weakening": null,
+        "state_cap": 200000
+      },
+      "full": {
+        "config": {
+          "lanes": 3,
+          "bins": 6,
+          "stripes": 2,
+          "items": 6,
+          "keys": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 153,
+        "transitions_explored": 342,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 120,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct"
+        ],
+        "counterexample": null,
+        "state_hash": "a3762561bf90e06652e692f857c10605055ae4141e0a9fd57e03ac66498c0892",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      },
+      "por_calibration": {
+        "config": {
+          "lanes": 3,
+          "bins": 6,
+          "stripes": 2,
+          "items": 6,
+          "keys": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "policy": "sound_v1",
+        "full": {
+          "config": {
+            "lanes": 3,
+            "bins": 6,
+            "stripes": 2,
+            "items": 6,
+            "keys": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "full_unpruned",
+          "status": "complete",
+          "states_reached": 153,
+          "transitions_explored": 342,
+          "transitions_pruned": 0,
+          "dependent_pairs_seen": 120,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "a3762561bf90e06652e692f857c10605055ae4141e0a9fd57e03ac66498c0892",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "reduced": {
+          "config": {
+            "lanes": 3,
+            "bins": 6,
+            "stripes": 2,
+            "items": 6,
+            "keys": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "por:sound_v1",
+          "status": "complete",
+          "states_reached": 73,
+          "transitions_explored": 130,
+          "transitions_pruned": 22,
+          "dependent_pairs_seen": 68,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "a383c3b9ad8e24bfa8d87494e1f44d7eab51a80b35b08eace7751846df2dbbf6",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "outcome_classes_equal": true,
+        "counterexample_presence_equal": true,
+        "calibrated": true,
+        "status": "complete",
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "config": {
+        "lanes": 4,
+        "bins": 4,
+        "stripes": 1,
+        "items": 2,
+        "keys": [
+          0,
+          1
+        ],
+        "weakening": null,
+        "state_cap": 200000
+      },
+      "full": {
+        "config": {
+          "lanes": 4,
+          "bins": 4,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            1
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 176,
+        "transitions_explored": 464,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 324,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct"
+        ],
+        "counterexample": null,
+        "state_hash": "8435a7a168eb1f59e76545af44683540a4a2da51aa7efb8ba5aedd8aba4a9218",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      },
+      "por_calibration": {
+        "config": {
+          "lanes": 4,
+          "bins": 4,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            1
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "policy": "sound_v1",
+        "full": {
+          "config": {
+            "lanes": 4,
+            "bins": 4,
+            "stripes": 1,
+            "items": 2,
+            "keys": [
+              0,
+              1
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "full_unpruned",
+          "status": "complete",
+          "states_reached": 176,
+          "transitions_explored": 464,
+          "transitions_pruned": 0,
+          "dependent_pairs_seen": 324,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "8435a7a168eb1f59e76545af44683540a4a2da51aa7efb8ba5aedd8aba4a9218",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "reduced": {
+          "config": {
+            "lanes": 4,
+            "bins": 4,
+            "stripes": 1,
+            "items": 2,
+            "keys": [
+              0,
+              1
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "por:sound_v1",
+          "status": "complete",
+          "states_reached": 113,
+          "transitions_explored": 266,
+          "transitions_pruned": 22,
+          "dependent_pairs_seen": 216,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "34af64a85195c7bead29225eaf4c7ac22d528de200ccddb35c1f9c204af25f72",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "outcome_classes_equal": true,
+        "counterexample_presence_equal": true,
+        "calibrated": true,
+        "status": "complete",
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "config": {
+        "lanes": 4,
+        "bins": 8,
+        "stripes": 2,
+        "items": 8,
+        "keys": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "weakening": null,
+        "state_cap": 200000
+      },
+      "full": {
+        "config": {
+          "lanes": 4,
+          "bins": 8,
+          "stripes": 2,
+          "items": 8,
+          "keys": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 591,
+        "transitions_explored": 1752,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 960,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct"
+        ],
+        "counterexample": null,
+        "state_hash": "538b31cf329d75149bbfef59b5a4fcfe6c0b1a64764d1458e5f5c21782e1b2d0",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      },
+      "por_calibration": {
+        "config": {
+          "lanes": 4,
+          "bins": 8,
+          "stripes": 2,
+          "items": 8,
+          "keys": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "weakening": null,
+          "state_cap": 200000
+        },
+        "policy": "sound_v1",
+        "full": {
+          "config": {
+            "lanes": 4,
+            "bins": 8,
+            "stripes": 2,
+            "items": 8,
+            "keys": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "full_unpruned",
+          "status": "complete",
+          "states_reached": 591,
+          "transitions_explored": 1752,
+          "transitions_pruned": 0,
+          "dependent_pairs_seen": 960,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "538b31cf329d75149bbfef59b5a4fcfe6c0b1a64764d1458e5f5c21782e1b2d0",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "reduced": {
+          "config": {
+            "lanes": 4,
+            "bins": 8,
+            "stripes": 2,
+            "items": 8,
+            "keys": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "weakening": null,
+            "state_cap": 200000
+          },
+          "strategy": "por:sound_v1",
+          "status": "complete",
+          "states_reached": 267,
+          "transitions_explored": 660,
+          "transitions_pruned": 80,
+          "dependent_pairs_seen": 528,
+          "dependent_pairs_pruned": 0,
+          "outcomes": [
+            "correct"
+          ],
+          "counterexample": null,
+          "state_hash": "4b1ca60141d0f8a27c0a3bd09d77f784dccb6450c2faec21c349a9e1c021bda1",
+          "cap_exceeded": false,
+          "claim": "enumerated_reduced_models_only"
+        },
+        "outcome_classes_equal": true,
+        "counterexample_presence_equal": true,
+        "calibrated": true,
+        "status": "complete",
+        "claim": "enumerated_reduced_models_only"
+      }
+    }
+  ],
+  "weakened_reduced_models": [
+    {
+      "mode": "missing_b0",
+      "full": {
+        "config": {
+          "lanes": 2,
+          "bins": 2,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            0
+          ],
+          "weakening": "missing_b0",
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 28,
+        "transitions_explored": 39,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 9,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct",
+          "wrong_output"
+        ],
+        "counterexample": {
+          "weakening": "missing_b0",
+          "schedule": [
+            {
+              "sequence": 0,
+              "lane": 1,
+              "operation": "init_store",
+              "index": 1,
+              "resource": "scratch:1",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 1,
+              "lane": 1,
+              "operation": "atomic_add",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "atomic_write"
+            },
+            {
+              "sequence": 2,
+              "lane": 0,
+              "operation": "init_store",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 3,
+              "lane": 0,
+              "operation": "atomic_add",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "atomic_write"
+            },
+            {
+              "sequence": 4,
+              "lane": 0,
+              "operation": "barrier_arrive_b1",
+              "index": null,
+              "resource": "barrier:B1",
+              "access": "global"
+            },
+            {
+              "sequence": 5,
+              "lane": 1,
+              "operation": "barrier_arrive_b1",
+              "index": null,
+              "resource": "barrier:B1",
+              "access": "global"
+            },
+            {
+              "sequence": 6,
+              "lane": 0,
+              "operation": "publish",
+              "index": 0,
+              "resource": "output:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 7,
+              "lane": 1,
+              "operation": "publish",
+              "index": 1,
+              "resource": "output:1",
+              "access": "ordinary_write"
+            }
+          ],
+          "outcome": "wrong_output",
+          "minimal_steps": 8,
+          "claim": "minimal_replayable_counterexample"
+        },
+        "state_hash": "72898df8bd1080340e21261d489b4792e43959353d91c467eac724ae4391c411",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "mode": "missing_b1",
+      "full": {
+        "config": {
+          "lanes": 2,
+          "bins": 2,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            0
+          ],
+          "weakening": "missing_b1",
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 19,
+        "transitions_explored": 25,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 4,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct",
+          "wrong_output"
+        ],
+        "counterexample": {
+          "weakening": "missing_b1",
+          "schedule": [
+            {
+              "sequence": 0,
+              "lane": 0,
+              "operation": "init_store",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 1,
+              "lane": 0,
+              "operation": "barrier_arrive_b0",
+              "index": null,
+              "resource": "barrier:B0",
+              "access": "global"
+            },
+            {
+              "sequence": 2,
+              "lane": 1,
+              "operation": "init_store",
+              "index": 1,
+              "resource": "scratch:1",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 3,
+              "lane": 1,
+              "operation": "barrier_arrive_b0",
+              "index": null,
+              "resource": "barrier:B0",
+              "access": "global"
+            },
+            {
+              "sequence": 4,
+              "lane": 0,
+              "operation": "atomic_add",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "atomic_write"
+            },
+            {
+              "sequence": 5,
+              "lane": 0,
+              "operation": "publish",
+              "index": 0,
+              "resource": "output:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 6,
+              "lane": 1,
+              "operation": "atomic_add",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "atomic_write"
+            },
+            {
+              "sequence": 7,
+              "lane": 1,
+              "operation": "publish",
+              "index": 1,
+              "resource": "output:1",
+              "access": "ordinary_write"
+            }
+          ],
+          "outcome": "wrong_output",
+          "minimal_steps": 8,
+          "claim": "minimal_replayable_counterexample"
+        },
+        "state_hash": "93299b5c4350fd89f6a35227db6b411317d2a8dc8683a1dafd545af40c720c7f",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "mode": "non_atomic_rmw",
+      "full": {
+        "config": {
+          "lanes": 2,
+          "bins": 2,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            0
+          ],
+          "weakening": "non_atomic_rmw",
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 38,
+        "transitions_explored": 54,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 14,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct",
+          "wrong_output"
+        ],
+        "counterexample": {
+          "weakening": "non_atomic_rmw",
+          "schedule": [
+            {
+              "sequence": 0,
+              "lane": 0,
+              "operation": "init_store",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 1,
+              "lane": 0,
+              "operation": "barrier_arrive_b0",
+              "index": null,
+              "resource": "barrier:B0",
+              "access": "global"
+            },
+            {
+              "sequence": 2,
+              "lane": 1,
+              "operation": "init_store",
+              "index": 1,
+              "resource": "scratch:1",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 3,
+              "lane": 1,
+              "operation": "barrier_arrive_b0",
+              "index": null,
+              "resource": "barrier:B0",
+              "access": "global"
+            },
+            {
+              "sequence": 4,
+              "lane": 0,
+              "operation": "rmw_read",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "ordinary_read"
+            },
+            {
+              "sequence": 5,
+              "lane": 1,
+              "operation": "rmw_read",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "ordinary_read"
+            },
+            {
+              "sequence": 6,
+              "lane": 0,
+              "operation": "rmw_write",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 7,
+              "lane": 0,
+              "operation": "barrier_arrive_b1",
+              "index": null,
+              "resource": "barrier:B1",
+              "access": "global"
+            },
+            {
+              "sequence": 8,
+              "lane": 1,
+              "operation": "rmw_write",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 9,
+              "lane": 1,
+              "operation": "barrier_arrive_b1",
+              "index": null,
+              "resource": "barrier:B1",
+              "access": "global"
+            },
+            {
+              "sequence": 10,
+              "lane": 0,
+              "operation": "publish",
+              "index": 0,
+              "resource": "output:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 11,
+              "lane": 1,
+              "operation": "publish",
+              "index": 1,
+              "resource": "output:1",
+              "access": "ordinary_write"
+            }
+          ],
+          "outcome": "wrong_output",
+          "minimal_steps": 12,
+          "claim": "minimal_replayable_counterexample"
+        },
+        "state_hash": "1fb63d3e215bff534a28e9517485a00f9c5fc95af2c7bf88dca11d669d91d541",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "mode": "fence_only",
+      "full": {
+        "config": {
+          "lanes": 2,
+          "bins": 2,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            0
+          ],
+          "weakening": "fence_only",
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 54,
+        "transitions_explored": 84,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 2,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "correct",
+          "wrong_output"
+        ],
+        "counterexample": {
+          "weakening": "fence_only",
+          "schedule": [
+            {
+              "sequence": 0,
+              "lane": 0,
+              "operation": "init_store",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 1,
+              "lane": 0,
+              "operation": "fence_b0",
+              "index": null,
+              "resource": "lane:0",
+              "access": "local"
+            },
+            {
+              "sequence": 2,
+              "lane": 0,
+              "operation": "atomic_add",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "atomic_write"
+            },
+            {
+              "sequence": 3,
+              "lane": 0,
+              "operation": "fence_b1",
+              "index": null,
+              "resource": "lane:0",
+              "access": "local"
+            },
+            {
+              "sequence": 4,
+              "lane": 0,
+              "operation": "publish",
+              "index": 0,
+              "resource": "output:0",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 5,
+              "lane": 1,
+              "operation": "init_store",
+              "index": 1,
+              "resource": "scratch:1",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 6,
+              "lane": 1,
+              "operation": "fence_b0",
+              "index": null,
+              "resource": "lane:1",
+              "access": "local"
+            },
+            {
+              "sequence": 7,
+              "lane": 1,
+              "operation": "atomic_add",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "atomic_write"
+            },
+            {
+              "sequence": 8,
+              "lane": 1,
+              "operation": "fence_b1",
+              "index": null,
+              "resource": "lane:1",
+              "access": "local"
+            },
+            {
+              "sequence": 9,
+              "lane": 1,
+              "operation": "publish",
+              "index": 1,
+              "resource": "output:1",
+              "access": "ordinary_write"
+            }
+          ],
+          "outcome": "wrong_output",
+          "minimal_steps": 10,
+          "claim": "minimal_replayable_counterexample"
+        },
+        "state_hash": "d102ab3a9a1d189a6127d4c4399cc3b57ec69bf8741f47f9a17d882aef185fbd",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "mode": "lane_early_exit",
+      "full": {
+        "config": {
+          "lanes": 2,
+          "bins": 2,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            0
+          ],
+          "weakening": "lane_early_exit",
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 6,
+        "transitions_explored": 7,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 2,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "deadlock"
+        ],
+        "counterexample": {
+          "weakening": "lane_early_exit",
+          "schedule": [
+            {
+              "sequence": 0,
+              "lane": 0,
+              "operation": "lane_exit",
+              "index": null,
+              "resource": "control",
+              "access": "global"
+            },
+            {
+              "sequence": 1,
+              "lane": 1,
+              "operation": "init_store",
+              "index": 1,
+              "resource": "scratch:1",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 2,
+              "lane": 1,
+              "operation": "barrier_arrive_b0",
+              "index": null,
+              "resource": "barrier:B0",
+              "access": "global"
+            }
+          ],
+          "outcome": "deadlock",
+          "minimal_steps": 3,
+          "claim": "minimal_replayable_counterexample"
+        },
+        "state_hash": "56c5dce5dd4506c64cefcaa71815f6bcce4540a9bc1707eee6fd4d226219af16",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      }
+    },
+    {
+      "mode": "overlapping_access",
+      "full": {
+        "config": {
+          "lanes": 2,
+          "bins": 2,
+          "stripes": 1,
+          "items": 2,
+          "keys": [
+            0,
+            0
+          ],
+          "weakening": "overlapping_access",
+          "state_cap": 200000
+        },
+        "strategy": "full_unpruned",
+        "status": "complete",
+        "states_reached": 12,
+        "transitions_explored": 14,
+        "transitions_pruned": 0,
+        "dependent_pairs_seen": 4,
+        "dependent_pairs_pruned": 0,
+        "outcomes": [
+          "race"
+        ],
+        "counterexample": {
+          "weakening": "overlapping_access",
+          "schedule": [
+            {
+              "sequence": 0,
+              "lane": 1,
+              "operation": "init_store",
+              "index": 1,
+              "resource": "scratch:1",
+              "access": "ordinary_write"
+            },
+            {
+              "sequence": 1,
+              "lane": 1,
+              "operation": "atomic_add",
+              "index": 0,
+              "resource": "scratch:0",
+              "access": "atomic_write"
+            }
+          ],
+          "outcome": "race",
+          "minimal_steps": 2,
+          "claim": "minimal_replayable_counterexample"
+        },
+        "state_hash": "6f0c7d22e7079b9f7a3559f698803ddeb7658753ed7429848b5a0a4d2d1c2157",
+        "cap_exceeded": false,
+        "claim": "enumerated_reduced_models_only"
+      }
+    }
+  ],
+  "bounds": {
+    "lanes": [
+      2,
+      3,
+      4
+    ],
+    "stripes": [
+      1,
+      2
+    ],
+    "full_size_exhaustive": false
+  },
+  "claims": {
+    "native_compilation": false,
+    "native_execution": false,
+    "runtime_hardware_cooperative_verification": false,
+    "performance": false,
+    "public_cutover": false,
+    "authentication": false,
+    "provenance": false,
+    "full_size_exhaustive_checking": false,
+    "full_s4": false
+  }
+}

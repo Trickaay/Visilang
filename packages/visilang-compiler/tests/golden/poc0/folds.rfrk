@@ -1,0 +1,15 @@
+field scalar_values: f32[]
+field vector_values: vec3[]
+
+kernel folds(n: i32):
+    fold scalar_min: f32 = 1e30
+    fold scalar_max: f32 = -1e30
+    fold scalar_sum: f32 = 0.0
+    fold vector_min: vec3 = vec3(1e30, 1e30, 1e30)
+    fold vector_sum: vec3 = vec3(0.0, 0.0, 0.0)
+    for i in range(n):
+        scalar_min = min(scalar_min, scalar_values[i])
+        scalar_max = max(scalar_max, scalar_values[i])
+        scalar_sum += scalar_values[i]
+        vector_min = min(vector_min, vector_values[i])
+        vector_sum = vector_sum + vector_values[i]

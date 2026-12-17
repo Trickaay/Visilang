@@ -1,0 +1,232 @@
+{
+  "schema": "relativity.native-msl-mac-packet-schema/v1",
+  "phases": [
+    "PASS_METAL_COMPILE",
+    "PASS_METALLIB_LINK",
+    "PASS_SDL_PIPELINE_COMPATIBILITY",
+    "PASS_RUNTIME",
+    "PASS_ORACLE_PARITY"
+  ],
+  "status_values": [
+    "NOT_RUN",
+    "PASS",
+    "FAIL"
+  ],
+  "required_evidence": [
+    "environment",
+    "tool",
+    "input",
+    "command",
+    "stdout",
+    "stderr",
+    "status",
+    "predecessor",
+    "binding",
+    "fresh",
+    "readonly",
+    "canary",
+    "output",
+    "interpreter",
+    "cleanup"
+  ],
+  "runner": {
+    "available": false,
+    "harness_id": "relativity-native-msl-mac-harness",
+    "harness_version": "v1"
+  },
+  "phase_contracts": {
+    "PASS_METAL_COMPILE": {
+      "tool": "xcrun",
+      "tool_path": "/usr/bin/xcrun",
+      "input": [
+        {
+          "path": "canonical/morton/direct-v1.msl",
+          "sha256": "53119264b21b1cdac94e31bac1788d1daf0390d0c3b237a293da799856e51747",
+          "size": 3167
+        }
+      ],
+      "argv": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "metal",
+        "-std=metal2.4",
+        "-Wall",
+        "-Werror",
+        "-c",
+        "canonical/morton/direct-v1.msl",
+        "-o",
+        "mac/outputs/morton.air"
+      ],
+      "output_id": "mac/outputs/morton.air",
+      "predecessor": null
+    },
+    "PASS_METALLIB_LINK": {
+      "tool": "xcrun",
+      "tool_path": "/usr/bin/xcrun",
+      "input_schema": [
+        {
+          "path": "mac/outputs/morton.air",
+          "sha256": "<PASS_METAL_COMPILE.output.sha256>",
+          "size": ">0"
+        }
+      ],
+      "argv": [
+        "xcrun",
+        "-sdk",
+        "macosx",
+        "metallib",
+        "mac/outputs/morton.air",
+        "-o",
+        "mac/outputs/morton.metallib"
+      ],
+      "output_id": "mac/outputs/morton.metallib",
+      "predecessor": "PASS_METAL_COMPILE"
+    },
+    "PASS_SDL_PIPELINE_COMPATIBILITY": {
+      "tool": "relativity-native-msl-mac-harness",
+      "version": "v1",
+      "inputs": [
+        {
+          "path": "canonical/morton/direct-v1.msl",
+          "sha256": "53119264b21b1cdac94e31bac1788d1daf0390d0c3b237a293da799856e51747",
+          "size": 3167
+        },
+        {
+          "path": "canonical/morton/translated-semantic-manifest-v1.json",
+          "sha256": "baae735584c835bc0b48e0bb1773668c691026dcc8767c6308f7185d65f50053",
+          "size": 998
+        }
+      ],
+      "argv": [
+        "relativity-native-msl-mac-harness",
+        "sdl-pipeline",
+        "--manifest",
+        "manifest-v1.json",
+        "--direct",
+        "canonical/morton/direct-v1.msl",
+        "--translated",
+        "canonical/morton/translated-semantic-manifest-v1.json",
+        "--packet",
+        "mac/evidence/PASS_SDL_PIPELINE_COMPATIBILITY.json"
+      ],
+      "predecessor": "PASS_METALLIB_LINK"
+    },
+    "PASS_RUNTIME": {
+      "tool": "relativity-native-msl-mac-harness",
+      "version": "v1",
+      "inputs": [
+        {
+          "path": "canonical/morton/direct-v1.msl",
+          "sha256": "53119264b21b1cdac94e31bac1788d1daf0390d0c3b237a293da799856e51747",
+          "size": 3167
+        },
+        {
+          "path": "canonical/morton/translated-semantic-manifest-v1.json",
+          "sha256": "baae735584c835bc0b48e0bb1773668c691026dcc8767c6308f7185d65f50053",
+          "size": 998
+        }
+      ],
+      "argv": [
+        "relativity-native-msl-mac-harness",
+        "runtime",
+        "--manifest",
+        "manifest-v1.json",
+        "--direct",
+        "canonical/morton/direct-v1.msl",
+        "--translated",
+        "canonical/morton/translated-semantic-manifest-v1.json",
+        "--packet",
+        "mac/evidence/PASS_RUNTIME.json"
+      ],
+      "predecessor": "PASS_SDL_PIPELINE_COMPATIBILITY"
+    },
+    "PASS_ORACLE_PARITY": {
+      "tool": "relativity-native-msl-mac-harness",
+      "version": "v1",
+      "inputs": [
+        {
+          "path": "canonical/morton/direct-v1.msl",
+          "sha256": "53119264b21b1cdac94e31bac1788d1daf0390d0c3b237a293da799856e51747",
+          "size": 3167
+        },
+        {
+          "path": "canonical/morton/translated-semantic-manifest-v1.json",
+          "sha256": "baae735584c835bc0b48e0bb1773668c691026dcc8767c6308f7185d65f50053",
+          "size": 998
+        },
+        {
+          "path": "canonical/morton/interpreter-vectors-v1.bin",
+          "sha256": "0f489ebb4bc3a931f3677f1c5702d3237bd54939ea2ab4cb8d1f5ffd7c1bcd58",
+          "size": 528
+        }
+      ],
+      "argv": [
+        "relativity-native-msl-mac-harness",
+        "oracle-parity",
+        "--manifest",
+        "manifest-v1.json",
+        "--direct",
+        "canonical/morton/direct-v1.msl",
+        "--translated",
+        "canonical/morton/translated-semantic-manifest-v1.json",
+        "--oracle",
+        "canonical/morton/interpreter-vectors-v1.bin",
+        "--packet",
+        "mac/evidence/PASS_ORACLE_PARITY.json"
+      ],
+      "predecessor": "PASS_RUNTIME"
+    }
+  },
+  "trust_bundle_schema": {
+    "schema": "relativity.native-msl-mac-phase-trust-bundle/v1",
+    "source": "reviewer/runtime supplied; never packet-derived",
+    "required_phase_fields": [
+      "phase",
+      "environment",
+      "tools",
+      "command",
+      "reviewed_inputs",
+      "output_paths",
+      "harness",
+      "predecessor",
+      "predicates"
+    ],
+    "exact_bindings": [
+      "environment",
+      "tool-name-path-version-executable-sha256",
+      "command-cwd-and-every-argv-token",
+      "reviewed-input-path-sha256-size",
+      "output-path-and-byte-sha256",
+      "harness-id-version-and-runner-availability",
+      "phase-and-predecessor-phase-order-packet-bytes-output-path-sha256",
+      "reviewed-abi-resource-and-interpreter-predicates"
+    ]
+  },
+  "pass_validation": {
+    "api": "validate_mac_packet_chain_v1",
+    "chain": "exact immutable canonical packet bytes in complete MAC_PHASES_V1 order",
+    "trust": "separately supplied immutable relativity.native-msl-mac-phase-trust-bundle/v1 bytes; never derived from packets",
+    "predecessor": "SHA-256 of exact canonical predecessor packet bytes plus exact predecessor output path/hash",
+    "standalone_non_root_pass": "rejected",
+    "missing_extra_reordered_duplicate_cross_phase": "rejected",
+    "unkeyed_sha256_authentication": false
+  },
+  "requirements": {
+    "environment": "exact OS/hardware/SDK identity",
+    "tool": "exact xcrun/metal/metallib/SDL identities and hashes",
+    "input": "exact reviewed input hashes",
+    "command": "exact argv and working directory",
+    "stdout": "exact captured bytes/hash",
+    "stderr": "exact captured bytes/hash",
+    "status": "successful process and required outputs",
+    "predecessor": "exact prior phase packet and output hash, or exact null compile root",
+    "binding": "nonempty exact reviewed Morton ABI category/index/slot/stride/resource plan",
+    "fresh": "fresh exact reviewed resource identities per run",
+    "readonly": "unchanged readonly before/after bytes",
+    "canary": "unchanged output canary before/after bytes",
+    "output": "all reviewed output resource bytes and hashes",
+    "interpreter": "equal expected/native hashes for parity",
+    "cleanup": "complete leak-free resource cleanup"
+  }
+}

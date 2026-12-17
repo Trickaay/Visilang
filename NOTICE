@@ -1,0 +1,16 @@
+VisiLang
+Copyright 2026 Richard Cross
+
+This product includes software developed by Richard Cross (Cross Dynamics).
+
+Licensed under the Apache License, Version 2.0 (see the LICENSE file in this
+directory). This root LICENSE and NOTICE cover owner-authored release code.
+
+Components under packages/ carry their own LICENSE and NOTICE files, which are
+preserved intact and govern those components:
+  - packages/math-reference/      sealed 0.1.0-rc1, Apache-2.0
+  - packages/visilang-compiler/  derived public subset, Apache-2.0
+
+External contributions use a Developer Certificate of Origin (DCO) sign-off. The
+Domain Representation Algebra research is published in its own repository under its
+own terms (research under CC BY 4.0, code under Apache-2.0).
