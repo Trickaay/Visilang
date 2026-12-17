@@ -8,8 +8,8 @@ Expression precedence (low to high), standard and unsurprising:
 
 from .lexer import Token
 from .ast_nodes import (
-    Module, FieldDecl, FuncDecl, KernelDecl, Param,
-    FoldDecl, Assign, AugAssign, If, ForRange, Return, ExprStmt,
+    Module, FieldDecl, ImageDecl, SamplerDecl, FuncDecl, KernelDecl, Param,
+    FoldDecl, Assign, AugAssign, If, ForRange, ForRange2, Return, ExprStmt,
     BinOp, UnaryOp, Call, Index, Member, Name, Literal,
 )
 
@@ -62,11 +62,15 @@ class Parser:
     # ---- top level ----
 
     def parse_module(self) -> Module:
-        fields, funcs, kernels = [], [], []
+        fields, funcs, kernels, images, samplers = [], [], [], [], []
         self._skip_newlines()
         while not self._check("EOF"):
             if self._check("KEYWORD", "field"):
                 fields.append(self._parse_field_decl())
+            elif self._check("KEYWORD", "image"):
+                images.append(self._parse_image_decl())
+            elif self._check("KEYWORD", "sampler"):
+                samplers.append(self._parse_sampler_decl())
             elif self._check("KEYWORD", "func"):
                 funcs.append(self._parse_func_or_kernel(is_func=True))
             elif self._check("KEYWORD", "kernel"):
@@ -77,7 +81,7 @@ class Parser:
                 tok = self._peek()
                 raise ParseError(f"line {tok.line}: unexpected top-level token {tok.value!r}")
             self._skip_newlines()
-        return Module(fields=fields, funcs=funcs, kernels=kernels)
+        return Module(fields=fields, funcs=funcs, kernels=kernels, images=images, samplers=samplers)
 
     def _parse_field_decl(self) -> FieldDecl:
         self._expect("KEYWORD", "field")
@@ -88,6 +92,53 @@ class Parser:
         self._expect("PUNCT", "]")
         self._expect("NEWLINE")
         return FieldDecl(name=name, elem_type=elem_type)
+
+    def _parse_image_decl(self) -> ImageDecl:
+        # `image name: vec4` -- a 2D storage image; no array brackets, which is
+        # what distinguishes it syntactically from a 1D `field name: vec4[]`.
+        self._expect("KEYWORD", "image")
+        name = self._expect("IDENT").value
+        self._expect("PUNCT", ":")
+        elem_type = self._expect("TYPE").value
+        self._expect("NEWLINE")
+        return ImageDecl(name=name, elem_type=elem_type)
+
+    def _parse_sampler_decl(self) -> SamplerDecl:
+        # `sampler name: vec4` -- a 2D sampled texture; like an image decl (no
+        # array brackets), but sampled through a sampler rather than texel-indexed.
+        self._expect("KEYWORD", "sampler")
+        name = self._expect("IDENT").value
+        self._expect("PUNCT", ":")
+        elem_type = self._expect("TYPE").value
+        # Optional trailing sampler-state clauses: `wrap <mode>` and/or
+        # `filter <mode>`, in any order. `wrap` and `filter` are LOCAL clause names,
+        # not global keywords (so an identifier `wrap`/`filter` elsewhere is
+        # unaffected), matched here by spelling. Each clause may appear at most once.
+        _CLAUSE_WORDS = {
+            "wrap": {"clamp": "clamp_to_edge", "repeat": "repeat"},
+            "filter": {"nearest": "nearest", "linear": "linear"},
+        }
+        chosen: dict[str, str] = {}
+        while self._check("IDENT") and self._peek().value in _CLAUSE_WORDS:
+            clause = self._advance()
+            if clause.value in chosen:
+                raise ParseError(
+                    f"line {clause.line}: duplicate '{clause.value}' clause in sampler declaration")
+            words = _CLAUSE_WORDS[clause.value]
+            mode = self._expect("IDENT")
+            if mode.value not in words:
+                raise ParseError(
+                    f"line {mode.line}: unsupported sampler {clause.value} mode {mode.value!r} "
+                    f"(expected {' or '.join(repr(w) for w in words)})")
+            chosen[clause.value] = words[mode.value]
+        if not self._check("NEWLINE"):
+            extra = self._peek()
+            raise ParseError(
+                f"line {extra.line}: unexpected {extra.value!r} in sampler declaration "
+                f"(expected a 'wrap <mode>' or 'filter <mode>' clause)")
+        self._expect("NEWLINE")
+        return SamplerDecl(name=name, elem_type=elem_type,
+                           wrap=chosen.get("wrap"), filter=chosen.get("filter"))
 
     def _parse_type(self) -> str:
         tok = self._accept("TYPE")
@@ -166,10 +217,18 @@ class Parser:
             else_body = self._parse_block()
         return If(cond=cond, then_body=then_body, else_body=else_body)
 
-    def _parse_for(self) -> ForRange:
+    def _parse_for(self):
         self._expect("KEYWORD", "for")
         var = self._expect("IDENT").value
         self._expect("KEYWORD", "in")
+        if self._accept("KEYWORD", "range2"):
+            self._expect("PUNCT", "(")
+            width = self._parse_expr()
+            self._expect("PUNCT", ",")
+            height = self._parse_expr()
+            self._expect("PUNCT", ")")
+            body = self._parse_block()
+            return ForRange2(var=var, width=width, height=height, body=body)
         self._expect("KEYWORD", "range")
         self._expect("PUNCT", "(")
         count = self._parse_expr()

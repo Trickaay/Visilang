@@ -1,0 +1,69 @@
+# scoreboard -- an end-to-end VisiLang program built on the standard library.
+#
+# Given players, each a record {name, team, score}, it builds a team
+# leaderboard: group the players by team, total and rank the teams, and format a
+# padded table. It uses four stdlib modules together, all resolved from the
+# bundle with no configuration:
+#   std   -> map, sort_by
+#   math  -> sum, max_of
+#   text  -> format, pad_right, pad_left
+#   dict  -> group_by
+#
+# Run it with `visilang run scoreboard.vl`, or import `leaderboard` elsewhere.
+
+from std import map, sort_by
+from math import sum, max_of
+from text import format, pad_right, pad_left
+from dict import group_by
+
+# Field projections, used as function values passed to the stdlib.
+fn score_of(p):
+    return p.score
+
+fn team_of(p):
+    return p.team
+
+# Summarise one team's players into {team, total, best, size}.
+fn summarise(team, players):
+    let scores = map(players, score_of)
+    return {team: team, total: sum(scores), best: max_of(scores), size: len(players)}
+
+# Rank comparator: higher total first.
+fn higher_total(a, b):
+    return a.total > b.total
+
+# Format a single leaderboard row.
+fn row(rank, s):
+    return format(
+        "{}. {}  total {}  best {}  ({} players)",
+        [rank, pad_right(s.team, 7, " "), pad_left(str(s.total), 4, " "), s.best, s.size])
+
+# The leaderboard: one formatted line per team, ranked by total score.
+export fn leaderboard(players):
+    let groups = group_by(players, team_of)
+    let summaries = []
+    for team in map_keys(groups):
+        push(summaries, summarise(team, map_get(groups, team)))
+    let ranked = sort_by(summaries, higher_total)
+    let lines = []
+    let rank = 1
+    for s in ranked:
+        push(lines, row(rank, s))
+        rank = rank + 1
+    return lines
+
+# A sample dataset so the program runs on its own.
+fn sample():
+    return [
+        {name: "Ann", team: "red", score: 7},
+        {name: "Bo", team: "blue", score: 5},
+        {name: "Cy", team: "red", score: 9},
+        {name: "Di", team: "blue", score: 9},
+        {name: "Ed", team: "green", score: 4},
+        {name: "Fi", team: "blue", score: 2}]
+
+fn main():
+    let lines = leaderboard(sample())
+    for line in lines:
+        print(line)
+    return lines

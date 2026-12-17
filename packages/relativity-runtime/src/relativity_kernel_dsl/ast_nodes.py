@@ -22,6 +22,28 @@ class FieldDecl:
 
 
 @dataclass
+class ImageDecl:
+    """`image name: vec4` -- declares a 2D storage image (rgba32f texels),
+    addressed by an ivec2 coordinate rather than a linear array index. Distinct
+    from a FieldDecl both in GLSL (image2D + imageLoad/imageStore) and in how a
+    binder lays it out (its own descriptor-set/texture table)."""
+    name: str
+    elem_type: str  # texel type; only "vec4" (rgba32f) is admitted for now
+
+
+@dataclass
+class SamplerDecl:
+    """`sampler name: vec4` -- declares a 2D sampled texture (rgba32f texels),
+    read through a sampler at a normalized vec2 UV with hardware filtering.
+    Distinct from an ImageDecl: sampled (filtered), never written, and laid out
+    in its own sampler/texture table by a binder."""
+    name: str
+    elem_type: str  # texel type; only "vec4" (rgba32f) is admitted for now
+    wrap: str | None = None  # optional `wrap <mode>` clause; None = default clamp-to-edge
+    filter: str | None = None  # optional `filter <mode>` clause; None = default nearest
+
+
+@dataclass
 class FuncDecl:
     name: str
     params: list[Param]
@@ -42,6 +64,8 @@ class Module:
     fields: list[FieldDecl]
     funcs: list[FuncDecl]
     kernels: list[KernelDecl]
+    images: list = dc_field(default_factory=list)  # list[ImageDecl]
+    samplers: list = dc_field(default_factory=list)  # list[SamplerDecl]
 
 
 # ---- statements ----
@@ -80,6 +104,17 @@ class If:
 class ForRange:
     var: str
     count: object  # expression for the upper bound (exclusive), lower bound is always 0
+    body: list
+
+
+@dataclass
+class ForRange2:
+    # `for xy in range2(w, h):` — a 2D parallel grid dispatch. `var` binds the
+    # invocation coordinate as an ivec2; width/height are the exclusive bounds
+    # (lower bound always 0 on each axis).
+    var: str
+    width: object
+    height: object
     body: list
 
 

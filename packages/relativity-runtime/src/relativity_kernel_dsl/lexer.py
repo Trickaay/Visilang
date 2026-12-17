@@ -14,10 +14,10 @@ import re
 from dataclasses import dataclass
 
 KEYWORDS = {
-    "field", "kernel", "shader", "func", "for", "in", "range", "if", "else",
-    "return", "and", "or", "not", "fold",
+    "field", "kernel", "shader", "func", "for", "in", "range", "range2", "if", "else",
+    "return", "and", "or", "not", "fold", "image", "sampler",
 }
-TYPES = {"f32", "i32", "u32", "vec3", "vec4"}
+TYPES = {"f32", "i32", "u32", "vec3", "vec4", "ivec2"}
 
 # Longest-match-first so e.g. "<<" isn't tokenized as two "<" tokens.
 _OPERATORS = [

@@ -1,0 +1,23 @@
+# summarise - the L1 acceptance application, written in VisiLang.
+# Reads a text file and reports line / non-empty / word / character counts and
+# the longest line. Exercises file I/O (L1.3), collections (L1.2) and modules
+# (L1.4) together. `compute` returns a record of the stats; `main` formats and
+# prints them and returns an exit code (0 = ok).
+
+from textstats import line_count, nonempty_count, char_count, word_count, longest_line
+
+fn compute(path):
+    let lines = read_lines(path)
+    return { lines: line_count(lines), non_empty: nonempty_count(lines), words: word_count(lines), chars: char_count(lines), longest: longest_line(lines) }
+
+fn format_line(label, value):
+    return label + ": " + str(value)
+
+fn main(path):
+    let s = compute(path)
+    print(format_line("lines", s.lines))
+    print(format_line("non_empty", s.non_empty))
+    print(format_line("words", s.words))
+    print(format_line("chars", s.chars))
+    print(format_line("longest_line", s.longest))
+    return 0

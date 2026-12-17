@@ -75,7 +75,7 @@ _IDENTIFIER_PREFIX = "_relativity_user_"
 _TYPE = {
     M.TypeKind.BOOL: "bool", M.TypeKind.I32: "int", M.TypeKind.U32: "uint",
     M.TypeKind.F32: "float", M.TypeKind.VEC2: "vec2", M.TypeKind.VEC3: "vec3",
-    M.TypeKind.VEC4: "vec4", M.TypeKind.VOID: "void",
+    M.TypeKind.VEC4: "vec4", M.TypeKind.IVEC2: "ivec2", M.TypeKind.VOID: "void",
 }
 _FLOAT_FLIP_HELPERS = """\
 uint _relativity_float_flip(float f) {
@@ -86,6 +86,13 @@ uint _relativity_float_flip(float f) {
 float _relativity_float_unflip(uint bits) {
     uint mask = ((bits >> 31) - 1u) | 0x80000000u;
     return uintBitsToFloat(bits ^ mask);
+}
+"""
+
+_WRAP_INDEX_HELPER = """\
+int _relativity_wrap_index(int index, int width) {
+    if (index >= 0) return index % width;
+    return (width - 1) - ((-1 - index) % width);
 }
 """
 
@@ -390,6 +397,65 @@ class DirectBinding:
 
 
 @dataclass(frozen=True, slots=True)
+class DirectImageBinding:
+    """A 2D storage image binding, in its own table (kept separate from the
+    std430 buffer `DirectBinding`s, mirroring how a Vulkan/Metal binder lays
+    sampler/image tables out apart from the buffer table)."""
+    name: str
+    descriptor_set: int   # read-only -> 0, read/write -> 1 (compute convention)
+    binding: int          # per-set slot; 0 for a single image in its set
+    mode: str             # "readonly" | "readwrite"
+    format: str           # "rgba32f"
+    elem_type: str        # "vec4"
+
+    def __post_init__(self) -> None:
+        if type(self) is not DirectImageBinding:
+            raise TypeError("DirectImageBinding subclasses are unsupported")
+        _require_text(self.name, "image binding name")
+        for label, value in (("descriptor set", self.descriptor_set), ("binding", self.binding)):
+            if type(value) is not int or value < 0:
+                raise TypeError(f"image {label} must be an exact nonnegative int")
+        if type(self.mode) is not str or self.mode not in ("readonly", "readwrite"):
+            raise TypeError("image mode must be exact 'readonly' or 'readwrite'")
+        if self.format != "rgba32f":
+            raise ValueError("image format must be exact 'rgba32f'")
+        if self.elem_type != "vec4":
+            raise ValueError("image element type must be exact 'vec4'")
+
+
+@dataclass(frozen=True, slots=True)
+class DirectSamplerBinding:
+    """A 2D sampled-texture binding, in its own table (kept separate from the
+    std430 buffers and the storage-image table, mirroring how a Vulkan/Metal
+    binder lays its sampler table out apart from the others). A sampled texture
+    is always read-only, so there is no access mode to carry."""
+    name: str
+    binding: int          # flat GLSL binding, after the std430 buffers and the UBO
+    format: str           # "rgba32f"
+    elem_type: str        # "vec4"
+    wrap: str = "clamp_to_edge"   # sampler wrap mode; the GLSL text is identical for
+                                  # either mode (wrap is a sampler-object property),
+                                  # so this is metadata the descriptor planner reads.
+    filter: str = "nearest"       # sampler filter mode; like wrap, a sampler-object
+                                  # property that leaves the GLSL text unchanged.
+
+    def __post_init__(self) -> None:
+        if type(self) is not DirectSamplerBinding:
+            raise TypeError("DirectSamplerBinding subclasses are unsupported")
+        _require_text(self.name, "sampler binding name")
+        if type(self.binding) is not int or self.binding < 0:
+            raise TypeError("sampler binding must be an exact nonnegative int")
+        if self.format != "rgba32f":
+            raise ValueError("sampler format must be exact 'rgba32f'")
+        if self.elem_type != "vec4":
+            raise ValueError("sampler element type must be exact 'vec4'")
+        if self.wrap not in M.SAMPLER_WRAP_MODES:
+            raise ValueError("sampler wrap must be an admitted mode")
+        if self.filter not in M.SAMPLER_FILTER_MODES:
+            raise ValueError("sampler filter must be an admitted mode")
+
+
+@dataclass(frozen=True, slots=True)
 class DirectShader:
     name: str
     stage: str
@@ -398,6 +464,8 @@ class DirectShader:
     uniform_params: tuple[DirectUniformParam, ...]
     dispatch_param: str | None = None
     local_size: int = LOCAL_SIZE
+    image_bindings: tuple[DirectImageBinding, ...] = ()
+    sampler_bindings: tuple[DirectSamplerBinding, ...] = ()
 
     def __post_init__(self) -> None:
         if type(self) is not DirectShader:
@@ -411,6 +479,12 @@ class DirectShader:
         if (type(self.uniform_params) is not tuple or
                 any(type(x) is not DirectUniformParam for x in self.uniform_params)):
             raise TypeError("uniform_params must be a tuple of exact DirectUniformParam records")
+        if (type(self.image_bindings) is not tuple or
+                any(type(x) is not DirectImageBinding for x in self.image_bindings)):
+            raise TypeError("image_bindings must be a tuple of exact DirectImageBinding records")
+        if (type(self.sampler_bindings) is not tuple or
+                any(type(x) is not DirectSamplerBinding for x in self.sampler_bindings)):
+            raise TypeError("sampler_bindings must be a tuple of exact DirectSamplerBinding records")
         if type(self.local_size) is not int or self.local_size <= 0:
             raise TypeError("local_size must be an exact positive int")
         if self.dispatch_param is not None:
@@ -471,6 +545,8 @@ def _body_calls(body: tuple[M.Operation, ...]) -> tuple[M.FunctionId, ...]:
             expression(value.base)
         elif isinstance(value, M.Load):
             expression(value.index)
+        elif isinstance(value, M.Sample):
+            expression(value.coordinate)
         elif isinstance(value, M.Call):
             for child in value.arguments: expression(child)
         elif isinstance(value, M.AtomicAdd):
@@ -492,6 +568,56 @@ def _body_calls(body: tuple[M.Operation, ...]) -> tuple[M.FunctionId, ...]:
                     expression(output.value)
     operations(body)
     return tuple(result)
+
+
+def _body_uses_wrap_index(body: tuple[M.Operation, ...]) -> bool:
+    """True if any expression in `body` calls the wrap_index intrinsic, so the
+    backend emits its helper only where it is used (keeping other output byte
+    for byte unchanged)."""
+    found = False
+
+    def expression(value: M.Expression) -> None:
+        nonlocal found
+        if isinstance(value, M.Intrinsic):
+            if value.name == "wrap_index":
+                found = True
+            for child in value.arguments: expression(child)
+        elif isinstance(value, M.Unary):
+            expression(value.operand)
+        elif isinstance(value, M.Binary):
+            expression(value.left); expression(value.right)
+        elif isinstance(value, M.Cast):
+            expression(value.value)
+        elif isinstance(value, M.Construct):
+            for child in value.values: expression(child)
+        elif isinstance(value, M.Swizzle):
+            expression(value.base)
+        elif isinstance(value, M.Load):
+            expression(value.index)
+        elif isinstance(value, M.Sample):
+            expression(value.coordinate)
+        elif isinstance(value, M.Call):
+            for child in value.arguments: expression(child)
+        elif isinstance(value, M.AtomicAdd):
+            expression(value.index); expression(value.value)
+
+    def operations(items: tuple[M.Operation, ...]) -> None:
+        for op in items:
+            if isinstance(op, (M.Let, M.SetLocal, M.Evaluate, M.Return, M.LegacyFold)):
+                expression(op.value)
+            elif isinstance(op, M.Store):
+                expression(op.value); expression(op.index)
+            elif isinstance(op, M.If):
+                expression(op.condition); operations(op.then_body); operations(op.else_body)
+            elif isinstance(op, (M.SerialFor, M.ParallelFor)):
+                expression(op.count); operations(op.body)
+            elif isinstance(op, M.ReduceRegion):
+                expression(op.count)
+                for output in op.outputs:
+                    expression(output.value)
+
+    operations(body)
+    return found
 
 
 def _reachable(entry: M.Entry, functions: dict[M.FunctionId, M.Function]) -> set[M.FunctionId]:
@@ -743,12 +869,23 @@ class _Emitter:
         if isinstance(value, M.Construct):
             return f"{_type_name(value.type)}({', '.join(self.expr(x, indent) for x in value.values)})"
         if isinstance(value, M.Intrinsic):
-            return f"{value.name}({', '.join(self.expr(x, indent) for x in value.arguments)})"
+            arguments = ', '.join(self.expr(x, indent) for x in value.arguments)
+            if value.name == "wrap_index":
+                return f"_relativity_wrap_index({arguments})"
+            if value.name == "atan2":
+                # GLSL's two-argument form is atan(y, x) -- same operand order.
+                return f"atan({arguments})"
+            return f"{value.name}({arguments})"
         if isinstance(value, M.Swizzle):
             return f"{self.expr(value.base, indent)}.{value.components}"
         if isinstance(value, M.Load):
             resource = self.resource_name(value.resource)
+            if self.resources[value.resource].kind is M.ResourceKind.STORAGE_IMAGE:
+                return f"imageLoad({resource}, {self.expr(value.index, indent)})"
             return f"{resource}[{self.expr(value.index, indent)}]"
+        if isinstance(value, M.Sample):
+            # A combined sampler2D read with hardware filtering at a normalized UV.
+            return f"texture({self.resource_name(value.resource)}, {self.expr(value.coordinate, indent)})"
         if isinstance(value, M.Call):
             if value.function in self.inline_ids:
                 return self.inline_call(value, indent)
@@ -838,9 +975,13 @@ class _Emitter:
             # evaluating an indexed target.  expr() can emit inlined helper
             # declarations, so the call order here is observable.
             value = self.expr(op.value, indent)
-            target = f"{resource}[{self.expr(op.index, indent)}]"
-            operator = f" {op.operator} " if op.operator else " = "
-            self.lines.append(f"{indent}{target}{operator}{value};")
+            if self.resources[op.resource].kind is M.ResourceKind.STORAGE_IMAGE:
+                # imageStore writes a whole texel; validation forbids a compound store.
+                self.lines.append(f"{indent}imageStore({resource}, {self.expr(op.index, indent)}, {value});")
+            else:
+                target = f"{resource}[{self.expr(op.index, indent)}]"
+                operator = f" {op.operator} " if op.operator else " = "
+                self.lines.append(f"{indent}{target}{operator}{value};")
         elif isinstance(op, M.Evaluate):
             self.lines.append(f"{indent}{self.expr(op.value, indent)};")
         elif isinstance(op, M.If):
@@ -911,7 +1052,8 @@ def compile_ir_kernel_direct(module: M.IRModule, entry: M.Entry | M.EntryId | st
     """Validate and independently emit one POC0 entry without fallback."""
     if type(module) is not M.IRModule:
         raise TypeError("module must be exact IRModule")
-    if module.capabilities != _SUPPORTED_CAPABILITIES:
+    if module.capabilities not in (_SUPPORTED_CAPABILITIES, M.STORAGE_IMAGE_CAPABILITIES,
+                                   M.SAMPLER2D_CAPABILITIES):
         raise DirectGLSLError("unsupported TypedIR capability profile")
     diagnostics = validate_module(module)
     if diagnostics:
@@ -926,43 +1068,110 @@ def compile_ir_kernel_direct(module: M.IRModule, entry: M.Entry | M.EntryId | st
     emitted_functions = _dependency_order(module, reachable, inline_ids)
     identifiers = _allocate_identifiers(module, selected, emitted_functions)
     modes = {x.resource: x.mode for x in selected.effects}
-    bindings = []
-    for index, rid in enumerate(selected.resource_order):
-        resource = resources[rid]
-        kind = "field" if resource.kind is M.ResourceKind.FIELD else "fold"
-        mode = "readonly" if kind == "field" and modes[rid] is M.AccessMode.READ else "readwrite"
-        identity = None
-        if resource.identity is not None:
-            values = tuple(float(x) for x in resource.identity)
-            identity = values if len(values) > 1 else values[0]
-        bindings.append(DirectBinding(
-            resource.display_name, kind, index, mode, resource.type.element.kind.value,
-            identifiers.get(("block", rid)),
-            resource.combine_operator, identity,
-        ))
-    lines = ["#version 450", ""]
-    if selected.stage is M.Stage.COMPUTE:
-        lines.append(f"layout(local_size_x = {selected.protocol.local_size[0]}) in;")
-    lines.append("")
-    for binding, rid in zip(bindings, selected.resource_order):
-        resource = resources[rid]
-        resource_name = identifiers.get(("resource", rid))
-        if binding.kind == "field":
-            qualifier = "readonly " if binding.mode == "readonly" else ""
-            lines.append(f"layout(std430, binding = {binding.binding}) {qualifier}buffer {binding.struct_name} {{ {_type_name(resource.type.element)} {resource_name}[]; }};")
-        else:
-            fold_member = identifiers.get(("fold_member", rid))
-            lines.append(f"layout(std430, binding = {binding.binding}) buffer {binding.struct_name} {{ uint {fold_member}[{resource.component_count}]; }};")
-    lines.append("")
-    uniforms = tuple(DirectUniformParam(x.display_name, x.type.kind.value) for x in selected.parameters)
-    if uniforms:
-        lines.append(f"layout(binding = {len(bindings)}) uniform UBO {{")
-        for parameter in selected.parameters:
-            lines.append(f"    {_type_name(parameter.type)} {identifiers.get(('symbol', parameter.id))};")
-        lines.extend(("} ubo;", ""))
+    image_ids = [rid for rid in selected.resource_order
+                 if resources[rid].kind is M.ResourceKind.STORAGE_IMAGE]
+    image_bindings: tuple[DirectImageBinding, ...] = ()
+    sampler_bindings: tuple[DirectSamplerBinding, ...] = ()
+    if image_ids:
+        # Storage-image kernels take a dedicated emission path so the std430
+        # buffer path (the `else` below) stays byte-for-byte identical and its
+        # golden output never moves. For now the resource set must be images
+        # only; mixing images with std430 buffers in one kernel is a later brick.
+        if selected.stage is not M.Stage.COMPUTE:
+            raise DirectGLSLError("storage images are only supported in compute shaders")
+        if len(image_ids) != len(selected.resource_order):
+            raise DirectGLSLError("mixing storage images with std430 buffers is not yet supported")
+        bindings = []
+        local = selected.protocol.local_size
+        local_size_decl = (f"layout(local_size_x = {local[0]}, local_size_y = {local[1]}) in;"
+                           if local[1] != 1 else
+                           f"layout(local_size_x = {local[0]}) in;")
+        lines = ["#version 450", "", local_size_decl, ""]
+        image_binding_list = []
+        for rid in selected.resource_order:
+            resource = resources[rid]
+            resource_name = identifiers.get(("resource", rid))
+            # Access splits the image across descriptor sets: read-only -> set 0,
+            # read/write -> set 1 (the convention the Mac binder confirmed), each
+            # at per-set binding 0.
+            mode = "readonly" if modes[rid] is M.AccessMode.READ else "readwrite"
+            descriptor_set = 0 if mode == "readonly" else 1
+            qualifier = "readonly " if mode == "readonly" else ""
+            lines.append(
+                f"layout(set = {descriptor_set}, binding = 0, rgba32f) uniform {qualifier}image2D {resource_name};")
+            image_binding_list.append(DirectImageBinding(
+                resource.display_name, descriptor_set, 0, mode, "rgba32f", "vec4"))
+        image_bindings = tuple(image_binding_list)
+        lines.append("")
+        uniforms = tuple(DirectUniformParam(x.display_name, x.type.kind.value) for x in selected.parameters)
+        if uniforms:
+            # The uniform block takes descriptor set 2 (the compute convention),
+            # clear of the image sets 0/1.
+            lines.append("layout(set = 2, binding = 0) uniform UBO {")
+            for parameter in selected.parameters:
+                lines.append(f"    {_type_name(parameter.type)} {identifiers.get(('symbol', parameter.id))};")
+            lines.extend(("} ubo;", ""))
+    else:
+        # Sampled textures share this path with std430 buffers (a sampler kernel
+        # reads a texture and writes a buffer). They are split out into their own
+        # table so the buffer bindings stay the contiguous 0..M-1 space the std430
+        # path and the P2c descriptor projection depend on; the samplers continue
+        # the flat numbering after the buffers, keeping every buffer-only kernel's
+        # GLSL byte-for-byte identical.
+        buffer_rids = [rid for rid in selected.resource_order
+                       if resources[rid].kind is not M.ResourceKind.SAMPLED_TEXTURE]
+        sampler_rids = [rid for rid in selected.resource_order
+                        if resources[rid].kind is M.ResourceKind.SAMPLED_TEXTURE]
+        bindings = []
+        for index, rid in enumerate(buffer_rids):
+            resource = resources[rid]
+            kind = "field" if resource.kind is M.ResourceKind.FIELD else "fold"
+            mode = "readonly" if kind == "field" and modes[rid] is M.AccessMode.READ else "readwrite"
+            identity = None
+            if resource.identity is not None:
+                values = tuple(float(x) for x in resource.identity)
+                identity = values if len(values) > 1 else values[0]
+            bindings.append(DirectBinding(
+                resource.display_name, kind, index, mode, resource.type.element.kind.value,
+                identifiers.get(("block", rid)),
+                resource.combine_operator, identity,
+            ))
+        lines = ["#version 450", ""]
+        if selected.stage is M.Stage.COMPUTE:
+            lines.append(f"layout(local_size_x = {selected.protocol.local_size[0]}) in;")
+        lines.append("")
+        for binding, rid in zip(bindings, buffer_rids):
+            resource = resources[rid]
+            resource_name = identifiers.get(("resource", rid))
+            if binding.kind == "field":
+                qualifier = "readonly " if binding.mode == "readonly" else ""
+                lines.append(f"layout(std430, binding = {binding.binding}) {qualifier}buffer {binding.struct_name} {{ {_type_name(resource.type.element)} {resource_name}[]; }};")
+            else:
+                fold_member = identifiers.get(("fold_member", rid))
+                lines.append(f"layout(std430, binding = {binding.binding}) buffer {binding.struct_name} {{ uint {fold_member}[{resource.component_count}]; }};")
+        sampler_binding_list = []
+        for offset, rid in enumerate(sampler_rids):
+            binding_index = len(bindings) + offset
+            resource_name = identifiers.get(("resource", rid))
+            lines.append(f"layout(binding = {binding_index}) uniform sampler2D {resource_name};")
+            sampler_binding_list.append(DirectSamplerBinding(
+                resources[rid].display_name, binding_index, "rgba32f", "vec4",
+                resources[rid].sampler_wrap or "clamp_to_edge",
+                resources[rid].sampler_filter or "nearest"))
+        sampler_bindings = tuple(sampler_binding_list)
+        lines.append("")
+        uniforms = tuple(DirectUniformParam(x.display_name, x.type.kind.value) for x in selected.parameters)
+        if uniforms:
+            lines.append(f"layout(binding = {len(bindings) + len(sampler_bindings)}) uniform UBO {{")
+            for parameter in selected.parameters:
+                lines.append(f"    {_type_name(parameter.type)} {identifiers.get(('symbol', parameter.id))};")
+            lines.extend(("} ubo;", ""))
     if any(resources[x].kind is M.ResourceKind.LEGACY_FOLD and resources[x].combine_operator in ("min", "max")
            for x in selected.resource_order):
         lines.append(_FLOAT_FLIP_HELPERS)
+    if (_body_uses_wrap_index(selected.body) or
+            any(_body_uses_wrap_index(fn.body) for fn in emitted_functions)):
+        lines.append(_WRAP_INDEX_HELPER)
     for function in emitted_functions:
         emitter = _Emitter(module, selected, inline_ids, identifiers, entry_context=False)
         params = ", ".join(
@@ -978,8 +1187,16 @@ def compile_ir_kernel_direct(module: M.IRModule, entry: M.Entry | M.EntryId | st
         if type(outer) is not M.ParallelFor:
             raise DirectGLSLError("compute protocol lacks leading ParallelFor")
         index_name = identifiers.get(("symbol", outer.index.id))
-        lines.extend(("void main() {", f"    uint {index_name} = gl_GlobalInvocationID.x;",
-                      f"    if ({index_name} >= uint({emitter.expr(outer.count)})) return;"))
+        if outer.index.kind is M.SymbolKind.GRID_INDEX:
+            # 2D grid dispatch: the invocation coordinate is an ivec2, bounded
+            # on each axis by its dispatch parameter.
+            height = f"ubo.{identifiers.get(('symbol', selected.protocol.dispatch_symbol_y))}"
+            lines.extend(("void main() {",
+                          f"    ivec2 {index_name} = ivec2(gl_GlobalInvocationID.xy);",
+                          f"    if ({index_name}.x >= {emitter.expr(outer.count)} || {index_name}.y >= {height}) return;"))
+        else:
+            lines.extend(("void main() {", f"    uint {index_name} = gl_GlobalInvocationID.x;",
+                          f"    if ({index_name} >= uint({emitter.expr(outer.count)})) return;"))
         emitter.body(outer.body, "    ")
         for op in selected.body[1:]: emitter.op(op, "    ")
         lines.extend(emitter.lines); lines.append("}")
@@ -996,7 +1213,8 @@ def compile_ir_kernel_direct(module: M.IRModule, entry: M.Entry | M.EntryId | st
         lines.extend((f"    FragColor = vec4({identifiers.get(('symbol', protocol.out_color.id))}, 1.0);", "}"))
         dispatch = None
     return DirectShader(selected.display_name, selected.stage.value, "\n".join(lines), tuple(bindings),
-                        uniforms, dispatch, selected.protocol.local_size[0] if isinstance(selected.protocol, M.ComputeProtocol) else LOCAL_SIZE)
+                        uniforms, dispatch, selected.protocol.local_size[0] if isinstance(selected.protocol, M.ComputeProtocol) else LOCAL_SIZE,
+                        image_bindings, sampler_bindings)
 
 
 def compile_reduce_ir_kernel_direct(module: M.IRModule,

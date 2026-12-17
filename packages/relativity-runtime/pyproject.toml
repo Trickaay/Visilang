@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "relativity-kernel-dsl"
-version = "0.1.0a18"
+version = "0.1.0a18+planetary.1"
 description = "Relativity numerical DSL and Python agent integration preview"
 readme = "README.md"
 requires-python = ">=3.12"

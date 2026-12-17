@@ -6,13 +6,14 @@ import math
 import re
 
 from . import _ir_model as M
+from . import _planetary_math_v1 as planetary_math
 
 _ID_RE = {M.ResourceId: re.compile(r"r(\d+)\Z"), M.FunctionId: re.compile(r"f(\d+)\Z"),
           M.EntryId: re.compile(r"e(\d+)\Z"), M.SymbolId: re.compile(r"s(\d+)\Z"),
           M.NodeId: re.compile(r"n(\d+)\Z"), M.ScopeId: re.compile(r"q(\d+)\Z")}
 _RECORDS = tuple(x for x in vars(M).values() if isinstance(x, type) and dataclasses.is_dataclass(x))
 _EXPR = (M.Constant, M.ValueRef, M.Unary, M.Binary, M.Cast, M.Construct, M.Intrinsic,
-         M.Swizzle, M.Load, M.Call, M.AtomicAdd)
+         M.Swizzle, M.Load, M.Sample, M.Call, M.AtomicAdd)
 _OP = (M.Let, M.SetLocal, M.Store, M.Evaluate, M.If, M.SerialFor, M.ParallelFor, M.Return,
        M.LegacyFold, M.ReduceRegion, M.ScanRegion, M.CompactRegion)
 _ENUMS = (M.OriginKind, M.TypeKind, M.ResourceKind, M.AccessMode, M.Stage, M.SymbolKind,
@@ -25,6 +26,27 @@ _FLOAT = (M.F32, M.VEC2, M.VEC3, M.VEC4)
 _NUMERIC = _INTEGRAL + _FLOAT
 _VECTOR_WIDTH = {M.VEC2: 2, M.VEC3: 3, M.VEC4: 4}
 _COMPOUND = {"+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}
+
+_TYPE_NAME = {M.I32: "i32", M.U32: "u32", M.F32: "f32",
+              M.VEC2: "vec2", M.VEC3: "vec3", M.VEC4: "vec4", M.BOOL: "bool"}
+
+
+def _binary_mismatch_detail(operator, left, right):
+    """A specific IR056 message: name the operator, both operand types and a
+    safe remedy. Generic cases still report the incompatible operand types; the
+    mixed-integral case (e.g. u32 % i32 from a parallel index and a signed
+    width) also suggests an explicit cast and, for %, the wrap_index helper."""
+    left_name = _TYPE_NAME.get(left, "?")
+    right_name = _TYPE_NAME.get(right, "?")
+    message = (f"operator '{operator}' has incompatible operand types "
+               f"{left_name} (left) and {right_name} (right)")
+    if left in _INTEGRAL and right in _INTEGRAL and left != right:
+        message += (f"; insert an explicit cast so both are {right_name}, "
+                    f"e.g. {right_name}(<left>) {operator} <right>, when the "
+                    f"value is in range")
+        if operator == "%":
+            message += "; for longitude wrapping use wrap_index(index, width)"
+    return message
 
 
 def _canonical_f32(text):
@@ -79,6 +101,8 @@ def _unary_result(operator, operand):
 
 def _intrinsic_result(name, args):
     types = tuple(x.type for x in args)
+    if name in planetary_math.NAMES:
+        return planetary_math.result_type(name, types)
     if name in {"min", "max"} and len(types) == 2:
         a, b = types
         if a == b and a in _NUMERIC:
@@ -102,6 +126,10 @@ def _intrinsic_result(name, args):
     elif name == "cross" and types == (M.VEC3, M.VEC3):
         return M.VEC3
     elif name == "findMSB" and len(types) == 1 and types[0] in _INTEGRAL:
+        return M.I32
+    elif name == "wrap_index" and types == (M.I32, M.I32):
+        # wrap_index(index: i32, width: i32) -> i32: the unique column in
+        # [0, width) for a signed index, with INT_MIN handled in lowering.
         return M.I32
     return None
 
@@ -140,7 +168,9 @@ class _Validator:
         if self.module.capabilities not in (("poc0", "legacy_fold"),
                                             ("poc0", "reduce_region_unordered_v1"),
                                             ("poc0", "scan_region_u32_add_v1"),
-                                            ("poc0", "compact_region_u32_nonzero_v1")):
+                                            ("poc0", "compact_region_u32_nonzero_v1"),
+                                            M.STORAGE_IMAGE_CAPABILITIES,
+                                            M.SAMPLER2D_CAPABILITIES):
             self.error("IR006", "unsupported TypedIR capability set")
         if not self.safe_source_id(self.module.source_id):
             self.error("IR007", "unstable module source_id")
@@ -154,6 +184,34 @@ class _Validator:
         self.functions = {x.id: x for x in self.module.functions}
         self.scopes = {x.id: x for x in self.module.scopes}
         for resource in self.module.resources:
+            # Wrap and filter modes belong only to a sampled texture; any other
+            # resource that carries one is malformed. The sampler gate below checks
+            # the values.
+            if (resource.kind is not M.ResourceKind.SAMPLED_TEXTURE
+                    and (resource.sampler_wrap is not None or resource.sampler_filter is not None)):
+                self.error("IR097", f"non-sampler resource {resource.display_name} carries a sampler mode")
+            if resource.kind is M.ResourceKind.STORAGE_IMAGE:
+                # A storage image lives only under its own capability and carries
+                # none of the buffer/fold/reduction metadata.
+                if (self.module.capabilities != M.STORAGE_IMAGE_CAPABILITIES or
+                        resource.type.kind is not M.TypeKind.IMAGE2D or resource.type.element != M.VEC4 or
+                        resource.type.rank is not None or resource.host_initialized or
+                        any(x is not None for x in (resource.combine_operator, resource.identity,
+                                                    resource.component_count))):
+                    self.error("IR092", f"invalid storage image resource for {resource.display_name}")
+                continue
+            if resource.kind is M.ResourceKind.SAMPLED_TEXTURE:
+                # A sampled texture lives only under its own capability and, like a
+                # storage image, carries none of the buffer/fold/reduction metadata.
+                if (self.module.capabilities != M.SAMPLER2D_CAPABILITIES or
+                        resource.type.kind is not M.TypeKind.TEXTURE2D or resource.type.element != M.VEC4 or
+                        resource.type.rank is not None or resource.host_initialized or
+                        resource.sampler_wrap not in (None, *M.SAMPLER_WRAP_MODES) or
+                        resource.sampler_filter not in (None, *M.SAMPLER_FILTER_MODES) or
+                        any(x is not None for x in (resource.combine_operator, resource.identity,
+                                                    resource.component_count))):
+                    self.error("IR095", f"invalid sampled texture resource for {resource.display_name}")
+                continue
             if resource.type.kind is not M.TypeKind.BUFFER or resource.type.rank != 1 or resource.type.element is None or resource.type.element.kind in (M.TypeKind.VOID, M.TypeKind.BOOL, M.TypeKind.BUFFER):
                 self.error("IR023", f"invalid POC0 resource type for {resource.display_name}")
             if resource.kind is M.ResourceKind.FIELD:
@@ -195,6 +253,19 @@ class _Validator:
                                 (M.ReduceRegion if reduce_profile else M.ParallelFor)))
                 if type(entry.protocol) is not M.ComputeProtocol or not entry.body or type(entry.body[0]) is not expected_op or len(entry.body) != 1:
                     self.error("IR070", "compute entry requires ComputeProtocol and leading ParallelFor")
+                elif entry.protocol.dispatch_symbol_y is not None:
+                    # 2D grid dispatch (a `range2` storage-image kernel): both
+                    # dimensions must be parameters, local size (8,8,1), under
+                    # the storage-image capability. 1D kernels never reach here.
+                    params = {x.id for x in entry.parameters}
+                    expected_x = entry.body[0].count.symbol if isinstance(entry.body[0].count, M.ValueRef) else None
+                    if self.module.capabilities != M.STORAGE_IMAGE_CAPABILITIES:
+                        self.error("IR071", "2D grid dispatch requires the storage-image capability")
+                    elif entry.protocol.local_size != (8, 8, 1):
+                        self.error("IR071", "image grid dispatch local size must be (8,8,1)")
+                    elif (entry.protocol.dispatch_symbol != expected_x or expected_x not in params
+                          or entry.protocol.dispatch_symbol_y not in params):
+                        self.error("IR074", "stale compute dispatch symbol")
                 elif entry.protocol.local_size != (64, 1, 1):
                     self.error("IR071", "POC0 compute local size must be (64,1,1)")
                 else:
@@ -259,6 +330,12 @@ class _Validator:
                 if value.kind is M.TypeKind.BUFFER:
                     if value.rank != 1 or type(value.element) is not M.IRType or value.element.kind is M.TypeKind.BUFFER:
                         self.error("IR009", f"invalid buffer type at {path}")
+                elif value.kind is M.TypeKind.IMAGE2D:
+                    if value.rank is not None or type(value.element) is not M.IRType or value.element.kind is not M.TypeKind.VEC4:
+                        self.error("IR009", f"invalid image type at {path}")
+                elif value.kind is M.TypeKind.TEXTURE2D:
+                    if value.rank is not None or type(value.element) is not M.IRType or value.element.kind is not M.TypeKind.VEC4:
+                        self.error("IR009", f"invalid texture type at {path}")
                 elif value.element is not None or value.rank is not None:
                     self.error("IR009", f"invalid scalar/vector type at {path}")
             identity = id(value)
@@ -485,7 +562,13 @@ class _Validator:
             elif isinstance(op, M.Store):
                 self.validate_expr(op.index, expected_scope, local); self.validate_expr(op.value, expected_scope, local)
                 resource = self.resources.get(op.resource)
-                if resource is None or resource.kind is not M.ResourceKind.FIELD: self.error("IR036", "invalid store resource", op.id)
+                if resource is not None and resource.kind is M.ResourceKind.STORAGE_IMAGE:
+                    # An image store writes a whole vec4 texel at an ivec2 coordinate;
+                    # a compound (+=) store to an image is not representable.
+                    if (op.index.type is not M.IVEC2 or op.operator is not None or
+                            op.value.type != M.VEC4 or resource.type.element != op.value.type):
+                        self.error("IR094", "image store index/operator/value mismatch", op.id)
+                elif resource is None or resource.kind is not M.ResourceKind.FIELD: self.error("IR036", "invalid store resource", op.id)
                 elif op.index.type not in _INTEGRAL or (op.operator is None and resource.type.element != op.value.type) or (
                         op.operator is not None and (op.operator not in _COMPOUND or
                         _binary_result(op.operator.removesuffix("="), resource.type.element, op.value.type) != resource.type.element)):
@@ -509,9 +592,15 @@ class _Validator:
                 if self.scopes.get(op.body_scope, None) is None or self.scopes[op.body_scope].parent != expected_scope: self.error("IR042", "bad loop scope", op.id)
                 if type(op) is M.ParallelFor and in_parallel: self.error("IR043", "nested ParallelFor unsupported", op.id)
                 child = dict(local); self.add_symbol(op.index, child)
-                expected_ty = M.U32 if type(op) is M.ParallelFor else M.I32
+                if type(op) is M.ParallelFor and op.index.kind is M.SymbolKind.GRID_INDEX:
+                    if self.module.capabilities != M.STORAGE_IMAGE_CAPABILITIES:
+                        self.error("IR044", "grid index requires the storage-image capability", op.id)
+                    expected_ty, expected_kind = M.IVEC2, M.SymbolKind.GRID_INDEX
+                else:
+                    expected_ty = M.U32 if type(op) is M.ParallelFor else M.I32
+                    expected_kind = M.SymbolKind.LOOP_INDEX
                 if (op.index.scope != op.body_scope or op.index.type != expected_ty or
-                        op.index.kind is not M.SymbolKind.LOOP_INDEX): self.error("IR044", "bad loop index", op.id)
+                        op.index.kind is not expected_kind): self.error("IR044", "bad loop index", op.id)
                 self.validate_body(op.body, op.body_scope, child, in_parallel or type(op) is M.ParallelFor)
             elif isinstance(op, M.ReduceRegion):
                 self.validate_expr(op.count, expected_scope, local)
@@ -812,8 +901,21 @@ class _Validator:
             elif sym.type != expr.type: self.error("IR052", "reference type mismatch", expr.id)
         elif isinstance(expr, M.Load):
             resource = self.resources.get(expr.resource)
-            if (resource is None or resource.kind is not M.ResourceKind.FIELD or resource.type.element != expr.type or
+            if resource is not None and resource.kind is M.ResourceKind.STORAGE_IMAGE:
+                # An image load reads a whole vec4 texel at an ivec2 coordinate.
+                if (resource.type.element != expr.type or expr.type != M.VEC4 or
+                        expr.index.type is not M.IVEC2):
+                    self.error("IR093", "image load resource/index/type mismatch", expr.id)
+            elif (resource is None or resource.kind is not M.ResourceKind.FIELD or resource.type.element != expr.type or
                     expr.index.type not in _INTEGRAL): self.error("IR053", "load resource/index/type mismatch", expr.id)
+        elif isinstance(expr, M.Sample):
+            # A sample reads a sampled texture at a normalized vec2 UV and yields a
+            # filtered vec4 texel.
+            resource = self.resources.get(expr.resource)
+            if (resource is None or resource.kind is not M.ResourceKind.SAMPLED_TEXTURE or
+                    resource.type.element != expr.type or expr.type != M.VEC4 or
+                    expr.coordinate.type != M.VEC2):
+                self.error("IR096", "sample resource/coordinate/type mismatch", expr.id)
         elif isinstance(expr, M.Call):
             fn = self.functions.get(expr.function)
             if fn is None or fn.return_type != expr.type or tuple(x.type for x in fn.parameters) != tuple(x.type for x in expr.arguments):
@@ -827,18 +929,34 @@ class _Validator:
             inferred = _unary_result(expr.operator, expr.operand.type)
         elif isinstance(expr, M.Binary):
             inferred = _binary_result(expr.operator, expr.left.type, expr.right.type)
+            if inferred is None:
+                self.error("IR056", _binary_mismatch_detail(
+                    expr.operator, expr.left.type, expr.right.type), expr.id)
+                inferred = expr.type   # reported in detail above; skip the generic report
         elif isinstance(expr, M.Cast):
             if expr.type not in (M.F32, M.I32, M.U32) or expr.value.type not in (M.F32, M.I32, M.U32):
                 self.error("IR057", "unsupported cast source/target", expr.id)
         elif isinstance(expr, M.Construct):
-            width = _VECTOR_WIDTH.get(expr.type)
-            lanes = tuple(1 if x.type == M.F32 else _VECTOR_WIDTH.get(x.type) for x in expr.values)
-            valid = width is not None and all(x is not None for x in lanes) and (
-                len(expr.values) == 1 and expr.values[0].type == M.F32 or sum(lanes) == width)
+            if expr.type is M.IVEC2:
+                # An integer 2-vector image coordinate: exactly two i32 lanes.
+                valid = len(expr.values) == 2 and all(x.type == M.I32 for x in expr.values)
+            else:
+                width = _VECTOR_WIDTH.get(expr.type)
+                lanes = tuple(1 if x.type == M.F32 else _VECTOR_WIDTH.get(x.type) for x in expr.values)
+                valid = width is not None and all(x is not None for x in lanes) and (
+                    len(expr.values) == 1 and expr.values[0].type == M.F32 or sum(lanes) == width)
             if not valid: self.error("IR058", "invalid vector construction", expr.id)
         elif isinstance(expr, M.Intrinsic):
             inferred = _intrinsic_result(expr.name, expr.arguments)
             if inferred is None: self.error("IR059", "unsupported intrinsic signature", expr.id)
+            elif expr.name == "wrap_index":
+                width = expr.arguments[1]
+                if isinstance(width, M.Constant) and width.type in _INTEGRAL:
+                    try:
+                        if int(width.literal, 10) <= 0:
+                            self.error("IR091", "wrap_index width literal must be positive", expr.id)
+                    except (ValueError, OverflowError):
+                        pass   # a malformed literal is already reported as IR050
         elif isinstance(expr, M.Swizzle):
             width = _VECTOR_WIDTH.get(expr.base.type)
             valid = (width is not None and 1 <= len(expr.components) <= 4 and
@@ -855,13 +973,14 @@ class _Validator:
         if isinstance(expr, M.Intrinsic): return expr.arguments
         if isinstance(expr, M.Swizzle): return (expr.base,)
         if isinstance(expr, M.Load): return (expr.index,)
+        if isinstance(expr, M.Sample): return (expr.coordinate,)
         if isinstance(expr, M.Call): return expr.arguments
         if isinstance(expr, M.AtomicAdd): return (expr.index, expr.value)
         return ()
 
     def expr_effects(self, expr, visiting):
         groups = [self.expr_effects(x, visiting) for x in self.expr_children(expr)]
-        if isinstance(expr, M.Load): groups.insert(0, (M.Effect(expr.resource, M.AccessMode.READ),))
+        if isinstance(expr, (M.Load, M.Sample)): groups.insert(0, (M.Effect(expr.resource, M.AccessMode.READ),))
         elif isinstance(expr, M.AtomicAdd): groups.insert(0, (M.Effect(expr.resource, M.AccessMode.READWRITE),))
         elif isinstance(expr, M.Call) and expr.function in self.functions and expr.function not in visiting:
             groups.append(self.body_effects(self.functions[expr.function].body, visiting | {expr.function}))

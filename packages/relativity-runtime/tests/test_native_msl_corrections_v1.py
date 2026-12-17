@@ -329,35 +329,40 @@ def test_h5_transitive_diamond_helper_provenance_remains_invocation_indexed():
 
 @pytest.mark.parametrize(("index_expression", "call"), (("i & 0u", "bad(i)"), ("i", "bad(foreign)")))
 def test_h5_noninjective_or_foreign_helper_indices_fail_race_proof(index_expression, call):
+    # P2b permits non-invocation reads of read-only resources, so to keep exercising the
+    # provenance rejection the read here targets `out`, which is also written -- a
+    # non-injective (i & 0u) or foreign-parameter index into a written resource is still
+    # a read-after-write race and is still refused.
     source = (
-        "field src: u32[]\nfield out: u32[]\n"
-        f"func bad(i: u32) -> u32:\n    return src[{index_expression}]\n"
+        "field out: u32[]\n"
+        f"func bad(i: u32) -> u32:\n    return out[{index_expression}]\n"
         "kernel k(n: i32, foreign: u32):\n"
         f"    for i in range(n):\n        out[i] = {call}\n"
     )
     module = _lower(source)
     entry = module.entries[0]
     by_name = {resource.display_name: resource.id for resource in module.resources}
-    with pytest.raises(TypedIRInterpreterErrorV1, match="non-invocation load index"):
+    with pytest.raises(TypedIRInterpreterErrorV1, match="non-invocation read of a written resource"):
         execute_typed_ir_entry_v1(module, entry.id, (1, 0),
-                                  ((by_name["src"], struct.pack("<I", 9)),
-                                   (by_name["out"], struct.pack("<I", 0))))
+                                  ((by_name["out"], struct.pack("<I", 0)),))
 
 
 def test_h5_conditional_noninjective_reassignment_cannot_retain_invocation_provenance():
+    # As above (P2b): the read targets `out`, which is written, so the conditional
+    # reassignment that may set j = 0u loses invocation provenance and the read of a
+    # written resource at that non-invocation index is still refused.
     module = _lower(
-        "field src: u32[]\nfield out: u32[]\n"
-        "func read_at(i: u32) -> u32:\n    return src[i]\n"
+        "field out: u32[]\n"
+        "func read_at(i: u32) -> u32:\n    return out[i]\n"
         "kernel k(n: i32, choose_zero: bool):\n    for i in range(n):\n"
         "        j = i\n        if choose_zero:\n            j = 0u\n"
         "        out[i] = read_at(j)\n"
     )
     entry = module.entries[0]
     by_name = {resource.display_name: resource.id for resource in module.resources}
-    with pytest.raises(TypedIRInterpreterErrorV1, match="non-invocation load index"):
+    with pytest.raises(TypedIRInterpreterErrorV1, match="non-invocation read of a written resource"):
         execute_typed_ir_entry_v1(module, entry.id, (1, False),
-                                  ((by_name["src"], struct.pack("<I", 9)),
-                                   (by_name["out"], struct.pack("<I", 0))))
+                                  ((by_name["out"], struct.pack("<I", 0)),))
 
 
 def test_h5_invocation_and_serial_budgets_fail_before_materialization_or_looping():

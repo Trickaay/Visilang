@@ -28,17 +28,18 @@ tagged, or given a DOI.
 - ◑ Full test suite (`tests/`, needs `pytest`) — run in the release env; `quickstart.py` already PASSES here.
 
 **Relativity runtime (`packages/relativity-runtime/`)**
-- ✓ Scrubbed public subset staged as derived rev `0.1.0a18-public2` (tree `4fcf1c1b…`, supersedes
-  `public1` `67e33c5f…`); Apache-2.0 + NOTICE; personal path removed from legacy-oracle evidence;
-  fresh leakage scan 2026-12-10 found no personal paths or internal names; no trained weights.
-  Provenance, re-bound hashes and known failures in `PROVENANCE_AND_SCRUB.md`.
+- ✓ Scrubbed public subset staged as derived rev `0.1.0a19-public3` (tree `cc67953a…`, 837 files;
+  supersedes `public2` `4fcf1c1b…`), refreshed from compiler checkpoint `949b7187…` — adds the
+  sampler2D/image2D kernel work, three versioned example fixtures and the standalone VisiLang
+  language; Apache-2.0 + NOTICE; fresh leakage scan 2026-12-17 clean (no personal paths, names or
+  keys); no trained weights. Provenance and known failures in `PROVENANCE_AND_SCRUB.md`.
 - ☐ **Owner decision — known test failures in the public subset** (`PROVENANCE_AND_SCRUB.md` §3–4):
   pre-existing protected-hash drift inherited from source `4209c693…` (layout-ir, poc0, native-msl)
   and three core-gate tests that need excluded internal gate records. Ship as documented known
   failures, ship redacted gate records, or remove those gates in a further revision.
 - ◑ **Fresh component verification in the release environment** — the GPU/SDL3/`glslangValidator`
   native suite is **not runnable** on the Windows staging host. Record a fresh PASS on the
-  `4fcf1c1b…` tree; do **not** copy a historical label forward. To run the live legacy-oracle
+  `cc67953a…` tree; do **not** copy a historical label forward. To run the live legacy-oracle
   tests, set `RELATIVITY_LEGACY_FRAME_GRAPH` to the oracle file; otherwise they skip.
 - ☐ Record the derived identity in the release notes/manifest when tagging (it is **not** the source
   `4209c693…`).

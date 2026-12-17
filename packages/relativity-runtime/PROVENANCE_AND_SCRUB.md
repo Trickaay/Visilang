@@ -8,11 +8,11 @@ not a relabelling of the source.
 
 | Role | Value |
 |---|---|
-| Public derived revision | `0.1.0a18-public2` |
-| Derived tree digest | `4fcf1c1bbb444f69c3388c8613a99f1f77db5f2c9215be74beb999b828cbab02` |
-| Content file count | 761 (see `COMPONENT_SHA256SUMS.txt`) |
-| Previous derived revision | `0.1.0a18-public1`, tree `67e33c5f929c80a541f3979f7ae8498792f47c73b18dcbba78bee197a6af2788` (761 files), superseded |
-| Source | `relativity-kernel-dsl 0.1.0a18`, archive SHA-256 `4209c6930fe291f2006b05625e750b7669c6116fc47b243dabde70e8ad3942ca` (not redistributed) |
+| Public derived revision | `0.1.0a19-public3` |
+| Derived tree digest | `cc67953a034c6a4d17cbfd4f4d9e28aa33404ee158ec02b79dc308d2280c0d8b` |
+| Content file count | 837 (see `COMPONENT_SHA256SUMS.txt`) |
+| Previous derived revision | `0.1.0a18-public2`, tree `4fcf1c1bbb444f69c3388c8613a99f1f77db5f2c9215be74beb999b828cbab02` (761 files), superseded (itself superseded `public1` `67e33c5f929c80a541f3979f7ae8498792f47c73b18dcbba78bee197a6af2788`) |
+| Source | `relativity-kernel-dsl` pipeline checkpoint `visilang-pipeline-lead-2026-12-12-r1r2`, delivery_digest `949b7187819fbd1c0c9033456bb989239eee017fbfd8bd7521c3730ab6f61724` (not redistributed); supersedes the earlier `0.1.0a18` archive source `4209c6930fe291f2006b05625e750b7669c6116fc47b243dabde70e8ad3942ca` |
 
 The derived tree digest is the SHA-256 of `COMPONENT_SHA256SUMS.txt`, which lists `path\nsha256\n`
 for every **content** file in this package, sorted by path (from `public2`: Python code-point order of the POSIX relative path; the `public1` listing used an unrecorded order), excluding the two provenance-metadata
@@ -120,3 +120,49 @@ redacted gate records or removes the gates with a further revision.
 **Verification of `public2`** is recorded in the release environment, not here. On the
 preparation host: no new pin failures relative to `public1` (all `{path, sha256, size}` golden
 entries re-checked); `compileall` syntax check; leakage re-scan (see `release/RELEASE_MANIFEST.md`).
+
+## Revision `0.1.0a19-public3` (2026-12-17, owner-approved)
+
+Owner-approved refresh of the public subset from the **current canonical compiler lineage**.
+The `public1`/`public2` subsets were cut from the older `0.1.0a18` archive (`4209c693…`); this
+revision is derived instead from the reviewed pipeline checkpoint
+`visilang-pipeline-lead-2026-12-12-r1r2` (delivery_digest `949b7187…`), which carries every
+`public2` scrub operation already (Apache-2.0 + `NOTICE` present, `feature_vector_transport.py`
+public rename in place, `test_lpb_fmm_tracer.py` removed, no `experiments/` dir, no
+`docs/worklog`, legacy-oracle named by the neutral `private-legacy-source/...` label). The source
+is not redistributed.
+
+**Net content change: 761 → 837 files (+76).** Two tracks were folded in:
+
+1. **Kernel-DSL additions** (sampler2D and storage-image2D work): selectable sampler `wrap` and
+   `filter` modes, the sampler descriptor table, 2-D storage-image codegen/dispatch/execution, the
+   `_planetary_math_v1.py` finite-binary32 intrinsic profile and `resource_set_layout_v1.py`, plus
+   three **versioned, self-reproducing example fixtures** under `tests/fixtures/`
+   (`dependency-example-v1.json`, `typed-check-example-v1.json`, `rc1-language-check-example-v1.json`)
+   and their regenerating tests. These match the kernel candidate manifest exactly.
+2. **The standalone VisiLang general-purpose language** (`program.py` + `program_{lexer,parser,ast,
+   types,interp,stdlib,modules,io,cli,errors}.py`, the `visilang_tool.py` build/run tool, example
+   `.vl` apps under `apps/` and `src/.../apps/summariser/`, a `packaging/` console-scripts proposal)
+   with its **28 `test_program_*` suites** and the app tests. This is a bounded interpreter +
+   static-type layer + small stdlib written over the same package; it ships as source + tests.
+
+**Excluded from the public subset (internal accounting / candidate-process artifacts, not
+deliverables):** `CANDIDATE_SHA256SUMS.json`, `BASELINE_COMPONENT_SHA256SUMS.txt`,
+`CANDIDATE_PROGRAM_PROFILE_V1_SHA256.json`, `PLANETARY-CANDIDATE.md`, and the un-wired orphan
+`src/relativity_kernel_dsl/_ir_load_v1.py` (imported by nothing). The three showcase `media/*.gif`
+files are preserved unchanged from `public2` (they are excluded from the dev checkpoint but are
+part of the published component).
+
+**Known failures: unchanged policy.** The pre-existing protected-hash drift inherited from the
+source and the core-gate tests that need the excluded `docs/worklog/` gate records (§3–4 above) are
+carried forward **as documented known failures** — no gates removed, no redacted records added, no
+hashes re-pinned. They are to be recorded fresh in the release environment.
+
+**Checks on this host (not release evidence):** all **837/837** files hash-verified against the
+source candidate manifests during materialization; the new derived tree digest
+`cc67953a034c6a4d17cbfd4f4d9e28aa33404ee158ec02b79dc308d2280c0d8b` reproduces from the regenerated
+`COMPONENT_SHA256SUMS.txt`; `python -I -m compileall` over `src`/`tests`: **PASS**; personal-term
+leakage scan on the final tree: **clean** (no personal email, filesystem paths, keys or tokens).
+The GPU / SDL3 / `glslangValidator` native suite and the full `pytest` run are **not** runnable on
+the Windows staging host and must be recorded fresh in the release environment on this exact tree.
+`public2` is preserved as a private snapshot for audit.

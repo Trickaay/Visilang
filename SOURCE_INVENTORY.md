@@ -16,9 +16,10 @@ remaining owner steps see [`README.md`](README.md).
   (`da30166c…`) is **never edited**. Any change is a new component revision, never a relabelled
   artifact.
 - **Derived-tree identity:** the Relativity subset is pinned by
-  `packages/relativity-runtime/COMPONENT_SHA256SUMS.txt` (761 listed files). **Any** edit inside
+  `packages/relativity-runtime/COMPONENT_SHA256SUMS.txt` (837 listed files). **Any** edit inside
   `packages/relativity-runtime/` changes that identity and requires a new derived revision named by
-  the owner (current: `0.1.0a18-public2`). This inventory lives at the **repo root**, outside that
+  the owner (current: `0.1.0a19-public3`, tree `cc67953a…`; refreshed from checkpoint `949b7187…`,
+  superseding `0.1.0a18-public2`). This inventory lives at the **repo root**, outside that
   subset, precisely so it changes no identity.
 - **Staging markers** (`PRIVATE STAGING`) are stripped only in the owner's final pre-tag commit.
 
@@ -27,12 +28,14 @@ remaining owner steps see [`README.md`](README.md).
 | Package | Version | What it is | Licence |
 |---|---|---|---|
 | `packages/math-reference/` | `0.1.0-rc1` (`da30166c…`) | Sealed mathematical reference: 7 bounded operations, canonical JSON requests, deterministic evaluator, glyph codec; **stdlib-only** | Apache-2.0 |
-| `packages/relativity-runtime/` | `0.1.0a18-public2` | The Relativity DSL + compiler + typed IR stack + reference runtimes; scrubbed public subset; **no trained weights** | Apache-2.0 |
+| `packages/relativity-runtime/` | `0.1.0a19-public3` | The Relativity DSL + compiler + typed IR stack + reference runtimes, **plus the standalone VisiLang general-purpose language** (`program_*`); scrubbed public subset; **no trained weights** | Apache-2.0 |
 
-Source size (relativity-runtime): **160** top-level modules in `src/relativity_kernel_dsl/`, plus
-`relativity_lpb/` (7), `relativity_visualization/` (6) and `_experimental_v1/` (4); **215** test
-modules; **16** golden suites; **15** shader artifacts (GLSL `.frag`/`.vert` + translated `.msl` +
-`.spv`).
+Source size (relativity-runtime): **175** top-level modules in `src/relativity_kernel_dsl/` (incl.
+the `program_*` general-purpose language and `_planetary_math_v1`/`resource_set_layout_v1`), plus
+`relativity_lpb/` (7), `relativity_visualization/` (6) and `_experimental_v1/` (4); **215+** test
+modules **plus the 28 `test_program_*` GP-language suites**; **16** golden suites; three versioned
+example fixtures under `tests/fixtures/`; **15** shader artifacts (GLSL `.frag`/`.vert` + translated
+`.msl` + `.spv`). Exact content is pinned by `COMPONENT_SHA256SUMS.txt` (837 files).
 
 ## IR responsibilities → existing modules
 

@@ -12,6 +12,7 @@ import math
 import struct
 
 from . import _ir_model as M
+from . import _planetary_math_v1 as planetary_math
 from ._ir_validation import validate_module
 
 _U32 = 0xFFFFFFFF
@@ -43,7 +44,8 @@ class TypedIRExecutionV1:
 
     def __post_init__(self) -> None:
         if (self.schema != "relativity.typed-ir-interpreter/v1" or
-                self.local_size != (64, 1, 1) or self.claim != "interpreter/oracle parity only" or
+                self.local_size not in ((64, 1, 1), (8, 8, 1)) or
+                self.claim != "interpreter/oracle parity only" or
                 self.direct_msl_executed is not False or self.native_execution_verified is not False):
             raise ValueError("invalid TypedIR interpreter result")
 
@@ -84,6 +86,10 @@ def _normal(value, ir_type: M.IRType):
         return _i32_bits(value)
     if ir_type is M.F32:
         return _f32(value)
+    if ir_type is M.IVEC2:
+        if type(value) is not tuple or len(value) != 2 or any(type(item) is not int for item in value):
+            raise TypedIRInterpreterErrorV1("invalid ivec2 value")
+        return tuple(_i32_bits(item) for item in value)
     lanes = _LANES.get(ir_type)
     if lanes is not None:
         if type(value) is not tuple or len(value) != lanes:
@@ -131,18 +137,76 @@ def _children(expr):
         return (expr.base,)
     if type(expr) is M.Load:
         return (expr.index,)
+    if type(expr) is M.Sample:
+        # A sampled-texture read: its one sub-expression is the UV coordinate.
+        # A texture is never a Store/AtomicAdd target (IR036), so this never adds
+        # a written resource; it only lets the race-free prover walk the UV.
+        return (expr.coordinate,)
     if type(expr) is M.Call:
         return expr.arguments
     return ()
 
 
+def _written_resources(entry: M.Entry, functions: dict[M.FunctionId, M.Function]) -> set[M.ResourceId]:
+    """Resources this entry can mutate: the target of any Store or AtomicAdd in the
+    entry body or in a helper it transitively calls. A resource NOT in this set is
+    read-only for the whole dispatch -- its buffer never changes while any invocation
+    runs -- so reads from it at any index cannot race, whatever the lane order. The
+    scope is this entry's reachable code, not the module: a resource written by a
+    different entry (an earlier dispatch) is still read-only within this one."""
+    written: set[M.ResourceId] = set()
+    visited: set[M.FunctionId] = set()
+
+    def scan_expr(expr) -> None:
+        kind = type(expr)
+        if kind is M.AtomicAdd:
+            written.add(expr.resource)
+            scan_expr(expr.index)
+            scan_expr(expr.value)
+        elif kind is M.Call:
+            function = functions.get(expr.function)
+            if function is not None and function.id not in visited:
+                visited.add(function.id)
+                scan_body(function.body)
+        for child in _children(expr):
+            scan_expr(child)
+
+    def scan_body(body) -> None:
+        for op in body:
+            kind = type(op)
+            if kind is M.Store:
+                written.add(op.resource)
+                scan_expr(op.value)
+                scan_expr(op.index)
+            elif kind in (M.Let, M.SetLocal, M.Evaluate, M.Return):
+                scan_expr(op.value)
+            elif kind is M.If:
+                scan_expr(op.condition)
+                scan_body(op.then_body)
+                scan_body(op.else_body)
+            elif kind is M.SerialFor:
+                scan_expr(op.count)
+                scan_body(op.body)
+            elif kind is M.ParallelFor:
+                scan_body(op.body)
+
+    scan_body(entry.body)
+    return written
+
+
 def _prove_race_free(entry: M.Entry, functions: dict[M.FunctionId, M.Function]) -> None:
     """Conservatively prove every canonical buffer access is invocation-indexed."""
     if (entry.stage is not M.Stage.COMPUTE or type(entry.protocol) is not M.ComputeProtocol or
-            entry.protocol.local_size != (64, 1, 1) or len(entry.body) != 1 or
-            type(entry.body[0]) is not M.ParallelFor):
+            len(entry.body) != 1 or type(entry.body[0]) is not M.ParallelFor):
+        raise TypedIRInterpreterErrorV1("race-free proof requires one leading ParallelFor")
+    grid = entry.protocol.dispatch_symbol_y is not None
+    if grid:
+        if entry.protocol.local_size != (8, 8, 1):
+            raise TypedIRInterpreterErrorV1("race-free proof requires grid local size (8,8,1)")
+    elif entry.protocol.local_size != (64, 1, 1):
         raise TypedIRInterpreterErrorV1("race-free proof requires one local64 ParallelFor")
     loop = entry.body[0]
+    written = _written_resources(entry, functions)
     visiting: set[M.FunctionId] = set()
 
     def derived(expr, invocation_symbols: set[M.SymbolId]) -> bool:
@@ -154,8 +218,12 @@ def _prove_race_free(entry: M.Entry, functions: dict[M.FunctionId, M.Function]) 
 
     def expression(expr, invocation_symbols: set[M.SymbolId]) -> None:
         if type(expr) is M.Load:
-            if not derived(expr.index, invocation_symbols):
-                raise TypedIRInterpreterErrorV1("race-free proof rejected non-invocation load index")
+            # A read-only resource is immutable for the whole dispatch, so a read from
+            # it at any index is race-free. A written resource must still be read only
+            # at the invocation index, or one invocation could observe another's write.
+            if expr.resource in written and not derived(expr.index, invocation_symbols):
+                raise TypedIRInterpreterErrorV1(
+                    "race-free proof rejected non-invocation read of a written resource")
         if type(expr) is M.Call:
             function = functions.get(expr.function)
             if function is None or function.id in visiting:
@@ -231,7 +299,7 @@ class _Budget:
 
 
 class _Machine:
-    def __init__(self, module, entry, parameters, buffers, budget):
+    def __init__(self, module, entry, parameters, buffers, budget, texture_dims=None):
         self.module = module
         self.entry = entry
         self.functions = {item.id: item for item in module.functions}
@@ -239,6 +307,10 @@ class _Machine:
         self.parameters = parameters
         self.buffers = buffers
         self.budget = budget
+        # Per-sampled-texture (width, height). Unlike a storage image, whose extent
+        # is the 2D grid dispatch, a sampled texture is a side input of independent
+        # size, so its dimensions are supplied explicitly rather than derived.
+        self.texture_dims = dict(texture_dims or {})
         self.symbol_types = {
             declaration.id: declaration.type
             for callable_ in (*module.functions, *module.entries)
@@ -260,6 +332,27 @@ class _Machine:
                     collect(op.body)
         for callable_ in (*module.functions, *module.entries):
             collect(callable_.body)
+
+        # A storage image is a W x H texel grid; for a 2D grid dispatch its extent
+        # is the dispatch grid, so an ivec2 (x, y) maps to the flat texel y*W + x.
+        self.image_width = self.image_height = None
+        protocol = entry.protocol
+        if type(protocol) is M.ComputeProtocol and protocol.dispatch_symbol_y is not None:
+            self.image_width = parameters[protocol.dispatch_symbol]
+            self.image_height = parameters[protocol.dispatch_symbol_y]
+
+    def _resource_index(self, rid: M.ResourceId, index):
+        """Map an access index to the flat element index the buffer uses. A storage
+        image takes an ivec2 (x, y) over its W x H grid; a buffer takes a scalar."""
+        if self.resources[rid].kind is M.ResourceKind.STORAGE_IMAGE:
+            if (self.image_width is None or type(index) is not tuple or len(index) != 2
+                    or any(type(component) is not int for component in index)):
+                raise TypedIRInterpreterErrorV1("image access requires an ivec2 coordinate on a grid dispatch")
+            x, y = index
+            if x < 0 or y < 0 or x >= self.image_width or y >= self.image_height:
+                raise TypedIRInterpreterErrorV1("image coordinate out of bounds")
+            return y * self.image_width + x
+        return index
 
     def _load(self, rid: M.ResourceId, index: int):
         declaration = self.resources[rid]
@@ -297,6 +390,65 @@ class _Machine:
             struct.pack_into("<f", data, offset, value)
         else:
             struct.pack_into(f"<{_LANES[element]}f", data, offset, *value)
+
+    @staticmethod
+    def _wrap_index(index: int, size: int, wrap: str) -> int:
+        """Wrap one integer tap index into [0, size - 1] under the wrap mode.
+        CLAMP_TO_EDGE pins it to the edge; REPEAT takes it modulo size (Python `%`
+        follows the positive divisor's sign, so a negative index wraps up into
+        range, and size >= 1 is guaranteed by the extent preflight)."""
+        if wrap == "repeat":
+            return index % size
+        if index < 0:
+            return 0
+        if index > size - 1:
+            return size - 1
+        return index
+
+    @classmethod
+    def _nearest_texel(cls, coordinate: float, size: int, wrap: str) -> int:
+        """NEAREST-filter texel for one normalized axis: floor(f32(u * size)),
+        wrapped by the mode. No half-texel offset (that is LINEAR's convention)."""
+        return cls._wrap_index(math.floor(_f32(coordinate * size)), size, wrap)
+
+    @staticmethod
+    def _lerp4(a: tuple, b: tuple, t: float) -> tuple:
+        """Per-lane a*(1 - t) + b*t for two vec4 texels, each step rounded to f32."""
+        one_minus = _f32(1.0 - t)
+        return tuple(_f32(_f32(lane_a * one_minus) + _f32(lane_b * t)) for lane_a, lane_b in zip(a, b))
+
+    def _bilinear(self, rid, u, v, width, height, wrap, result_type):
+        """LINEAR filter: GL's half-texel convention. Offset the coordinate by half
+        a texel (c = f32(u*size) - 0.5), take the 2x2 texels around floor(c) with
+        each tap wrapped independently, and blend by the fractional parts. This is
+        where the filter and wrap modes interact: an edge tap (floor(c) = -1, say) is
+        resolved by the wrap mode, not pinned by the filter."""
+        cx = _f32(_f32(u * width) - 0.5)
+        cy = _f32(_f32(v * height) - 0.5)
+        x0, y0 = math.floor(cx), math.floor(cy)
+        fx, fy = _f32(cx - x0), _f32(cy - y0)
+        xa, xb = self._wrap_index(x0, width, wrap), self._wrap_index(x0 + 1, width, wrap)
+        ya, yb = self._wrap_index(y0, height, wrap), self._wrap_index(y0 + 1, height, wrap)
+        top = self._lerp4(self._load(rid, ya * width + xa), self._load(rid, ya * width + xb), fx)
+        bottom = self._lerp4(self._load(rid, yb * width + xa), self._load(rid, yb * width + xb), fx)
+        return _normal(self._lerp4(top, bottom, fy), result_type)
+
+    def _sample(self, rid: M.ResourceId, coordinate, result_type: M.IRType):
+        """Read one vec4 from a sampled texture at a normalized vec2 UV, under the
+        sampler's filter (default NEAREST) and wrap (default CLAMP_TO_EDGE). The
+        texture's extent is supplied, not derived from the dispatch, so a read never
+        touches image_width/height."""
+        declaration = self.resources[rid]
+        dimensions = self.texture_dims.get(rid)
+        if (dimensions is None or type(coordinate) is not tuple or len(coordinate) != 2):
+            raise TypedIRInterpreterErrorV1("sampled-texture read requires a vec2 UV and known extent")
+        wrap = declaration.sampler_wrap or "clamp_to_edge"
+        width, height = dimensions
+        if (declaration.sampler_filter or "nearest") == "linear":
+            return self._bilinear(rid, coordinate[0], coordinate[1], width, height, wrap, result_type)
+        x = self._nearest_texel(coordinate[0], width, wrap)
+        y = self._nearest_texel(coordinate[1], height, wrap)
+        return _normal(self._load(rid, y * width + x), result_type)
 
     @staticmethod
     def _binary(operator, left, right, ir_type):
@@ -366,6 +518,11 @@ class _Machine:
 
     @classmethod
     def _intrinsic(cls, name, args, result_type):
+        if name in planetary_math.NAMES:
+            try:
+                return planetary_math.evaluate(name, args, result_type, _f32)
+            except (ValueError, OverflowError, ZeroDivisionError) as exc:
+                raise TypedIRInterpreterErrorV1(str(exc)) from exc
         if name in {"min", "max", "clamp"}:
             width = next((len(arg) for arg in args if type(arg) is tuple), None)
             if width is None:
@@ -386,6 +543,17 @@ class _Machine:
             else:
                 raise TypedIRInterpreterErrorV1("invalid min/max/clamp result type")
             return result[0] if width is None else result
+        if name == "wrap_index":
+            if len(args) != 2 or result_type is not M.I32:
+                raise TypedIRInterpreterErrorV1("invalid wrap_index arguments")
+            index, divisor = args
+            if divisor <= 0:
+                raise TypedIRInterpreterErrorV1("wrap_index requires a positive width")
+            # INT_MIN-safe floor-modulo: never negate the index (which would
+            # overflow at INT_MIN) and never add the width unconditionally.
+            if index >= 0:
+                return index % divisor
+            return (divisor - 1) - ((-1 - index) % divisor)
         if name == "sqrt":
             if len(args) != 1:
                 raise TypedIRInterpreterErrorV1("invalid sqrt arguments")
@@ -449,6 +617,10 @@ class _Machine:
             for item in expr.values:
                 value = self.expr(item, env)
                 lanes.extend(value if type(value) is tuple else (value,))
+            if expr.type is M.IVEC2:
+                # An integer coordinate: lanes come from i32 expressions and must
+                # stay integers, not be rounded through f32 like a float vector.
+                return _normal(tuple(lanes), expr.type)
             return _normal(tuple(_f32(lane) for lane in lanes), expr.type)
         if kind is M.Intrinsic:
             args = tuple(self.expr(item, env) for item in expr.arguments)
@@ -460,8 +632,10 @@ class _Machine:
             value = base[indices[0]] if len(indices) == 1 else tuple(base[i] for i in indices)
             return _normal(value, expr.type)
         if kind is M.Load:
-            index = self.expr(expr.index, env)
+            index = self._resource_index(expr.resource, self.expr(expr.index, env))
             return _normal(self._load(expr.resource, index), expr.type)
+        if kind is M.Sample:
+            return self._sample(expr.resource, self.expr(expr.coordinate, env), expr.type)
         if kind is M.Call:
             args = tuple(self.expr(item, env) for item in expr.arguments)  # frozen left-to-right
             function = self.functions.get(expr.function)
@@ -493,7 +667,7 @@ class _Machine:
                     env[op.symbol] = self._binary(operator, current, right, self.symbol_types[op.symbol])
             elif kind is M.Store:
                 value = self.expr(op.value, env)  # frozen RHS-before-index
-                index = self.expr(op.index, env)
+                index = self._resource_index(op.resource, self.expr(op.index, env))
                 if op.operator is not None:
                     current = self._load(op.resource, index)
                     value = self._binary(op.operator[:-1], current, value, self.resources[op.resource].type.element)
@@ -517,8 +691,13 @@ class _Machine:
                 raise TypedIRInterpreterErrorV1("operation is outside interpreter subset")
 
 
-def execute_typed_ir_entry_v1(module, entry_selector, parameter_values, resources) -> TypedIRExecutionV1:
-    """Execute one proven-race-free eligible compute entry in ascending lane order."""
+def execute_typed_ir_entry_v1(module, entry_selector, parameter_values, resources,
+                              texture_dimensions=None) -> TypedIRExecutionV1:
+    """Execute one proven-race-free eligible compute entry in ascending lane order.
+
+    `texture_dimensions` maps each sampled-texture ResourceId to its (width, height)
+    in texels. It is required exactly for a module's sampled textures and rejected
+    for any other resource; buffer and storage-image kernels leave it unset."""
     if type(module) is not M.IRModule:
         raise TypedIRInterpreterErrorV1("module must be exact IRModule")
     entry = _select(module, entry_selector)
@@ -532,9 +711,17 @@ def execute_typed_ir_entry_v1(module, entry_selector, parameter_values, resource
     for declaration, value in zip(entry.parameters, parameter_values):
         parameters[declaration.id] = _normal(value, declaration.type)
     loop = entry.body[0]
-    count = parameters.get(entry.protocol.dispatch_symbol)
-    if type(count) is not int or count < 0:
-        raise TypedIRInterpreterErrorV1("dispatch count must be nonnegative integer")
+    grid = entry.protocol.dispatch_symbol_y is not None
+    if grid:
+        width = parameters.get(entry.protocol.dispatch_symbol)
+        height = parameters.get(entry.protocol.dispatch_symbol_y)
+        if type(width) is not int or width < 0 or type(height) is not int or height < 0:
+            raise TypedIRInterpreterErrorV1("grid dimensions must be nonnegative integers")
+        count = width * height
+    else:
+        count = parameters.get(entry.protocol.dispatch_symbol)
+        if type(count) is not int or count < 0:
+            raise TypedIRInterpreterErrorV1("dispatch count must be nonnegative integer")
 
     if type(resources) is not tuple or any(type(item) is not tuple or len(item) != 2 for item in resources):
         raise TypedIRInterpreterErrorV1("resources must be exact tuple pairs")
@@ -545,30 +732,78 @@ def execute_typed_ir_entry_v1(module, entry_selector, parameter_values, resource
     if set(supplied) != expected or len(supplied) != len(expected):
         raise TypedIRInterpreterErrorV1("resource set does not match selected entry")
     declarations = {item.id: item for item in module.resources}
+    # A sampled texture holds W x H texels, independent of the dispatch count, and
+    # needs its extent supplied; every other resource holds one element per lane.
+    texture_rids = [rid for rid in expected
+                    if declarations[rid].kind is M.ResourceKind.SAMPLED_TEXTURE]
+    texture_dims: dict[M.ResourceId, tuple[int, int]] = {}
+    if texture_dimensions is not None:
+        if type(texture_dimensions) is not dict:
+            raise TypedIRInterpreterErrorV1("texture_dimensions must be a dict or None")
+        if set(texture_dimensions) != set(texture_rids):
+            raise TypedIRInterpreterErrorV1("texture_dimensions must cover exactly the sampled textures")
+        for rid, extent in texture_dimensions.items():
+            if (type(extent) is not tuple or len(extent) != 2
+                    or any(type(side) is not int for side in extent)
+                    or extent[0] < 1 or extent[1] < 1):
+                raise TypedIRInterpreterErrorV1("each texture extent must be a positive (width, height)")
+            texture_dims[rid] = extent
+    elif texture_rids:
+        raise TypedIRInterpreterErrorV1("texture_dimensions is required for a sampled-texture kernel")
     for rid, data in resources:
         stride = _STRIDE[declarations[rid].type.element]
-        if len(data) % stride or len(data) // stride < count:
+        if len(data) % stride:
+            raise TypedIRInterpreterErrorV1("resource bounds preflight failed")
+        count_elements = len(data) // stride
+        if rid in texture_dims:
+            width, height = texture_dims[rid]
+            if count_elements != width * height:
+                raise TypedIRInterpreterErrorV1("sampled-texture byte length does not match its extent")
+        elif count_elements < count:
             raise TypedIRInterpreterErrorV1("resource bounds preflight failed")
     buffers = {rid: bytearray(data) for rid, data in resources}
 
     local_size = entry.protocol.local_size
-    groups = ((count + local_size[0] - 1) // local_size[0], 1, 1)
-    physical_count = groups[0] * local_size[0]
-    if physical_count > _MAX_INVOCATIONS_V1:
-        raise TypedIRInterpreterErrorV1("invocation budget exhausted")
-    physical = tuple(range(physical_count))
-    active = tuple(range(count))
-    padded = tuple(range(count, physical_count))
     budget = _Budget()
-    machine = _Machine(module, entry, parameters, buffers, budget)
+    machine = _Machine(module, entry, parameters, buffers, budget, texture_dims)
     # Ascending execution is permitted only after _prove_race_free succeeds.
-    for invocation in physical:
-        budget.tick()
-        if invocation >= count:  # exact pre-access guard
-            continue
-        env = dict(parameters)
-        env[loop.index.id] = _normal(invocation, loop.index.type)
-        machine.body(loop.body, env)
+    if grid:
+        # Tile the w x h grid into local_size[0] x local_size[1] workgroups; a lane
+        # is active iff its (x, y) lands inside the grid, exactly as the emitted
+        # shader's `if (xy.x >= w || xy.y >= h) return;` guard decides.
+        tile_w, tile_h = local_size[0], local_size[1]
+        padded_w = ((width + tile_w - 1) // tile_w) * tile_w
+        padded_h = ((height + tile_h - 1) // tile_h) * tile_h
+        groups = (padded_w // tile_w, padded_h // tile_h, 1)
+        physical_count = padded_w * padded_h
+        if physical_count > _MAX_INVOCATIONS_V1:
+            raise TypedIRInterpreterErrorV1("invocation budget exhausted")
+        physical = tuple(range(physical_count))
+        active = tuple(i for i in physical if (i % padded_w) < width and (i // padded_w) < height)
+        padded = tuple(i for i in physical if (i % padded_w) >= width or (i // padded_w) >= height)
+        for invocation in physical:
+            budget.tick()
+            x, y = invocation % padded_w, invocation // padded_w
+            if x >= width or y >= height:  # exact pre-access guard
+                continue
+            env = dict(parameters)
+            env[loop.index.id] = _normal((x, y), loop.index.type)
+            machine.body(loop.body, env)
+    else:
+        groups = ((count + local_size[0] - 1) // local_size[0], 1, 1)
+        physical_count = groups[0] * local_size[0]
+        if physical_count > _MAX_INVOCATIONS_V1:
+            raise TypedIRInterpreterErrorV1("invocation budget exhausted")
+        physical = tuple(range(physical_count))
+        active = tuple(range(count))
+        padded = tuple(range(count, physical_count))
+        for invocation in physical:
+            budget.tick()
+            if invocation >= count:  # exact pre-access guard
+                continue
+            env = dict(parameters)
+            env[loop.index.id] = _normal(invocation, loop.index.type)
+            machine.body(loop.body, env)
 
     output = tuple((rid.value, bytes(buffers[rid])) for rid, _ in resources)
     return TypedIRExecutionV1(

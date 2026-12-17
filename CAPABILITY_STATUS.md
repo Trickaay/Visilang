@@ -16,8 +16,9 @@ Honest capability table. Each row states what runs **now** and what is explicitl
 | Ternary field semantics | Field ID, mapping version, scope and meaning are the contract | A storage buffer named `field`, a numeric `vec3`, TriGraph's three roles, or a 3-bit routing selector do **not** by themselves supply that contract |
 | `ModelRuntime` (reference) | A standard-library reference transformer runtime + MLX/DSPy adapters, with golden-fixture tests | Ships **no trained weights**; `nonclaims-v1.json` asserts `real_gpt2:false`, `pretrained_checkpoint_parity:false`, `native_execution:false`, `mlx_execution:false`, `production:false` |
 | `feature_vector` transport | A float64 feature-vector representation + transport for bounded similarity/ranking (renamed from an internal name in the public subset) | A feature vector is **not** a source record, lossless payload, permission, signature or model tokenizer |
+| VisiLang general-purpose language (`program_*`) | A bounded tree-walking interpreter with a **sound static type layer**: collections, first-class functions, tagged unions with exhaustive `match`, cross-module types, and a small stdlib (list/map/dict/math/option/result/text); a `visilang_tool` build/run/test entry point and example `.vl` apps. Covered by **28 `test_program_*` suites** plus app tests | **Not** a production language runtime: no FFI/C-ABI, no package ecosystem, performance is unoptimised, and the static checker is **bounded** (it is not a full type system or soundness proof). Separate from the kernel/GPU path |
 
-**Component version tracks are separate:** the mathematical `rc1` and Relativity `a18` are
+**Component version tracks are separate:** the mathematical `rc1` and Relativity `a19` are
 independent version lines.
 
 **Model-assisted results (attribution discipline):** any published model-assisted result must

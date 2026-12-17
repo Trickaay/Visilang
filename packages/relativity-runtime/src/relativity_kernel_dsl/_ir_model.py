@@ -37,7 +37,10 @@ class TypeKind(str, Enum):
     VEC2 = "vec2"
     VEC3 = "vec3"
     VEC4 = "vec4"
+    IVEC2 = "ivec2"
     BUFFER = "buffer"
+    IMAGE2D = "image2d"
+    TEXTURE2D = "texture2d"
 
 
 @dataclass(frozen=True, slots=True)
@@ -55,6 +58,32 @@ F32 = IRType(TypeKind.F32)
 VEC2 = IRType(TypeKind.VEC2)
 VEC3 = IRType(TypeKind.VEC3)
 VEC4 = IRType(TypeKind.VEC4)
+IVEC2 = IRType(TypeKind.IVEC2)
+# A 2D storage image of rgba32f texels. The texel type is carried as the element
+# so the IR stays self-describing; rgba32f is the only format admitted for now.
+IMAGE2D_RGBA32F = IRType(TypeKind.IMAGE2D, element=VEC4)
+# A 2D sampled texture of rgba32f texels, read through a sampler at a normalized
+# vec2 UV with hardware filtering -- distinct from a storage image, which is
+# read/written at integer texel coordinates with no filtering.
+TEXTURE2D_RGBA32F = IRType(TypeKind.TEXTURE2D, element=VEC4)
+
+# Capability profile that admits storage image2D resources (and ordinary fields)
+# alongside the existing POC0 kinds. A module carries this only when it declares
+# an image, so every image-free module keeps its original ("poc0", ...) profile.
+STORAGE_IMAGE_CAPABILITIES = ("poc0", "storage_image2d_rgba32f_v1")
+# Capability profile that admits sampled texture2D resources (and ordinary
+# fields) alongside the POC0 kinds. Carried only when a module declares a
+# sampler; mixing samplers with storage images is not yet admitted.
+SAMPLER2D_CAPABILITIES = ("poc0", "sampled_texture2d_rgba32f_v1")
+
+# Selectable sampler wrap modes. A sampled texture leaves `sampler_wrap` None for
+# the default (CLAMP_TO_EDGE); an explicit clause stores one of these.
+SAMPLER_WRAP_MODES = ("clamp_to_edge", "repeat")
+
+# Selectable sampler filter modes. A sampled texture leaves `sampler_filter` None
+# for the default (NEAREST); an explicit clause stores one of these. LINEAR is the
+# 4-tap bilinear blend.
+SAMPLER_FILTER_MODES = ("nearest", "linear")
 
 
 def buffer_type(element: IRType) -> IRType:
@@ -95,6 +124,8 @@ class ResourceKind(str, Enum):
     FIELD = "field"
     LEGACY_FOLD = "legacy_fold"
     REDUCTION_RESULT = "reduction_result"
+    STORAGE_IMAGE = "storage_image"
+    SAMPLED_TEXTURE = "sampled_texture"
 
 
 class AccessMode(str, Enum):
@@ -112,6 +143,7 @@ class SymbolKind(str, Enum):
     PARAMETER = "parameter"
     LOCAL = "local"
     LOOP_INDEX = "loop_index"
+    GRID_INDEX = "grid_index"
     PROTOCOL = "protocol"
 
 
@@ -185,6 +217,15 @@ class ResourceDecl:
     identity: tuple[str, ...] | None = None
     component_count: int | None = None
     host_initialized: bool = False
+    # Wrap mode for a sampled texture only. None means the default (CLAMP_TO_EDGE),
+    # and dumps are omitted when None (see _ir_dump), so adding this field leaves
+    # every existing resource's canonical dump byte-identical. A non-sampler
+    # resource must leave it None.
+    sampler_wrap: str | None = None
+    # Filter mode for a sampled texture only. None means the default (NEAREST), and
+    # like sampler_wrap it is omitted from the dump when None. A non-sampler resource
+    # must leave it None.
+    sampler_filter: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -290,6 +331,18 @@ class Load:
 
 
 @dataclass(frozen=True, slots=True)
+class Sample:
+    """A filtered read of a sampled texture at a normalized vec2 UV, returning a
+    vec4 texel. Distinct from Load (which reads a buffer/storage-image element at
+    an integer index): sampling applies the sampler's filtering and wrap mode."""
+    id: NodeId
+    type: IRType
+    origin: Origin
+    resource: ResourceId
+    coordinate: Expression
+
+
+@dataclass(frozen=True, slots=True)
 class Call:
     id: NodeId
     type: IRType
@@ -308,7 +361,7 @@ class AtomicAdd:
     value: Expression
 
 
-Expression: TypeAlias = Constant | ValueRef | Unary | Binary | Cast | Construct | Intrinsic | Swizzle | Load | Call | AtomicAdd
+Expression: TypeAlias = Constant | ValueRef | Unary | Binary | Cast | Construct | Intrinsic | Swizzle | Load | Sample | Call | AtomicAdd
 
 
 # Operations/control -----------------------------------------------------------
@@ -508,6 +561,10 @@ class Function:
 class ComputeProtocol:
     dispatch_symbol: SymbolId | None
     local_size: tuple[int, int, int]
+    # Set only for a 2D grid dispatch (a `range2` image kernel): the second
+    # dispatch dimension's symbol. None leaves the protocol a 1D dispatch,
+    # byte-identical to before.
+    dispatch_symbol_y: SymbolId | None = None
 
 
 @dataclass(frozen=True, slots=True)

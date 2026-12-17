@@ -6,14 +6,16 @@ import math
 import re
 
 from . import ast_nodes as A
+from . import _planetary_math_v1 as planetary_math
 from ._ir_builder import DeterministicBuilder
 from ._ir_model import (
     AccessMode, AtomicAdd, Binary, BOOL, buffer_type, Call, Cast, ComputeProtocol,
     Constant, Construct, Effect, Entry, Evaluate, F32, FragmentProtocol, Function,
-    I32, If, Intrinsic, IRModule, IRType, LegacyFold, Let, Load, Origin,
-    OriginKind, ParallelFor, ResourceDecl, ResourceKind, Return, SerialFor,
-    SetLocal, Stage, Store, Swizzle, SymbolDecl, SymbolKind, TypeKind, U32,
-    Unary, ValueRef, VEC2, VEC3, VEC4, VOID,
+    I32, If, IMAGE2D_RGBA32F, Intrinsic, IRModule, IRType, IVEC2, LegacyFold, Let,
+    Load, Origin, OriginKind, ParallelFor, ResourceDecl, ResourceKind, Return,
+    Sample, SAMPLER2D_CAPABILITIES, SAMPLER_FILTER_MODES, SAMPLER_WRAP_MODES, SerialFor, SetLocal, Stage,
+    STORAGE_IMAGE_CAPABILITIES, Store, Swizzle, SymbolDecl, SymbolKind,
+    TEXTURE2D_RGBA32F, TypeKind, U32, Unary, ValueRef, VEC2, VEC3, VEC4, VOID,
 )
 
 
@@ -22,10 +24,11 @@ class IRLoweringError(ValueError):
 
 
 _TYPES = {"void": VOID, "bool": BOOL, "i32": I32, "u32": U32, "f32": F32,
-          "vec2": VEC2, "vec3": VEC3, "vec4": VEC4}
+          "vec2": VEC2, "vec3": VEC3, "vec4": VEC4, "ivec2": IVEC2}
 _COMPARE = {"<", "<=", ">", ">=", "==", "!=", "and", "or"}
 _INTRINSIC_RETURNS = {"sqrt": F32, "dot": F32, "length": F32,
-                      "normalize": VEC3, "cross": VEC3, "findMSB": I32}
+                      "normalize": VEC3, "cross": VEC3, "findMSB": I32,
+                      "wrap_index": I32}
 
 
 def _type(name: str) -> IRType:
@@ -112,11 +115,57 @@ class _Lowerer:
         self.resource_names[name] = record
         return record
 
+    def add_image_resource(self, name, origin):
+        # A storage image is not a buffer: its type is the image2D texel type
+        # directly, not a rank-1 buffer wrapper.
+        if name in self.resource_names:
+            raise IRLoweringError(f"duplicate resource declaration '{name}'")
+        record = ResourceDecl(self.b.resource_id(), name, IMAGE2D_RGBA32F,
+                              ResourceKind.STORAGE_IMAGE, origin)
+        self.resources.append(record)
+        self.resource_names[name] = record
+        return record
+
+    def add_sampler_resource(self, name, origin, wrap=None, filter=None):
+        # A sampled texture is not a buffer either: its type is the texture2D
+        # texel type directly, read through a sampler rather than texel-indexed.
+        if name in self.resource_names:
+            raise IRLoweringError(f"duplicate resource declaration '{name}'")
+        if wrap is not None and wrap not in SAMPLER_WRAP_MODES:
+            raise IRLoweringError(f"unsupported sampler wrap mode '{wrap}'")
+        if filter is not None and filter not in SAMPLER_FILTER_MODES:
+            raise IRLoweringError(f"unsupported sampler filter mode '{filter}'")
+        record = ResourceDecl(self.b.resource_id(), name, TEXTURE2D_RGBA32F,
+                              ResourceKind.SAMPLED_TEXTURE, origin,
+                              sampler_wrap=wrap, sampler_filter=filter)
+        self.resources.append(record)
+        self.resource_names[name] = record
+        return record
+
     def lower(self):
         for field in self.ast.fields:
             self.add_resource(field.name, _type(field.elem_type), ResourceKind.FIELD, self.node_origin(field))
         if len({f.name for f in self.ast.fields}) != len(self.ast.fields):
             raise IRLoweringError("duplicate field declaration")
+        images = getattr(self.ast, "images", [])
+        for image in images:
+            if image.elem_type != "vec4":
+                raise IRLoweringError(
+                    f"storage image '{image.name}' must have vec4 (rgba32f) texels")
+            self.add_image_resource(image.name, self.node_origin(image))
+        if len({im.name for im in images}) != len(images):
+            raise IRLoweringError("duplicate image declaration")
+        samplers = getattr(self.ast, "samplers", [])
+        if samplers and images:
+            raise IRLoweringError("mixing samplers and storage images is not yet supported")
+        for sampler in samplers:
+            if sampler.elem_type != "vec4":
+                raise IRLoweringError(
+                    f"sampled texture '{sampler.name}' must have vec4 (rgba32f) texels")
+            self.add_sampler_resource(sampler.name, self.node_origin(sampler),
+                                      sampler.wrap, sampler.filter)
+        if len({s.name for s in samplers}) != len(samplers):
+            raise IRLoweringError("duplicate sampler declaration")
         for fn in self.ast.funcs:
             self.functions.append(self.lower_function(fn))
         self.reject_call_cycles()
@@ -144,8 +193,14 @@ class _Lowerer:
             effects = _combine_effects(declaration_effects, self.body_effects(e.body, fn_map, set()))
             finalized_entries.append(replace(e, effects=effects, resource_order=tuple(x.resource for x in effects)))
         entries = finalized_entries
+        if getattr(self.ast, "samplers", []):
+            capabilities = SAMPLER2D_CAPABILITIES
+        elif getattr(self.ast, "images", []):
+            capabilities = STORAGE_IMAGE_CAPABILITIES
+        else:
+            capabilities = ("poc0", "legacy_fold")
         return IRModule(tuple(self.resources), tuple(self.functions), tuple(entries),
-                        tuple(self.b.scopes), self.source_id, self.origin)
+                        tuple(self.b.scopes), self.source_id, self.origin, capabilities)
 
     def reject_call_cycles(self):
         fn_map = {x.id: x for x in self.functions}
@@ -181,6 +236,7 @@ class _Lowerer:
         if isinstance(expr, Intrinsic): return expr.arguments
         if isinstance(expr, Swizzle): return (expr.base,)
         if isinstance(expr, Load): return (expr.index,)
+        if isinstance(expr, Sample): return (expr.coordinate,)
         if isinstance(expr, Call): return expr.arguments
         if isinstance(expr, AtomicAdd): return (expr.index, expr.value)
         return ()
@@ -239,13 +295,17 @@ class _Lowerer:
         self.entry_folds[entry.name] = tuple(fold_ids)
         body_ast = [s for s in entry.body if not isinstance(s, A.FoldDecl)]
         if entry.stage == "compute":
-            if not body_ast or not isinstance(body_ast[0], A.ForRange):
-                raise IRLoweringError(f"kernel '{entry.name}': top-level body must start with a `for i in range(n):`")
+            if not body_ast or not isinstance(body_ast[0], (A.ForRange, A.ForRange2)):
+                raise IRLoweringError(f"kernel '{entry.name}': top-level body must start with a `for i in range(n):` or `for xy in range2(w, h):`")
+            self._grid_height = None
             body = self.lower_body(body_ast, env, parallel_first=True)
             outer = body[0]
             assert isinstance(outer, ParallelFor)
             dispatch = outer.count.symbol if isinstance(outer.count, ValueRef) else None
-            protocol = ComputeProtocol(dispatch, (64, 1, 1))
+            if isinstance(body_ast[0], A.ForRange2):
+                protocol = ComputeProtocol(dispatch, (8, 8, 1), self._grid_height)
+            else:
+                protocol = ComputeProtocol(dispatch, (64, 1, 1))
             stage = Stage.COMPUTE
         else:
             frag = self.new_symbol("frag_coord", VEC2, SymbolKind.PROTOCOL, scope, self.node_origin(entry, True))
@@ -371,6 +431,27 @@ class _Lowerer:
             effects = _combine_effects(self.expr_effects(count), self.body_effects(loop_body, {}, set()))
             cls = ParallelFor if parallel else SerialFor
             return cls(node_id, origin, env.scope, body_scope, sym, count, loop_body, effects)
+        if isinstance(stmt, A.ForRange2):
+            if not parallel:
+                raise IRLoweringError("range2 is only allowed as the top-level kernel loop")
+            # Both grid dimensions must be kernel parameters: width becomes the
+            # ParallelFor count (so it lives in the IR tree), and height supplies
+            # the second dispatch symbol on the protocol. Resolving height from
+            # the AST (not self.expr) consumes no NodeId, so it never orphans an
+            # id and the canonical preorder domain stays contiguous.
+            if not isinstance(stmt.width, A.Name) or not isinstance(stmt.height, A.Name):
+                raise IRLoweringError("range2 dimensions must be kernel parameters")
+            width = self.expr(stmt.width, env)
+            height_symbol = env.lookup(stmt.height.id)
+            body_scope = self.b.scope_id(env.scope)
+            child = env.child(body_scope)
+            sym = self.new_symbol(stmt.var, IVEC2, SymbolKind.GRID_INDEX, body_scope, origin)
+            child.symbols[stmt.var] = sym
+            loop_body = self.lower_body(stmt.body, child)
+            effects = _combine_effects(self.expr_effects(width),
+                                       self.body_effects(loop_body, {}, set()))
+            self._grid_height = height_symbol.id
+            return ParallelFor(node_id, origin, env.scope, body_scope, sym, width, loop_body, effects)
         if isinstance(stmt, A.FoldDecl):
             raise IRLoweringError("LegacyFold declarations are only supported at entry top level")
         raise IRLoweringError(f"unsupported statement {type(stmt).__name__}")
@@ -437,15 +518,30 @@ class _Lowerer:
                 index = self.expr(node.args[0].index, env)
                 value = self.expr(node.args[1], env)
                 return AtomicAdd(nid, target.type.element, origin, target.id, index, value)
+            if node.func == "sample":
+                # sample(resource, uv) -> filtered vec4. The first argument names a
+                # sampled-texture resource (not a value); the second is the UV.
+                if len(node.args) != 2 or not isinstance(node.args[0], A.Name):
+                    raise IRLoweringError("sample(resource, uv) takes a texture name and a coordinate")
+                target = self.resource_names.get(node.args[0].id)
+                if target is None or target.kind is not ResourceKind.SAMPLED_TEXTURE:
+                    raise IRLoweringError(f"sample target '{node.args[0].id}' is not a declared sampler")
+                coordinate = self.expr(node.args[1], env)
+                return Sample(nid, target.type.element, origin, target.id, coordinate)
             args = tuple(self.expr(x, env) for x in node.args)
             if node.func in ("f32", "i32", "u32"):
                 if len(args) != 1:
                     raise IRLoweringError(f"cast '{node.func}' requires one argument")
                 return Cast(nid, _type(node.func), origin, args[0])
-            if node.func in ("vec2", "vec3", "vec4"):
+            if node.func in ("vec2", "vec3", "vec4", "ivec2"):
                 return Construct(nid, _type(node.func), origin, args)
             if node.func in self.fn_ids:
                 return Call(nid, self.fn_returns[node.func], origin, self.fn_ids[node.func], args)
+            if node.func in planetary_math.NAMES:
+                result = planetary_math.result_type(node.func, tuple(x.type for x in args))
+                if result is None:
+                    raise IRLoweringError(f"unsupported planetary intrinsic signature '{node.func}'")
+                return Intrinsic(nid, result, origin, node.func, args)
             if node.func in ("min", "max", "clamp"):
                 if not args:
                     raise IRLoweringError(f"intrinsic '{node.func}' requires arguments")
@@ -470,6 +566,8 @@ class _Lowerer:
         fn_map, visiting = fn_map or {}, visiting or set()
         if isinstance(expr, Load):
             return _combine_effects((Effect(expr.resource, AccessMode.READ),), self.expr_effects(expr.index, fn_map, visiting))
+        if isinstance(expr, Sample):
+            return _combine_effects((Effect(expr.resource, AccessMode.READ),), self.expr_effects(expr.coordinate, fn_map, visiting))
         if isinstance(expr, AtomicAdd):
             return _combine_effects((Effect(expr.resource, AccessMode.READWRITE),),
                                     self.expr_effects(expr.index, fn_map, visiting), self.expr_effects(expr.value, fn_map, visiting))

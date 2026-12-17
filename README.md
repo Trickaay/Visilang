@@ -16,7 +16,8 @@ the representation research guiding their next integration.
 1. **Run the mathematical reference** — `packages/math-reference/` (sealed `0.1.0-rc1`, Apache-2.0,
    7 bounded operations, stdlib-only).
 2. **Try the computational examples** — `packages/relativity-runtime/` (the Relativity DSL +
-   pipeline; Apache-2.0, scrubbed public subset, no trained weights).
+   pipeline, and the standalone VisiLang general-purpose language; Apache-2.0, scrubbed public
+   subset, no trained weights).
 3. **Explore the research** — `research/dra/` (field contract, TVT, corrected COGA→STGA→TVA lineage)
    and `research/case-studies/` (certified-period / Hodge working note).
 
@@ -27,7 +28,7 @@ Run the supported routes with `python examples/run_walkthroughs.py`.
 | Component | Path | Version | Status |
 |---|---|---|---|
 | VisiLang Mathematical Reference | `packages/math-reference/` | `0.1.0-rc1` (`da30166c…`) | **Ready** — sealed asset preserved, validated |
-| Relativity computational runtime | `packages/relativity-runtime/` | `0.1.0a18-public2` (tree `4fcf1c1b…`) | **Staged** — scrubbed public subset (761 files), Apache-2.0; public2 removed a personal path from legacy-oracle test evidence (fresh leakage scan 2026-12-10: no personal paths or internal names); derivation in `packages/relativity-runtime/PROVENANCE_AND_SCRUB.md`. Fresh component PASS to be run in the release environment |
+| Relativity computational runtime | `packages/relativity-runtime/` | `0.1.0a19-public3` (tree `cc67953a…`) | **Staged** — scrubbed public subset (837 files), Apache-2.0; refreshed from the current compiler checkpoint (`949b7187…`), adding the sampler2D/image2D kernel work, three versioned example fixtures, and the standalone VisiLang language; fresh leakage scan 2026-12-17 clean (no personal paths, names, keys); derivation in `packages/relativity-runtime/PROVENANCE_AND_SCRUB.md`. Fresh component PASS to be run in the release environment |
 | DRA / COGA→STGA→TVA / TVT research | `research/dra/` | planning-0.2 | **Curated** — definitions, corrected lineage, worked examples, claim-to-source index, source register (S1–S14 links private, pending public replacement) |
 | Certified-period / Hodge case study | `research/case-studies/` | note-0.1 | **Curated** — K3 certificate note + claim table, period data/figure/script, precise open Hodge question (no conjecture-resolution claimed) |
 | Walkthroughs | `examples/` | — | **Wired** — `run_walkthroughs.py`: host-supported routes report PASS/SKIP/FAIL (2 PASS, 1 SKIP here) |
