@@ -2,7 +2,7 @@
 
 # VisiLang — first release (draft notes)
 
-**Draft · staging 2026-12-10 · nothing published.** Repository creation, tagging, release bodies
+**Draft · staging 2026-12-17 · nothing published.** Repository creation, tagging, release bodies
 and any DOI are owner actions.
 
 VisiLang is an open language project for expressing typed computations and mathematical
@@ -15,7 +15,7 @@ the representation research guiding their next integration.
 | Component | Version | What it is |
 |---|---|---|
 | Mathematical reference | `0.1.0-rc1` (`da30166c…`) | Sealed, Apache-2.0, 7 bounded operations, deterministic evaluator + glyph codec, stdlib-only |
-| Relativity runtime | `0.1.0a18-public2` (tree `4fcf1c1b…`) | Scrubbed public subset of the Relativity DSL: `.rfrk` kernel compiler → GLSL/SDL3-GPU, pipeline/contract tooling, TensorIR, TernPipe, reference `ModelRuntime`. Apache-2.0, no trained weights |
+| Relativity runtime | `0.1.0a19-public3` (tree `cc67953a…`) | Scrubbed public subset of the Relativity DSL: `.rfrk` kernel compiler → GLSL/SDL3-GPU, pipeline/contract tooling, TensorIR, TernPipe, reference `ModelRuntime`, storage-image/sampler2D codegen, and a standalone general-purpose language. Apache-2.0, no trained weights |
 | DRA research | planning-0.2 | Domain Representation Algebra: definitions, corrected COGA→STGA→TVA lineage, worked examples, claim-to-source index |
 | Case studies | note-0.1 | Certified-period K3 note + the precise open Hodge-correspondence question |
 
@@ -37,7 +37,7 @@ VisiLang→TVT compiler.
 
 ## Honesty boundaries carried into this release
 
-- The mathematical rc1 and Relativity a18 are **separate component version tracks**.
+- The mathematical rc1 and Relativity a19 are **separate component version tracks**.
 - `layout32-v1` supports **1–8 checked scalar additions** with N+1 frozen snapshots — not general
   runtime dataflow. TensorIR was used **directly**; no VisiLang→TVT compiler was executed.
 - TernPipe's two-rail reference is **not** GPU-scheduling or speed evidence; repeated agreement is

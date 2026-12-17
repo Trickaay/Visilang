@@ -98,10 +98,13 @@ reference model**; it must remain distinct from the separate, larger model-train
 
 ## Git state & preserved work
 
-- Branch `main`, **no commits yet**; all files are **untracked** (`??`) — i.e. *working-tree staged
-  work to preserve*, not git-staged. Remote: `github.com/Trickaay/Visilang` (private).
-- This inventory adds exactly one root file (`SOURCE_INVENTORY.md`). No existing file was modified;
-  no file inside `packages/relativity-runtime/` was touched; the sealed rc1 zip is unchanged.
+- Branch `main`; the staging tree is **committed locally** (First commit `fd198f5`, then the
+  `0.1.0a19-public3` relativity-runtime refresh and the release-prep commits) and the working tree is
+  clean. **Nothing is pushed** — pushing, repository creation, tagging and release bodies are owner
+  actions. Remote: `github.com/Trickaay/Visilang` (private).
+- The `0.1.0a19-public3` refresh is a declared **derived revision** of `packages/relativity-runtime/`
+  with its own regenerated identity (`cc67953a…`, see its `PROVENANCE_AND_SCRUB.md`); the sealed rc1
+  zip is unchanged.
 
 ## Open engineering items (from the receiving review — NOT done here)
 

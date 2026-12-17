@@ -75,8 +75,8 @@ tagged, or given a DOI.
 - ☐ Preserve historical filenames, source hashes and theorem statements; keep corrections as labelled
   history (COGA/STGA/TVA), not silent rewrites.
 
-- ☐ **Staging banners:** 20 files open with a `PRIVATE STAGING — not published` HTML comment; strip or
-  adjust them in the final pre-tag commit.
+- ☐ **Staging banners:** 22 files open with a `PRIVATE STAGING — not published` HTML comment (now
+  including `CITATION.cff`); strip or adjust them in the final pre-tag commit.
 - ☐ **Decide whether `release/` ships** (this checklist and `RELEASE_MANIFEST.md` describe the private
   staging history, including the corrected personal-path incident).
 - ☐ **Confirm the "Sims" edition label** (`research/dra/SOURCES.md:24`, `docs/index.html:233`) is fine

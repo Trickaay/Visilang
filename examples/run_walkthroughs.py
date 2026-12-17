@@ -53,13 +53,13 @@ def _run(cmd: list[str], env_extra: dict[str, str] | None = None, cwd: Path | No
 
 
 def wt1_math_reference() -> tuple[str, str]:
-    """Extract the sealed rc1 and run its quickstart (needs stdlib + SymPy)."""
+    """Extract the sealed rc1 and run its quickstart (stdlib only; the optional SymPy oracle self-gates)."""
     if not MATHREF_ZIP.exists():
         return SKIP, f"sealed ZIP not found: {MATHREF_ZIP.name}"
-    try:
-        import sympy  # noqa: F401
-    except ImportError:
-        return SKIP, "SymPy not installed (independent oracle needs it)"
+    # The quickstart's seven operations use exact built-in arithmetic and run under
+    # isolated Python (-I, no site packages), so SymPy is not required here. Only the
+    # quickstart's own optional cross-check oracle uses SymPy, and it gates itself —
+    # do not skip the whole quickstart when SymPy is absent.
     with tempfile.TemporaryDirectory() as td:
         with zipfile.ZipFile(MATHREF_ZIP) as z:
             top = z.namelist()[0].split("/")[0]
