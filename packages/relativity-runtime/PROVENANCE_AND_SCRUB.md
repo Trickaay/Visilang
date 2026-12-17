@@ -12,7 +12,7 @@ not a relabelling of the source.
 | Derived tree digest | `cc67953a034c6a4d17cbfd4f4d9e28aa33404ee158ec02b79dc308d2280c0d8b` |
 | Content file count | 837 (see `COMPONENT_SHA256SUMS.txt`) |
 | Previous derived revision | `0.1.0a18-public2`, tree `4fcf1c1bbb444f69c3388c8613a99f1f77db5f2c9215be74beb999b828cbab02` (761 files), superseded (itself superseded `public1` `67e33c5f929c80a541f3979f7ae8498792f47c73b18dcbba78bee197a6af2788`) |
-| Source | `relativity-kernel-dsl` pipeline checkpoint `visilang-pipeline-lead-2026-12-12-r1r2`, delivery_digest `949b7187819fbd1c0c9033456bb989239eee017fbfd8bd7521c3730ab6f61724` (not redistributed); supersedes the earlier `0.1.0a18` archive source `4209c6930fe291f2006b05625e750b7669c6116fc47b243dabde70e8ad3942ca` |
+| Source | the `public2` baseline (`4fcf1c1b…`) **advanced by** the candidate additions tracked in the pipeline checkpoint `visilang-pipeline-lead-2026-12-12-r1r2` (frozen delivery_digest `949b7187819fbd1c0c9033456bb989239eee017fbfd8bd7521c3730ab6f61724`) — via its `CANDIDATE_SHA256SUMS.json` (baseline `4fcf1c1b…`) and `CANDIDATE_PROGRAM_PROFILE_V1_SHA256.json`. Not redistributed; supersedes the earlier `0.1.0a18` archive source `4209c6930fe291f2006b05625e750b7669c6116fc47b243dabde70e8ad3942ca` |
 
 The derived tree digest is the SHA-256 of `COMPONENT_SHA256SUMS.txt`, which lists `path\nsha256\n`
 for every **content** file in this package, sorted by path (from `public2`: Python code-point order of the POSIX relative path; the `public1` listing used an unrecorded order), excluding the two provenance-metadata
@@ -129,8 +129,11 @@ revision is derived instead from the reviewed pipeline checkpoint
 `visilang-pipeline-lead-2026-12-12-r1r2` (delivery_digest `949b7187…`), which carries every
 `public2` scrub operation already (Apache-2.0 + `NOTICE` present, `feature_vector_transport.py`
 public rename in place, `test_lpb_fmm_tracer.py` removed, no `experiments/` dir, no
-`docs/worklog`, legacy-oracle named by the neutral `private-legacy-source/...` label). The source
-is not redistributed.
+`docs/worklog`, legacy-oracle named by the neutral `private-legacy-source/...` label). Precisely,
+the source bytes are the `public2` baseline (`4fcf1c1b…`) advanced by the candidate additions made
+in that checkpoint's working area **after** its frozen `949b7187…` delivery, as recorded in its two
+candidate manifests; this subset's own identity is its regenerated `COMPONENT_SHA256SUMS.txt`
+(`cc67953a…`), which is self-verifying regardless of the source. The source is not redistributed.
 
 **Net content change: 761 → 837 files (+76).** Two tracks were folded in:
 
