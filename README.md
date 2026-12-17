@@ -60,3 +60,7 @@ keep their own `LICENSE`/`NOTICE`, preserved intact. The Domain Representation A
 its own repository (research under CC BY 4.0, code under Apache-2.0). Imported components preserve
 their applicable third-party notices. The sealed `rc1` ZIP is never edited; any source change gets a
 new component revision and fresh verification, never a relabelled old artifact.
+
+## Acknowledgements
+
+Built in partnership with Claude — a peer for rapid-fire feedback and pattern recognition, and a steady insistence on provenance over silent assumptions. The work and its direction are my own.
