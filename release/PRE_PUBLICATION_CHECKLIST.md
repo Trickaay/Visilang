@@ -99,8 +99,11 @@ tagged, or given a DOI.
 
 ## F. Citation, DOI & credit
 
-- ☐ Add `CITATION.cff`, a paper-style reference, and an acknowledgements/provenance note (roles:
-  conceptual development, assisted derivation, code, verification).
+- ◑ `CITATION.cff` **drafted** at the repo root (author Richard Cross / Cross Dynamics, Apache-2.0,
+  version `0.1.0-rc1`, no email; `PRIVATE STAGING` banner). Owner: confirm `repository-code`, set
+  `date-released` at tag time, add a `doi:` once a versioned archive is minted. Still to add: a
+  paper-style reference and an acknowledgements/provenance note (roles: conceptual development,
+  assisted derivation, code, verification).
 - ☐ Archive a tagged research edition with a version-specific DOI (Zenodo integration) if desired.
 - ☐ Keep expectations honest: a DOI identifies an artifact, it does not validate its claims; the
   research does **not** claim the Hodge conjecture or nearness to a solution.
